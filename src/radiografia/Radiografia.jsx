@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { STEPS, CONTEXT, picked, QUESTION_COUNT, areaScores, findings, recommend } from './questions';
 import { PHASES } from '../shared/phases';
 import { WhatsAppIcon } from '../shared/ui';
+import { WA_NUMBER } from '../landing/data';
 import { pushEvent } from '../landing/tracking';
 import '../landing/landing.css';
 import '../shared/themes.css';
@@ -78,7 +79,7 @@ export default function Radiografia() {
 function Intro({ clinic, onClinic, onStart, resume }) {
   return (
     <section className="rx-intro">
-      <p className="kicker">Método Radiografía</p>
+      <p className="kicker">Diagnóstico gratis · Método Radiografía</p>
       <h1 className="display">Radiografía de tu clínica</h1>
       <p className="lead">{QUESTION_COUNT} preguntas, unos 10 minutos. Al final vemos en qué etapa está tu clínica y qué conviene hacer primero, sin gastar de más.</p>
       <form className="rx-start" onSubmit={e => { e.preventDefault(); onStart(); }}>
@@ -207,10 +208,15 @@ function Result({ clinic, answers, onEdit, onReset }) {
       )}
 
       <div className="rx-actions">
-        <a className="btn-wa lg" href={`https://wa.me/?text=${encodeURIComponent(summary)}`} target="_blank" rel="noopener noreferrer"
-          onClick={() => pushEvent('radiografia_compartir', { phase: phase.n })}>
-          <WhatsAppIcon />Enviar resumen por WhatsApp
+        <a className="btn-wa lg" href={`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(`Hola, hice la radiografía de mi clínica.
+
+${summary}`)}`}
+          target="_blank" rel="noopener noreferrer"
+          onClick={() => pushEvent('lead_form_submit', { lead_source: 'radiografia', phase: phase.n, page: window.location.pathname })}>
+          <WhatsAppIcon />Enviar mi radiografía a La Liga
         </a>
+        <a className="rx-ghost" href={`https://wa.me/?text=${encodeURIComponent(summary)}`} target="_blank" rel="noopener noreferrer"
+          onClick={() => pushEvent('radiografia_compartir', { phase: phase.n })}>Compartir por WhatsApp</a>
         <button type="button" className="rx-ghost" onClick={() => window.print()}>Guardar PDF</button>
         <button type="button" className="rx-ghost" onClick={onEdit}>Editar respuestas</button>
         <button type="button" className="rx-ghost" onClick={() => { if (confirm('¿Empezar una radiografía nueva? Se borran estas respuestas.')) onReset(); }}>Nueva radiografía</button>

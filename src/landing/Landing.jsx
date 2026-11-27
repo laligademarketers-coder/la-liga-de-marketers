@@ -2,7 +2,7 @@ import React, { useRef, useState } from 'react';
 import { RESULTS, PAINS, SEARCH_LINES, NODES, TIMELINE, CLOSING, DAYS, HOURS, AGENDA } from './data';
 import { pushEvent } from './tracking';
 import { initStory } from './story';
-import { PHASES } from '../shared/phases';
+import { PHASES, RX_PATH } from '../shared/phases';
 import { SiteHeader, SiteFooter, WaLink, ContactForm, useIsoLayoutEffect } from '../shared/ui';
 import './landing.css';
 import '../shared/site.css';
@@ -164,11 +164,16 @@ export default function Landing() {
         <section id="s-fases" className="t-light" data-chapter="Las 3 fases">
           <p className="kicker center">Cómo trabajamos</p>
           <h2 className="display big center">No todas las clínicas están<br />listas para recibir pacientes</h2>
-          <p className="lead fases-lead">Por eso trabajamos en 3 fases. Empezamos con una evaluación inicial: si tu clínica ya está preparada, vamos directo a la captación; si no, primero asentamos las bases.</p>
+          <p className="lead fases-lead">Por eso trabajamos en 3 fases. Empezamos con una radiografía de tu clínica: si ya está preparada, vamos directo a la captación; si no, primero asentamos las bases.</p>
           <div className="fases">
             {PHASES.map(p => <PhaseCard key={p.n} phase={p} />)}
           </div>
-          <p className="fases-route">Tocá cada fase para ver de qué se trata · <b>Evaluación inicial → Fase 1 o Fase 2 → Fase 3</b></p>
+          <p className="fases-route">Tocá cada fase para ver de qué se trata · <b>Radiografía → Fase 1 o Fase 2 → Fase 3</b></p>
+          <div className="fases-rx">
+            <p><b>¿En qué fase está tu clínica?</b> Respondé 20 preguntas y te lo decimos.</p>
+            <a className="rx-link" href={RX_PATH}>Hacer la radiografía de mi clínica →</a>
+            <small>Gratis · 10 minutos</small>
+          </div>
         </section>
 
         {/* 4 · OBJECIÓN */}
@@ -216,6 +221,7 @@ export default function Landing() {
             <div className="f-cta">
               <WaLink location="final">Quiero mi evaluación inicial</WaLink>
               <p>30 minutos, sin costo: vemos en qué fase está tu clínica.</p>
+              <a className="btn-ghost" href={RX_PATH}>O hacé ahora la radiografía de tu clínica</a>
             </div>
           </div>
         </section>

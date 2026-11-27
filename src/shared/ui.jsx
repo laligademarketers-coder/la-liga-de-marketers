@@ -1,7 +1,7 @@
 import React, { useEffect, useLayoutEffect, useState } from 'react';
 import { WA_URL, WA_NUMBER, WA_PHONE_LABEL, CHALLENGES } from '../landing/data';
 import { pushEvent } from '../landing/tracking';
-import { PHASES } from './phases';
+import { PHASES, RX_PATH } from './phases';
 
 // useLayoutEffect en el navegador; en el prerender (Node) no hace nada y no emite avisos
 export const useIsoLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
@@ -72,6 +72,7 @@ export function SiteHeader({ current, clock = false }) {
             <small>Fase {p.n}</small>{p.name}
           </a>
         ))}
+        <a href={RX_PATH} className="nav-rx" aria-current={current === RX_PATH ? 'page' : undefined}><small>Gratis</small>Radiografía</a>
       </nav>
       <div className="top-right">
         {clock && <div className="clock" aria-hidden="true"><span className="clock-time">09:00</span><small>Martes</small></div>}
@@ -88,6 +89,7 @@ export function SiteHeader({ current, clock = false }) {
             <small>Fase {p.n}</small>{p.name} · {p.title}
           </a>
         ))}
+        <a href={RX_PATH} aria-current={current === RX_PATH ? 'page' : undefined}><small>Gratis · 10 minutos</small>Radiografía de tu clínica</a>
       </div>
     </header>
   );
@@ -103,6 +105,7 @@ export function SiteFooter() {
       <nav aria-label="Fases">
         <p>Cómo trabajamos</p>
         {PHASES.map(p => <a key={p.n} href={p.path}>Fase {p.n} · {p.title}</a>)}
+        <a href={RX_PATH}>Radiografía de tu clínica (gratis)</a>
       </nav>
       <div>
         <p>Contacto</p>

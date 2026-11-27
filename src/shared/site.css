@@ -155,3 +155,14 @@
   .stepper{margin-top:44px}
   .stepper a{font-size:11px}
 }
+
+/* ── Radiografía: accesos desde el sitio ── */
+.nav-links a.nav-rx{border:1px solid var(--pink)}
+.nav-links a.nav-rx[aria-current="page"]{background:var(--v);border-color:var(--v)}
+.fases-rx{max-width:760px;margin:48px auto 0;padding:30px 32px;border-radius:26px;background:var(--bg2);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.fases-rx p{margin:0;font-size:17px;line-height:1.5;color:var(--muted)}
+.fases-rx p b{color:var(--ink)}
+.fases-rx small{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.rx-link{display:inline-flex;align-items:center;font-weight:800;font-size:16px;padding:16px 26px;border-radius:999px;background:var(--v);color:#fff!important;transition:transform .2s,box-shadow .2s}
+.rx-link:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(114,55,150,.3)}
+.f-cta .btn-ghost{margin-top:4px}

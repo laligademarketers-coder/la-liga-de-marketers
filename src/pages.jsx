@@ -54,12 +54,12 @@ export const PAGES = [
     };
   }),
   {
-    // herramienta para hacer el diagnóstico en vivo con el cliente: no se indexa ni va al sitemap
+    // diagnóstico que hace la clínica sola o en vivo con nosotros; decide por qué fase arranca
     path: '/radiografia',
     render: () => <Radiografia />,
-    title: 'Radiografía de tu clínica | La Liga de Marketers',
-    description: 'Diagnóstico de marketing para clínicas dentales: en qué etapa está tu clínica y qué conviene hacer primero.',
-    noindex: true,
+    title: 'Diagnóstico de marketing gratis para clínicas dentales | La Liga de Marketers',
+    description: 'Radiografía de tu clínica dental: 20 preguntas sobre organización, recepción, presencia digital y captación. En 10 minutos sabés en qué fase está tu clínica y qué conviene hacer primero.',
+    priority: '0.8',
   },
 ];
 

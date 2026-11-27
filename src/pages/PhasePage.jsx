@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { PHASES } from '../shared/phases';
+import { PHASES, RX_PATH } from '../shared/phases';
 import { SiteHeader, SiteFooter, WaLink, ContactForm, useIsoLayoutEffect } from '../shared/ui';
 import { PHASE_CONTENT, EVALUACION } from './phase-content';
 import { initPageMotion } from './motion';
@@ -49,7 +49,7 @@ export default function PhasePage({ n }) {
           <p className="lead">{c.lead}</p>
           <div className="ph-ctas">
             <WaLink location={`fase${n}_hero`} className="btn-wa lg">Pedir mi evaluación inicial</WaLink>
-            <a className="btn-ghost" href="#contacto">Prefiero que me escriban</a>
+            <a className="btn-ghost" href={RX_PATH}>Hacer la radiografía de mi clínica</a>
           </div>
           <PhaseStepper current={n} />
         </section>
