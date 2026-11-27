@@ -183,7 +183,7 @@ export const CONTEXT = {
   name: 'Objetivos',
   title: '¿Hacia dónde quiere ir la clínica?',
   questions: [
-    { id: 'foco', q: '¿Qué tratamientos quieren hacer crecer?', options: [
+    { id: 'foco', q: '¿Qué tratamientos quieren hacer crecer?', multi: true, options: [
       { label: 'Implantes' }, { label: 'Ortodoncia' }, { label: 'Estética dental' }, { label: 'Odontología general' },
     ] },
     { id: 'os', q: '¿Qué parte de la agenda es obra social?', options: [
@@ -199,6 +199,9 @@ export const CONTEXT = {
 };
 
 export const STEPS = [...AREAS, CONTEXT];
+
+/** Índices elegidos de una pregunta (las de opción múltiple guardan una lista). */
+export const picked = (answers, qid) => [].concat(answers[qid] ?? []);
 export const QUESTION_COUNT = STEPS.reduce((n, s) => n + s.questions.length, 0);
 
 /** Puntaje 0–100 de cada área con lo respondido. */

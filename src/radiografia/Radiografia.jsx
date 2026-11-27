@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { STEPS, CONTEXT, QUESTION_COUNT, areaScores, findings, recommend } from './questions';
+import { STEPS, CONTEXT, picked, QUESTION_COUNT, areaScores, findings, recommend } from './questions';
 import { PHASES } from '../shared/phases';
 import { WhatsAppIcon } from '../shared/ui';
 import { pushEvent } from '../landing/tracking';
@@ -23,13 +23,20 @@ export default function Radiografia() {
   const [state, setState] = useState(EMPTY);
   useEffect(() => { setState(load()); }, []);
   useEffect(() => {
+    if (state === EMPTY) return; // todavía no se cargó lo guardado: no pisarlo
     try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* sin almacenamiento: sigue en memoria */ }
   }, [state]);
 
   const { step, clinic, answers } = state;
   const set = patch => setState(s => ({ ...s, ...patch }));
   const go = n => { set({ step: n }); window.scrollTo({ top: 0 }); };
-  const answer = (qid, i) => setState(s => ({ ...s, answers: { ...s.answers, [qid]: i } }));
+  const answer = (q, i) => setState(s => {
+    if (!q.multi) return { ...s, answers: { ...s.answers, [q.id]: i } };
+    const prev = picked(s.answers, q.id);
+    const next = prev.includes(i) ? prev.filter(x => x !== i) : [...prev, i].sort();
+    const { [q.id]: _, ...rest } = s.answers;
+    return { ...s, answers: next.length ? { ...rest, [q.id]: next } : rest };
+  });
   const answered = Object.keys(answers).length;
   const done = step >= STEPS.length;
 
@@ -95,14 +102,16 @@ function Step({ s, n, answers, onAnswer, onBack, onNext }) {
       <h2 className="display">{s.title}</h2>
       {s.questions.map((q, qi) => (
         <fieldset key={q.id} className="rx-q">
-          <legend><span>{qi + 1}</span>{q.q}</legend>
+          <legend><span>{qi + 1}</span>{q.q}{q.multi && <small>Podés elegir varias</small>}</legend>
           <div className="rx-opts">
-            {q.options.map((o, i) => (
-              <button type="button" key={o.label} aria-pressed={answers[q.id] === i}
-                className={answers[q.id] === i ? 'sel' : ''} onClick={() => onAnswer(q.id, i)}>
-                {o.label}
-              </button>
-            ))}
+            {q.options.map((o, i) => {
+              const sel = picked(answers, q.id).includes(i);
+              return (
+                <button type="button" key={o.label} aria-pressed={sel} className={sel ? 'sel' : ''} onClick={() => onAnswer(q, i)}>
+                  {o.label}
+                </button>
+              );
+            })}
           </div>
         </fieldset>
       ))}
@@ -121,7 +130,9 @@ function Result({ clinic, answers, onEdit, onReset }) {
   const scores = areaScores(answers);
   const found = findings(answers).slice(0, 6);
   const { phase, why, ready, notes } = recommend(answers);
-  const ctx = CONTEXT.questions.map(q => ({ q: q.q, a: q.options[answers[q.id]]?.label })).filter(c => c.a);
+  const ctx = CONTEXT.questions
+    .map(q => ({ q: q.q, a: picked(answers, q.id).map(i => q.options[i]?.label).filter(Boolean).join(', ') }))
+    .filter(c => c.a);
   const name = clinic.trim() || 'tu clínica';
   const date = new Date().toLocaleDateString('es-AR', { day: 'numeric', month: 'long', year: 'numeric' });
 
@@ -129,6 +140,7 @@ function Result({ clinic, answers, onEdit, onReset }) {
     `Radiografía de ${name} (${date})`,
     ...scores.map(s => `• ${s.name}: ${s.score}%`),
     `Preparada para recibir pacientes: ${ready}%`,
+    ...(ctx[0] ? [`Tratamientos a hacer crecer: ${ctx[0].a}`] : []),
     '',
     `Recomendación: Fase ${phase.n} · ${phase.name} (${phase.title})`,
     why,
