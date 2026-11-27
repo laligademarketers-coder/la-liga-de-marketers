@@ -62,7 +62,7 @@ export default function Landing() {
             <div className="hero-copy">
               <p className="kicker hero-k intro">Marketing odontológico · Córdoba</p>
               <h1 className="display hero-title intro">Llenamos la agenda de tu clínica dental con <em>pacientes particulares</em></h1>
-              <p className="hero-sub intro">Diagnóstico, sistema de captación y redes, en 3 fases. Empezamos con una radiografía de tu clínica, sin costo.</p>
+              <p className="hero-sub intro">Bases digitales, sistema de captación y redes, en 3 fases. Empezamos con una radiografía de tu clínica, sin costo.</p>
               <div className="hero-ctas intro">
                 <WaLink location="hero" className="btn-wa lg">Pedir mi radiografía sin costo</WaLink>
                 <a className="btn-ghost" href="#s-fases">Ver las 3 fases</a>

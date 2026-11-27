@@ -4,7 +4,7 @@ export const PHASES = [
     n: 1,
     path: '/consultoria-marketing-odontologico',
     name: 'Preparación',
-    title: 'Diagnóstico y asesoría',
+    title: 'Bases y asesoría',
     summary: 'Durante 3 meses creamos las bases que faltan (web con landing de alto ticket, perfil de Google, atención y seguimiento) para que cada paciente que llegue tenga dónde convertirse en turno.',
   },
   {

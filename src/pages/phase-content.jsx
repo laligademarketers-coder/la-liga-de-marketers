@@ -8,8 +8,8 @@ export const EVALUACION = 'Empezamos con la radiografía de tu clínica, sin cos
 export const PHASE_CONTENT = {
   1: {
     seoTitle: 'Consultoría de marketing para clínicas dentales',
-    description: 'Diagnóstico y asesoría de marketing odontológico durante 3 meses: creamos las bases de tu clínica (web con landing de alto ticket, perfil de Google, atención por WhatsApp y CRM) para que cada consulta se convierta en turno. Córdoba.',
-    h1: 'Consultoría y diagnóstico de marketing para clínicas dentales',
+    description: 'Consultoría de marketing odontológico durante 3 meses: creamos las bases de tu clínica (web con landing de alto ticket, perfil de Google, atención por WhatsApp y CRM) para que cada consulta se convierta en turno. Córdoba.',
+    h1: 'Consultoría de marketing y bases digitales para clínicas dentales',
     lead: 'Antes de invertir en publicidad, construimos la casa. Durante 3 meses armamos lo que tu clínica todavía no tiene (web, perfil de Google, atención y seguimiento) para que cada paciente que llegue tenga dónde convertirse en turno.',
     why: {
       title: 'Por qué empezar por acá',
