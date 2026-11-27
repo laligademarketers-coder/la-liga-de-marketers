@@ -48,7 +48,7 @@ export default function PhasePage({ n }) {
           <h1 className="display ph-title">{c.h1}</h1>
           <p className="lead">{c.lead}</p>
           <div className="ph-ctas">
-            <WaLink location={`fase${n}_hero`} className="btn-wa lg">Pedir mi evaluación inicial</WaLink>
+            <WaLink location={`fase${n}_hero`} className="btn-wa lg">Pedir mi radiografía sin costo</WaLink>
             <a className="btn-ghost" href={RX_PATH}>Hacer la radiografía de mi clínica</a>
           </div>
           <PhaseStepper current={n} />
@@ -152,7 +152,7 @@ export default function PhasePage({ n }) {
         <section id="contacto" className="ph-contact t-violet">
           <div className="contact">
             <div>
-              <p className="kicker">Evaluación inicial</p>
+              <p className="kicker">Radiografía sin costo</p>
               <h2 className="display big">¿En qué fase<br />está tu clínica?</h2>
               <p className="lead">{EVALUACION}</p>
               <WaLink location={`fase${n}_contact`} className="btn-wa lg">Escribinos por WhatsApp</WaLink>

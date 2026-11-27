@@ -31,13 +31,13 @@ export const NODES = [
   { k: 'gads',  icon: 'googleads', label: 'Google Ads',       sub: 'Te busca' },
   { k: 'meta',  icon: 'meta',      label: 'Meta Ads',         sub: 'Te descubre' },
   { k: 'gmb',   icon: 'googlemaps', label: 'Google Maps',     sub: 'Te ubica' },
-  { k: 'web',   icon: 'wordpress', label: 'Web + 3 landings', sub: 'Implantes · Orto · ATM' },
+  { k: 'web',   icon: 'wordpress', label: 'Web + landings', sub: 'Implantes · Orto · ATM' },
   { k: 'wa',    icon: 'whatsapp',  label: 'WhatsApp',         sub: 'Te escribe' },
 ];
 
 export const TIMELINE = [
   { when: 'Mes 1 · Semana 1', title: 'Arranque', text: 'Reunión de arranque, recolección de accesos y brief del consultorio.' },
-  { when: 'Mes 1 · Semana 2', title: 'Construcción', text: 'Web nueva + 3 landings + tracking instalado + ecosistema Meta configurado.' },
+  { when: 'Mes 1 · Semana 2', title: 'Construcción', text: 'Landings por tratamiento + tracking instalado + ecosistema Meta configurado.' },
   { when: 'Mes 1 · Semana 3', title: 'En vivo', text: 'Google Ads + Meta Ads en vivo. Primeras consultas llegando.' },
   { when: 'Mes 1 · Semana 4', title: 'Primer ajuste', text: 'Primera evaluación de datos y ajustes.' },
   { when: 'Mes 2', title: 'Optimización', items: ['Optimización semanal de campañas', 'Ajuste de palabras clave y creativos', 'Reunión de 15–30 min cada viernes', 'Reporte: leads, turnos, costo por paciente'] },

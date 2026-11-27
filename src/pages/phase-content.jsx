@@ -3,7 +3,7 @@ import { RESULTS, TIMELINE } from '../landing/data';
 
 const fmt = n => n.toLocaleString('es-AR');
 
-export const EVALUACION = 'Empezamos con una evaluación inicial de 30 minutos, sin costo: vemos en qué punto está tu clínica y definimos por qué fase arrancar.';
+export const EVALUACION = 'Empezamos con la radiografía de tu clínica, sin costo: online en 10 minutos o con nosotros en una videollamada de 30. Ahí definimos por qué fase arrancar.';
 
 export const PHASE_CONTENT = {
   1: {
@@ -47,11 +47,11 @@ export const PHASE_CONTENT = {
     },
     faqs: [
       { q: '¿Por qué no empezar directamente con publicidad?', a: 'Porque si la atención no está preparada, la inversión se pierde: los pacientes consultan, no reciben respuesta a tiempo o no entienden la propuesta, y se van. Primero nos aseguramos de que cada consulta tenga dónde convertir.' },
-      { q: '¿Todas las clínicas tienen que hacer la Fase 1?', a: 'No. Empezamos con una evaluación inicial gratuita de 30 minutos. Si tu clínica ya está preparada para recibir pacientes, pasamos directo a la Fase 2.' },
+      { q: '¿Todas las clínicas tienen que hacer la Fase 1?', a: 'No. Empezamos con la radiografía de tu clínica, que es gratis. Si tu clínica ya está preparada para recibir pacientes, pasamos directo a la Fase 2.' },
       { q: '¿Cuánto dura la Fase 1?', a: 'Tres meses de acompañamiento, en los que creamos las bases que faltan, implementamos los cambios con tu equipo y evaluamos el resultado.' },
       { q: '¿Y si no tengo web ni perfil de Google?', a: 'Es lo más común en esta fase y está incluido: creamos la web con una landing para tu tratamiento de mayor valor y el perfil de Google Business. Si ya tenés algo armado, lo aprovechamos.' },
       { q: '¿Qué necesito de mi equipo?', a: 'Fotos y datos de la clínica para la web y el perfil de Google, el WhatsApp de atención y tiempo de la persona que responde las consultas, porque el flujo de atención se trabaja con ella.' },
-      { q: '¿Cuánto cuesta?', a: 'Depende del punto de partida de tu clínica. Lo definimos después de la evaluación inicial, con una propuesta concreta.' },
+      { q: '¿Cuánto cuesta?', a: 'Depende del punto de partida de tu clínica. Lo definimos después de la radiografía, con una propuesta concreta.' },
     ],
   },
 
@@ -73,7 +73,7 @@ export const PHASE_CONTENT = {
     deliverables: [
       { title: 'Landings por tratamiento', text: 'Una página de alto valor para cada tratamiento que pauta: implantes, ortodoncia y ATM / bruxismo. Si venís de la Fase 1, sumamos las que faltan.' },
       { title: 'Google Ads', text: 'Campañas de búsqueda para pacientes que ya están buscando el tratamiento.' },
-      { title: 'Google Business Profile', text: 'Aparición en mapas y búsquedas locales en tu zona.' },
+      { title: 'Google Business Profile', text: 'Optimización para aparecer en mapas y búsquedas locales de tu zona.' },
       { title: 'GTM + GA4', text: 'Medición completa de eventos, conversiones y comportamiento.' },
       { title: 'Meta Ads', text: 'Campañas en Facebook e Instagram segmentadas por zona y perfil.' },
       { title: 'WhatsApp Business', text: 'Vinculado y configurado con flujo de atención desde el día 1.' },
@@ -101,9 +101,9 @@ export const PHASE_CONTENT = {
     faqs: [
       { q: '¿En cuánto tiempo llegan las primeras consultas?', a: 'El primer mes es de instalación: en la semana 3 salen en vivo Google Ads y Meta Ads, y ahí empiezan a llegar las primeras consultas.' },
       { q: '¿Qué pasa si no se llega a la meta?', a: `Nuestra garantía: si al mes 3 no llegamos a ${RESULTS.metaTurnosMes} turnos agendados por mes de pacientes calificados, el mes 4 no se cobra.` },
-      { q: '¿Puedo empezar directamente por esta fase?', a: 'Sí, si la evaluación inicial muestra que tu clínica ya está preparada para recibir y convertir pacientes. Si no, empezamos por la Fase 1.' },
+      { q: '¿Puedo empezar directamente por esta fase?', a: 'Sí, si la radiografía muestra que tu clínica ya está preparada para recibir y convertir pacientes. Si no, empezamos por la Fase 1.' },
       { q: '¿Cómo sé si la inversión funciona?', a: 'Medimos todo con GTM y GA4 y te mostramos cada mes leads, turnos agendados, costo por lead y tasa de conversión. Hay una reunión de seguimiento cada viernes.' },
-      { q: '¿Cuánto cuesta?', a: 'Depende de tu clínica, tu zona y los tratamientos a impulsar. Lo definimos después de la evaluación inicial.' },
+      { q: '¿Cuánto cuesta?', a: 'Depende de tu clínica, tu zona y los tratamientos a impulsar. Lo definimos después de la radiografía.' },
     ],
   },
 
@@ -143,9 +143,9 @@ export const PHASE_CONTENT = {
     },
     faqs: [
       { q: '¿Por qué las redes van en la Fase 3?', a: 'Porque el contenido rinde más cuando la clínica ya atiende bien y el sistema de captación funciona. Primero aseguramos que cada consulta se convierta; después sumamos presencia orgánica.' },
-      { q: '¿Puedo contratar solo las redes sociales?', a: 'Lo definimos en la evaluación inicial. Si la atención o la captación tienen fallas, te vamos a recomendar empezar por ahí, porque es lo que más impacto tiene en tu agenda.' },
+      { q: '¿Puedo contratar solo las redes sociales?', a: 'Lo definimos con la radiografía. Si la atención o la captación tienen fallas, te vamos a recomendar empezar por ahí, porque es lo que más impacto tiene en tu agenda.' },
       { q: '¿Las consultas que llegan por redes se miden?', a: 'Sí. Medimos alcance, interacción y, sobre todo, cuántas consultas llegan desde las redes a WhatsApp.' },
-      { q: '¿Cuánto cuesta?', a: 'Depende de los canales y del volumen de contenido. Lo definimos después de la evaluación inicial.' },
+      { q: '¿Cuánto cuesta?', a: 'Depende de los canales y del volumen de contenido. Lo definimos después de la radiografía.' },
     ],
   },
 };

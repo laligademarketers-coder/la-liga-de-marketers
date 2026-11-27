@@ -30,7 +30,7 @@ export function ContactForm() {
     if (!form.name.trim() || !form.phone.trim()) { setError(true); return; }
     setError(false);
     const msg = encodeURIComponent(
-      `Hola, soy ${form.name}${form.clinic ? ` de ${form.clinic}` : ''}. Mi WhatsApp es ${form.phone}.${form.challenge ? ` Desafío: ${form.challenge}.` : ''} Quiero la evaluación inicial.`
+      `Hola, soy ${form.name}${form.clinic ? ` de ${form.clinic}` : ''}. Mi WhatsApp es ${form.phone}.${form.challenge ? ` Desafío: ${form.challenge}.` : ''} Quiero hacer la radiografía de mi clínica.`
     );
     pushEvent('lead_form_submit', { user_name: form.name, lead_source: 'landing_dental', page: window.location.pathname });
     window.open(`https://wa.me/${WA_NUMBER}?text=${msg}`, '_blank');
@@ -47,7 +47,7 @@ export function ContactForm() {
         </select>
       </label>
       {error && <p className="form-error" role="alert">Completá tu nombre y tu WhatsApp.</p>}
-      <button type="submit">Pedir mi evaluación inicial →</button>
+      <button type="submit">Pedir mi radiografía →</button>
     </form>
   );
 }

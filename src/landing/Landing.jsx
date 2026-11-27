@@ -62,9 +62,9 @@ export default function Landing() {
             <div className="hero-copy">
               <p className="kicker hero-k intro">Marketing odontológico · Córdoba</p>
               <h1 className="display hero-title intro">Llenamos la agenda de tu clínica dental con <em>pacientes particulares</em></h1>
-              <p className="hero-sub intro">Diagnóstico, sistema de captación y redes, en 3 fases. Empezamos con una evaluación inicial sin costo.</p>
+              <p className="hero-sub intro">Diagnóstico, sistema de captación y redes, en 3 fases. Empezamos con una radiografía de tu clínica, sin costo.</p>
               <div className="hero-ctas intro">
-                <WaLink location="hero" className="btn-wa lg">Pedir mi evaluación inicial</WaLink>
+                <WaLink location="hero" className="btn-wa lg">Pedir mi radiografía sin costo</WaLink>
                 <a className="btn-ghost" href="#s-fases">Ver las 3 fases</a>
               </div>
             </div>
@@ -219,9 +219,9 @@ export default function Landing() {
             <Agenda id="agenda-liga" mode="after" />
             <p className="agenda-legend" aria-hidden="true"><i className="l-part" />Paciente particular<i className="l-os" />Obra social</p>
             <div className="f-cta">
-              <WaLink location="final">Quiero mi evaluación inicial</WaLink>
-              <p>30 minutos, sin costo: vemos en qué fase está tu clínica.</p>
-              <a className="btn-ghost" href={RX_PATH}>O hacé ahora la radiografía de tu clínica</a>
+              <WaLink location="final">Hacer la radiografía con ustedes</WaLink>
+              <p>30 minutos por videollamada, sin costo: vemos en qué fase está tu clínica.</p>
+              <a className="btn-ghost" href={RX_PATH}>O hacela online en 10 minutos</a>
             </div>
           </div>
         </section>
@@ -230,9 +230,9 @@ export default function Landing() {
         <section id="contacto" className="t-violet" data-chapter="Hablemos">
           <div className="contact">
             <div>
-              <p className="kicker">Evaluación inicial</p>
+              <p className="kicker">Radiografía sin costo</p>
               <h2 className="display big">¿En qué fase<br />está tu clínica?</h2>
-              <p className="lead">Completá el formulario y te contactamos en menos de 24 hs para una evaluación inicial de 30 minutos, sin costo. O escribinos directo.</p>
+              <p className="lead">Completá el formulario y te contactamos en menos de 24 hs para hacer juntos la radiografía de tu clínica: 30 minutos, sin costo. O escribinos directo.</p>
               <WaLink location="contact" className="btn-wa lg">Escribir por WhatsApp</WaLink>
             </div>
             <ContactForm />

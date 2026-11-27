@@ -14,7 +14,7 @@ export const PAGES = [
     path: '/',
     render: () => <Landing />,
     title: 'Marketing odontológico en Córdoba | La Liga de Marketers',
-    description: 'Marketing para clínicas y consultorios dentales en Córdoba, en 3 fases: preparamos tu clínica, instalamos el sistema de captación de pacientes y fortalecemos tus redes. Evaluación inicial sin costo.',
+    description: 'Marketing para clínicas y consultorios dentales en Córdoba, en 3 fases: preparamos tu clínica, instalamos el sistema de captación de pacientes y fortalecemos tus redes. Radiografía de tu clínica sin costo.',
     priority: '1.0',
   },
   ...PHASES.map(p => {
