@@ -8,9 +8,9 @@ export const EVALUACION = 'Empezamos con la radiografía de tu clínica, sin cos
 export const PHASE_CONTENT = {
   1: {
     seoTitle: 'Consultoría de marketing para clínicas dentales',
-    description: 'Consultoría de marketing odontológico durante 3 meses: creamos las bases de tu clínica (web con landing de alto ticket, perfil de Google, atención por WhatsApp y CRM) para que cada consulta se convierta en turno. Córdoba.',
+    description: 'Consultoría de marketing odontológico en 30 días: creamos las bases de tu clínica (web con landing de alto ticket, perfil de Google, atención por WhatsApp y CRM) para que cada consulta se convierta en turno. Córdoba.',
     h1: 'Consultoría de marketing y bases digitales para clínicas dentales',
-    lead: 'Antes de invertir en publicidad, construimos la casa. Durante 3 meses armamos lo que tu clínica todavía no tiene (web, perfil de Google, atención y seguimiento) para que cada paciente que llegue tenga dónde convertirse en turno.',
+    lead: 'Sabemos que buscás pacientes cuanto antes. Por eso en 30 días armamos lo que tu clínica todavía no tiene (web, perfil de Google, atención y seguimiento) y la dejamos lista para empezar a captar.',
     why: {
       title: 'Por qué empezar por acá',
       text: 'Un sistema de captación funciona, pero no todas las clínicas están listas para recibirlo. Si no hay una web que explique el tratamiento, si el paciente no te encuentra en Google, si las consultas no se responden a tiempo o nadie hace el seguimiento, la inversión en publicidad se pierde. La Fase 1 construye esas bases.',
@@ -31,9 +31,10 @@ export const PHASE_CONTENT = {
       { title: 'Oferta clara por tratamiento', text: 'Materiales, proceso clínico, tiempos, precio y opciones de cuotas para implantes, ortodoncia y ATM. El paciente particular necesita entender qué está pagando.' },
     ],
     process: [
-      { when: 'Mes 1', title: 'Diagnóstico y bases', text: 'Relevamos qué tiene la clínica y qué le falta, creamos o ponemos al día el perfil de Google y definimos la oferta del tratamiento de alto ticket.' },
-      { when: 'Mes 2', title: 'Web y atención', text: 'Publicamos la web con la landing de alto ticket, ordenamos la atención por WhatsApp e instalamos el seguimiento de consultas.' },
-      { when: 'Mes 3', title: 'Puesta a punto', text: 'Medimos cómo responde la clínica con todo funcionando y evaluamos juntos si está lista para la Fase 2.' },
+      { when: 'Semana 1', title: 'Diagnóstico y bases', text: 'Relevamos qué tiene la clínica y qué le falta, creamos o ponemos al día el perfil de Google y definimos la oferta del tratamiento de alto ticket.' },
+      { when: 'Semana 2', title: 'Web y landing', text: 'Construimos la web con la landing de alto ticket, con tus fotos, tus tratamientos y el botón de WhatsApp.' },
+      { when: 'Semana 3', title: 'Atención y seguimiento', text: 'Publicamos la web, ordenamos la atención por WhatsApp con guiones y dejamos instalado el seguimiento de consultas.' },
+      { when: 'Semana 4', title: 'Listos para captar', text: 'Probamos el recorrido completo, de la búsqueda al turno, y arrancamos la Fase 2.' },
     ],
     outcome: {
       title: 'Al terminar la Fase 1',
@@ -48,7 +49,7 @@ export const PHASE_CONTENT = {
     faqs: [
       { q: '¿Por qué no empezar directamente con publicidad?', a: 'Porque si la atención no está preparada, la inversión se pierde: los pacientes consultan, no reciben respuesta a tiempo o no entienden la propuesta, y se van. Primero nos aseguramos de que cada consulta tenga dónde convertir.' },
       { q: '¿Todas las clínicas tienen que hacer la Fase 1?', a: 'No. Empezamos con la radiografía de tu clínica, que es gratis. Si tu clínica ya está preparada para recibir pacientes, pasamos directo a la Fase 2.' },
-      { q: '¿Cuánto dura la Fase 1?', a: 'Tres meses de acompañamiento, en los que creamos las bases que faltan, implementamos los cambios con tu equipo y evaluamos el resultado.' },
+      { q: '¿Cuánto dura la Fase 1?', a: '30 días. Es intensiva a propósito: tu clínica necesita pacientes cuanto antes, así que armamos las bases rápido y pasamos a la captación.' },
       { q: '¿Y si no tengo web ni perfil de Google?', a: 'Es lo más común en esta fase y está incluido: creamos la web con una landing para tu tratamiento de mayor valor y el perfil de Google Business. Si ya tenés algo armado, lo aprovechamos.' },
       { q: '¿Qué necesito de mi equipo?', a: 'Fotos y datos de la clínica para la web y el perfil de Google, el WhatsApp de atención y tiempo de la persona que responde las consultas, porque el flujo de atención se trabaja con ella.' },
       { q: '¿Cuánto cuesta?', a: 'Depende del punto de partida de tu clínica. Lo definimos después de la radiografía, con una propuesta concreta.' },
