@@ -3,6 +3,7 @@
 import React from 'react';
 import Landing from './landing/Landing';
 import PhasePage from './pages/PhasePage';
+import Radiografia from './radiografia/Radiografia';
 import { PHASES, SITE_URL } from './shared/phases';
 import { PHASE_CONTENT } from './pages/phase-content';
 
@@ -52,6 +53,14 @@ export const PAGES = [
       ],
     };
   }),
+  {
+    // herramienta para hacer el diagnóstico en vivo con el cliente: no se indexa ni va al sitemap
+    path: '/radiografia',
+    render: () => <Radiografia />,
+    title: 'Radiografía de tu clínica | La Liga de Marketers',
+    description: 'Diagnóstico de marketing para clínicas dentales: en qué etapa está tu clínica y qué conviene hacer primero.',
+    noindex: true,
+  },
 ];
 
 export const normalizePath = path => (path.replace(/\/+$/, '') || '/');

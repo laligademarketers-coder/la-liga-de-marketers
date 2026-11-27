@@ -26,6 +26,7 @@ for (const page of PAGES) {
   html = swap(html, /<meta property="og:url" content="[^"]*" \/>/, `<meta property="og:url" content="${url}" />`);
   html = swap(html, /<meta property="og:title" content="[^"]*" \/>/, `<meta property="og:title" content="${esc(page.title)}" />`);
   html = swap(html, /<meta property="og:description" content="[^"]*" \/>/, `<meta property="og:description" content="${esc(page.description)}" />`);
+  if (page.noindex) html = html.replace('</head>', '<meta name="robots" content="noindex" />\n  </head>');
   if (page.schema) {
     const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': page.schema });
     html = html.replace('</head>', `<script type="application/ld+json">${json}</script>\n  </head>`);
@@ -41,7 +42,7 @@ for (const page of PAGES) {
 const today = new Date().toISOString().slice(0, 10);
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${PAGES.map(p => `  <url>
+${PAGES.filter(p => !p.noindex).map(p => `  <url>
     <loc>${SITE_URL}${p.path === '/' ? '/' : p.path}</loc>
     <lastmod>${today}</lastmod>
     <priority>${p.priority}</priority>
@@ -50,4 +51,4 @@ ${PAGES.map(p => `  <url>
 `;
 await writeFile(path.join(dist, 'sitemap.xml'), sitemap);
 await rm(ssrDir, { recursive: true, force: true });
-console.log(`prerender: sitemap.xml con ${PAGES.length} páginas`);
+console.log(`prerender: sitemap.xml con ${PAGES.filter(p => !p.noindex).length} páginas`);
