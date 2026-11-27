@@ -253,6 +253,7 @@ export function recommend(answers) {
   const notes = [];
   if (noBudget && n > 1) notes.push('Sin presupuesto de publicidad por ahora: arrancamos por lo que no requiere inversión en anuncios.');
   if (n === 2 && s.pres < 35) notes.push('Dentro de la Fase 2 también ponemos al día el perfil de Google y la web.');
+  if (n === 1 && (answers.web ?? 0) <= 1) notes.push('La Fase 1 incluye la web con una landing de alto ticket y el perfil de Google: no hace falta tenerlos para empezar.');
   if (n === 1 && s.cap >= 60) notes.push('Ya tienen captación funcionando: la Fase 1 evita que esos pacientes se sigan perdiendo.');
   return { phase: PHASES[n - 1], why, ready, notes };
 }
