@@ -219,7 +219,7 @@ function setupMachine(root, reduce) {
       const top = (copyBottom + 28 + iconH / 2) / H, bottom = (hud.offsetTop - 18 - turnoH / 2) / H, span = bottom - top;
       pos = { gads: [0.2, top], meta: [0.5, top], gmb: [0.8, top], web: [0.5, top + span * 0.4], wa: [0.5, top + span * 0.7], turno: [0.5, bottom] };
     } else {
-      pos = { gads: [0.18, 0.36], meta: [0.18, 0.54], gmb: [0.18, 0.72], web: [0.44, 0.54], wa: [0.65, 0.54], turno: [0.86, 0.54] };
+      pos = { gads: [0.18, 0.4], meta: [0.18, 0.56], gmb: [0.18, 0.72], web: [0.44, 0.56], wa: [0.65, 0.56], turno: [0.86, 0.56] };
     }
     for (const k in pos) {
       nodes[k].x = pos[k][0] * W; nodes[k].y = pos[k][1] * H;

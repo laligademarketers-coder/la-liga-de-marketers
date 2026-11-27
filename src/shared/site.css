@@ -166,3 +166,10 @@
 .rx-link{display:inline-flex;align-items:center;font-weight:800;font-size:16px;padding:16px 26px;border-radius:999px;background:var(--v);color:#fff!important;transition:transform .2s,box-shadow .2s}
 .rx-link:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(114,55,150,.3)}
 .f-cta .btn-ghost{margin-top:4px}
+
+/* ── Aire y escala en computadora: páginas de fase ── */
+@media (min-width:861px){
+  .ph-hero{padding:150px 6vw 80px}
+  .ph-title{font-size:clamp(36px,4.8vw,76px)}
+  .ph-block h2.display{font-size:clamp(30px,3.6vw,54px)}
+}
