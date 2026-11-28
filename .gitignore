@@ -9,3 +9,6 @@ dist/
 .env*.local
 mockup/
 dist-ssr/
+public/astryx/
+themes/*/*.png
+themes/*/*.html

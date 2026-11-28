@@ -1,12 +1,24 @@
 import React, { useEffect, useState } from 'react';
-import { STEPS, CONTEXT, picked, QUESTION_COUNT, areaScores, findings, recommend } from './questions';
+import { Theme } from '@astryxdesign/core/theme';
+import { VStack } from '@astryxdesign/core/VStack';
+import { HStack } from '@astryxdesign/core/HStack';
+import { Grid } from '@astryxdesign/core/Grid';
+import { Heading } from '@astryxdesign/core/Heading';
+import { Text } from '@astryxdesign/core/Text';
+import { Button } from '@astryxdesign/core/Button';
+import { TextInput } from '@astryxdesign/core/TextInput';
+import { SelectableCard } from '@astryxdesign/core/SelectableCard';
+import { Stepper, Step } from '@astryxdesign/core/Stepper';
+import { ProgressBar } from '@astryxdesign/core/ProgressBar';
+import { Card } from '@astryxdesign/core/Card';
+import { Badge } from '@astryxdesign/core/Badge';
+import { Banner } from '@astryxdesign/core/Banner';
+import { Divider } from '@astryxdesign/core/Divider';
+import { laligaTheme } from '../themes/laliga/laliga.js';
+import { STEPS, CONTEXT, QUESTION_COUNT, picked, areaScores, findings, recommend } from './questions';
 import { PHASES } from '../shared/phases';
-import { WhatsAppIcon } from '../shared/ui';
 import { WA_NUMBER } from '../landing/data';
 import { pushEvent } from '../landing/tracking';
-import '../landing/landing.css';
-import '../shared/themes.css';
-import './radiografia.css';
 
 const KEY = 'radiografia-v1';
 const COSTS = ['$', '$$', '$$$'];
@@ -16,7 +28,7 @@ function load() {
   try { return { ...EMPTY, ...JSON.parse(localStorage.getItem(KEY)) }; } catch { return EMPTY; }
 }
 
-const level = n => (n < 40 ? 'low' : n < 70 ? 'mid' : 'ok');
+const variantFor = n => (n < 40 ? 'error' : n < 70 ? 'warning' : 'success');
 
 /** Diagnóstico en vivo con el cliente: preguntas por área → fase recomendada del Método Radiografía. */
 export default function Radiografia() {
@@ -46,84 +58,110 @@ export default function Radiografia() {
   }, [done]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
-    <div className="rx t-light">
-      <header className="rx-top">
-        <a className="brand" href="/"><img src="/imagenes/logo-icon.png" alt="" width="30" height="30" /><span>La Liga de Marketers</span></a>
-        {step >= 0 && (
-          <div className="rx-prog" aria-label={`${answered} de ${QUESTION_COUNT} preguntas respondidas`}>
-            <ol>
-              {STEPS.map((s, i) => (
-                <li key={s.id} className={i === step ? 'on' : i < step ? 'done' : ''}>
-                  <button type="button" onClick={() => go(i)}>{s.name}</button>
-                </li>
-              ))}
-            </ol>
-            <span className="bar"><i style={{ width: `${(answered / QUESTION_COUNT) * 100}%` }} /></span>
-          </div>
-        )}
-      </header>
+    <>
+      {/* estilos de Astryx solo en esta página (los copia scripts/copy-astryx-css.mjs): no entran al resto del sitio */}
+      <link rel="stylesheet" href="/astryx/reset.css" />
+      <link rel="stylesheet" href="/astryx/astryx.css" />
+      <link rel="stylesheet" href="/astryx/laliga.css" />
+      <Theme theme={laligaTheme} mode="light">
+        <VStack className="rx" minHeight="100vh">
+          <header className="rx-top">
+            <HStack justify="between" align="center" gap={6} wrap="wrap" paddingInline={6} paddingBlock={3}>
+              <a className="rx-brand" href="/"><img src="/imagenes/logo-icon.png" alt="" width="28" height="28" /><span>La Liga de Marketers</span></a>
+              {step >= 0 && !done && (
+                <VStack gap={2} className="rx-progress">
+                  <div className="rx-stepper">
+                  <Stepper activeStep={step} onStepClick={go} density="compact" label="Pasos de la radiografía"
+                    horizontalOptions={{ minimumStepWidth: 96, collapsedVariant: 'withLabel' }}>
+                    {STEPS.map((s, i) => <Step key={s.id} step={i} label={s.name} />)}
+                  </Stepper>
+                  </div>
+                  <ProgressBar label={`${answered} de ${QUESTION_COUNT} preguntas respondidas`} isLabelHidden value={answered} max={QUESTION_COUNT} />
+                </VStack>
+              )}
+            </HStack>
+          </header>
 
-      <main className="rx-main">
-        {step < 0 && <Intro clinic={clinic} onClinic={v => set({ clinic: v })} onStart={() => go(0)} resume={answered > 0} />}
-        {step >= 0 && !done && (
-          <Step s={STEPS[step]} n={step} answers={answers} onAnswer={answer}
-            onBack={() => go(step - 1)} onNext={() => go(step + 1)} />
-        )}
-        {done && <Result clinic={clinic} answers={answers}
-          onEdit={() => go(0)} onReset={() => setState({ ...EMPTY })} />}
-      </main>
-    </div>
+          <VStack as="main" gap={8} paddingInline={6} paddingBlockStart={10} paddingBlockEnd={10} maxWidth={960} className="rx-main">
+            {step < 0 && <Intro clinic={clinic} onClinic={v => set({ clinic: v })} onStart={() => go(0)} resume={answered > 0} />}
+            {step >= 0 && !done && (
+              <StepView s={STEPS[step]} n={step} answers={answers} onAnswer={answer}
+                onBack={() => go(step - 1)} onNext={() => go(step + 1)} />
+            )}
+            {done && <Result clinic={clinic} answers={answers} onEdit={() => go(0)} onReset={() => setState({ ...EMPTY })} />}
+          </VStack>
+        </VStack>
+      </Theme>
+    </>
   );
 }
 
 function Intro({ clinic, onClinic, onStart, resume }) {
   return (
-    <section className="rx-intro">
-      <p className="kicker">Diagnóstico gratis · Método Radiografía</p>
-      <h1 className="display">Radiografía de tu clínica</h1>
-      <p className="lead">{QUESTION_COUNT} preguntas, unos 10 minutos. Al final vemos en qué etapa está tu clínica y qué conviene hacer primero, sin gastar de más.</p>
-      <form className="rx-start" onSubmit={e => { e.preventDefault(); onStart(); }}>
-        <label>Nombre de la clínica o consultorio
-          <input value={clinic} onChange={e => onClinic(e.target.value)} placeholder="Ej.: Clínica Dental Centro" autoComplete="organization" />
-        </label>
-        <button type="submit" className="rx-btn">{resume ? 'Seguir donde quedamos' : 'Empezar la radiografía'} →</button>
-      </form>
-      <ul className="rx-areas">
-        {STEPS.map((s, i) => <li key={s.id}><b>{String(i + 1).padStart(2, '0')}</b>{s.name}</li>)}
-      </ul>
-    </section>
+    <VStack gap={8}>
+      <VStack gap={4}>
+        <Text type="label" color="accent">Diagnóstico gratis · Método Radiografía</Text>
+        <Heading level={1} type="display-1">Radiografía de tu clínica</Heading>
+        <Text type="large" color="secondary" as="p">
+          {QUESTION_COUNT} preguntas, unos 10 minutos. Al final vemos en qué etapa está tu clínica y qué conviene hacer primero, sin gastar de más.
+        </Text>
+      </VStack>
+      <HStack gap={3} align="end" wrap="wrap">
+        <TextInput label="Nombre de la clínica o consultorio" value={clinic} onChange={onClinic} onEnter={onStart}
+          placeholder="Ej.: Clínica Dental Centro" size="lg" width={420} />
+        <Button variant="primary" size="lg" label={resume ? 'Seguir donde quedamos' : 'Empezar la radiografía'} onClick={onStart} />
+      </HStack>
+      <Grid columns={{ minWidth: 160 }} gap={3}>
+        {STEPS.map((s, i) => (
+          <Card key={s.id} variant="muted" padding={4}>
+            <VStack gap={1}>
+              <Text type="label" color="accent">{String(i + 1).padStart(2, '0')}</Text>
+              <Text weight="bold">{s.name}</Text>
+            </VStack>
+          </Card>
+        ))}
+      </Grid>
+    </VStack>
   );
 }
 
-function Step({ s, n, answers, onAnswer, onBack, onNext }) {
+function StepView({ s, n, answers, onAnswer, onBack, onNext }) {
   const complete = s.questions.every(q => answers[q.id] !== undefined);
   return (
-    <section className="rx-step">
-      <p className="kicker">Paso {n + 1} de {STEPS.length} · {s.name}</p>
-      <h2 className="display">{s.title}</h2>
+    <VStack gap={8}>
+      <VStack gap={3}>
+        <Text type="label" color="accent">Paso {n + 1} de {STEPS.length} · {s.name}</Text>
+        <Heading level={2} type="display-2">{s.title}</Heading>
+      </VStack>
       {s.questions.map((q, qi) => (
-        <fieldset key={q.id} className="rx-q">
-          <legend><span>{qi + 1}</span>{q.q}{q.multi && <small>Podés elegir varias</small>}</legend>
-          <div className="rx-opts">
+        <VStack key={q.id} gap={3} as="fieldset" className="rx-q">
+          <HStack gap={2} align="center" wrap="wrap" as="legend">
+            <Text size="lg" weight="bold">{qi + 1}. {q.q}</Text>
+            {q.multi && <Badge variant="purple" label="Podés elegir varias" />}
+          </HStack>
+          <Grid columns={{ minWidth: 260, max: 2 }} gap={3}>
             {q.options.map((o, i) => {
               const sel = picked(answers, q.id).includes(i);
               return (
-                <button type="button" key={o.label} aria-pressed={sel} className={sel ? 'sel' : ''} onClick={() => onAnswer(q, i)}>
-                  {o.label}
-                </button>
+                <SelectableCard key={o.label} label={o.label} isSelected={sel} padding={4}
+                  onChange={() => { if (q.multi || !sel) onAnswer(q, i); }}>
+                  <Text weight={sel ? 'semibold' : 'medium'}>{o.label}</Text>
+                </SelectableCard>
               );
             })}
-          </div>
-        </fieldset>
+          </Grid>
+        </VStack>
       ))}
-      <nav className="rx-nav">
-        {n > 0 ? <button type="button" className="rx-ghost" onClick={onBack}>← Atrás</button> : <span />}
-        <button type="button" className="rx-btn" disabled={!complete} onClick={onNext}>
-          {n === STEPS.length - 1 ? 'Ver la radiografía' : 'Siguiente'} →
-        </button>
-      </nav>
-      {!complete && <p className="rx-hint">Respondé las {s.questions.length} preguntas para seguir.</p>}
-    </section>
+      <Divider />
+      <HStack justify="between" align="center" gap={3}>
+        {n > 0 ? <Button variant="secondary" size="lg" label="← Atrás" onClick={onBack} /> : <span />}
+        <VStack gap={1} align="end">
+          <Button variant="primary" size="lg" isDisabled={!complete} onClick={onNext}
+            label={n === STEPS.length - 1 ? 'Ver la radiografía →' : 'Siguiente →'} />
+          {!complete && <Text type="supporting" color="secondary">Respondé las {s.questions.length} preguntas para seguir.</Text>}
+        </VStack>
+      </HStack>
+    </VStack>
   );
 }
 
@@ -153,75 +191,90 @@ function Result({ clinic, answers, onEdit, onReset }) {
   ].join('\n');
 
   return (
-    <section className="rx-result">
-      <p className="kicker">Radiografía de {name} · {date}</p>
+    <VStack gap={6}>
+      <Text type="label" color="accent">Radiografía de {name} · {date}</Text>
 
-      <div className="rx-verdict">
-        <p className="rx-label">Tu clínica está en</p>
-        <h1 className="display">Fase {phase.n} · {phase.name}</h1>
-        <p className="rx-ptitle">{phase.title}</p>
-        <p className="rx-why">{why}</p>
-        {notes.map(t => <p key={t} className="rx-note">{t}</p>)}
-      </div>
+      <Card variant="purple" padding={8} elevation="low">
+        <VStack gap={3}>
+          <Text type="label" color="secondary">Tu clínica está en</Text>
+          <Heading level={1} type="display-1">Fase {phase.n} · {phase.name}</Heading>
+          <Text type="large" weight="bold" color="accent">{phase.title}</Text>
+          <Text type="large" as="p">{why}</Text>
+          {notes.map(t => <Banner key={t} status="info" title={t} collapsible={false} />)}
+        </VStack>
+      </Card>
 
-      <div className="rx-grid">
-        <div className="rx-card">
-          <h2>Cómo está hoy</h2>
-          <ul className="rx-scores">
+      <Grid columns={{ minWidth: 320, max: 2 }} gap={4}>
+        <Card padding={6}>
+          <VStack gap={4}>
+            <Heading level={3}>Cómo está hoy</Heading>
             {scores.map(s => (
-              <li key={s.id} className={level(s.score)}>
-                <span>{s.name}</span><b>{s.score}%</b>
-                <i><em style={{ width: `${s.score}%` }} /></i>
-              </li>
+              <ProgressBar key={s.id} label={s.name} value={s.score} hasValueLabel variant={variantFor(s.score)} />
             ))}
-          </ul>
-          <p className={`rx-ready ${level(ready)}`}>Preparada para recibir pacientes nuevos: <b>{ready}%</b></p>
-        </div>
-        <div className="rx-card">
-          <h2>Lo que encontramos</h2>
-          {found.length ? (
-            <ul className="rx-found">{found.map(f => <li key={f.text}><small>{f.area}</small>{f.text}</li>)}</ul>
-          ) : <p className="rx-why">No encontramos problemas graves: la clínica está lista para escalar.</p>}
-        </div>
-      </div>
+            <Divider />
+            <HStack justify="between" align="center">
+              <Text weight="semibold">Preparada para recibir pacientes nuevos</Text>
+              <Badge variant={variantFor(ready)} label={`${ready}%`} />
+            </HStack>
+          </VStack>
+        </Card>
+        <Card padding={6}>
+          <VStack gap={4}>
+            <Heading level={3}>Lo que encontramos</Heading>
+            {found.length ? found.map(f => (
+              <VStack key={f.text} gap={1}>
+                <Badge variant={f.score === 0 ? 'error' : 'warning'} label={f.area} />
+                <Text as="p">{f.text}</Text>
+              </VStack>
+            )) : <Text as="p" color="secondary">No encontramos problemas graves: la clínica está lista para escalar.</Text>}
+          </VStack>
+        </Card>
+      </Grid>
 
-      <div className="rx-card">
-        <h2>El camino, de lo más barato a lo más caro</h2>
-        <ol className="rx-path">
-          {PHASES.map((p, i) => (
-            <li key={p.n} className={p.n === phase.n ? 'on' : p.n < phase.n ? 'done' : ''}>
-              <a href={p.path} target="_blank" rel="noopener noreferrer">
-                <small>Fase {p.n} · {COSTS[i]}</small>
-                <b>{p.title}</b>
-                {p.n === phase.n && <span className="tag">Empezamos acá</span>}
-                {p.n < phase.n && <span className="tag soft">Ya está resuelto</span>}
-              </a>
-            </li>
-          ))}
-        </ol>
-      </div>
+      <Card padding={6}>
+        <VStack gap={4}>
+          <Heading level={3}>El camino, de lo más barato a lo más caro</Heading>
+          <Grid columns={{ minWidth: 220, max: 3 }} gap={3}>
+            {PHASES.map((p, i) => (
+              <Card key={p.n} variant={p.n === phase.n ? 'purple' : 'muted'} padding={4} elevation={p.n === phase.n ? 'med' : 'none'}>
+                <VStack gap={2}>
+                  <Text type="label" color="accent">Fase {p.n} · {COSTS[i]}</Text>
+                  <Text weight="bold" size="lg">{p.title}</Text>
+                  {p.n === phase.n && <Badge variant="purple" label="Empezamos acá" />}
+                  {p.n < phase.n && <Badge variant="neutral" label="Ya está resuelto" />}
+                  <Button variant="ghost" size="sm" label="Ver la fase →" href={p.path} target="_blank" />
+                </VStack>
+              </Card>
+            ))}
+          </Grid>
+        </VStack>
+      </Card>
 
       {ctx.length > 0 && (
-        <dl className="rx-ctx">
-          {ctx.map(c => <div key={c.q}><dt>{c.q}</dt><dd>{c.a}</dd></div>)}
-        </dl>
+        <Grid columns={{ minWidth: 200 }} gap={3}>
+          {ctx.map(c => (
+            <Card key={c.q} variant="muted" padding={4}>
+              <VStack gap={1}>
+                <Text type="supporting" color="secondary">{c.q}</Text>
+                <Text weight="bold">{c.a}</Text>
+              </VStack>
+            </Card>
+          ))}
+        </Grid>
       )}
 
-      <div className="rx-actions">
-        <a className="btn-wa lg" href={`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(`Hola, hice la radiografía de mi clínica.
-
-${summary}`)}`}
-          target="_blank" rel="noopener noreferrer"
-          onClick={() => pushEvent('lead_form_submit', { lead_source: 'radiografia', phase: phase.n, page: window.location.pathname })}>
-          <WhatsAppIcon />Enviar mi radiografía a La Liga
-        </a>
-        <a className="rx-ghost" href={`https://wa.me/?text=${encodeURIComponent(summary)}`} target="_blank" rel="noopener noreferrer"
-          onClick={() => pushEvent('radiografia_compartir', { phase: phase.n })}>Compartir por WhatsApp</a>
-        <button type="button" className="rx-ghost" onClick={() => window.print()}>Guardar PDF</button>
-        <button type="button" className="rx-ghost" onClick={onEdit}>Editar respuestas</button>
-        <button type="button" className="rx-ghost" onClick={() => { if (confirm('¿Empezar una radiografía nueva? Se borran estas respuestas.')) onReset(); }}>Nueva radiografía</button>
-      </div>
-    </section>
+      <HStack gap={3} wrap="wrap" className="rx-actions">
+        <Button variant="primary" size="lg" label="Enviar mi radiografía a La Liga" target="_blank"
+          href={`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(`Hola, hice la radiografía de mi clínica.\n\n${summary}`)}`}
+          onClick={() => pushEvent('lead_form_submit', { lead_source: 'radiografia', phase: phase.n, page: window.location.pathname })} />
+        <Button variant="secondary" size="lg" label="Compartir por WhatsApp" target="_blank"
+          href={`https://wa.me/?text=${encodeURIComponent(summary)}`}
+          onClick={() => pushEvent('radiografia_compartir', { phase: phase.n })} />
+        <Button variant="ghost" size="lg" label="Guardar PDF" onClick={() => window.print()} />
+        <Button variant="ghost" size="lg" label="Editar respuestas" onClick={onEdit} />
+        <Button variant="ghost" size="lg" label="Nueva radiografía"
+          onClick={() => { if (confirm('¿Empezar una radiografía nueva? Se borran estas respuestas.')) onReset(); }} />
+      </HStack>
+    </VStack>
   );
 }
-

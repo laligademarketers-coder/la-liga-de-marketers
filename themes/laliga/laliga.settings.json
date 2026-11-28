@@ -1,0 +1,31 @@
+{
+  "name": "laliga",
+  "like": "neutral",
+  "mode": "both",
+  "settings": [
+    {
+      "thing": "accent",
+      "value": "#723796",
+      "source": "dial"
+    },
+    {
+      "thing": "font",
+      "value": "Montserrat",
+      "source": "dial",
+      "on": "body"
+    },
+    {
+      "thing": "font",
+      "value": "Anton",
+      "source": "dial",
+      "on": "heading"
+    },
+    {
+      "thing": "corners",
+      "value": "large",
+      "source": "dial"
+    }
+  ],
+  "lifted": [],
+  "palette": "5384116835dd11acbfedd25a07f7e1da2cec6ab66fe171190493c4aef60c4459"
+}

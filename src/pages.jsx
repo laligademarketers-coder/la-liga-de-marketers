@@ -3,7 +3,7 @@
 import React from 'react';
 import Landing from './landing/Landing';
 import PhasePage from './pages/PhasePage';
-import Radiografia from './radiografia/Radiografia';
+import Radiografia from '@radiografia-page';
 import { PHASES, SITE_URL } from './shared/phases';
 import { PHASE_CONTENT } from './pages/phase-content';
 

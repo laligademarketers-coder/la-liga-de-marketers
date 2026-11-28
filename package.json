@@ -15,7 +15,9 @@
     "dev": "vite",
     "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.mjs",
     "preview": "vite preview",
-    "astryx": "node node_modules/@astryxdesign/cli/clients/cli/bin/astryx.mjs"
+    "astryx": "node node_modules/@astryxdesign/cli/clients/cli/bin/astryx.mjs",
+    "predev": "node scripts/copy-astryx-css.mjs",
+    "prebuild": "node scripts/copy-astryx-css.mjs"
   },
   "devDependencies": {
     "@astryxdesign/cli": "^0.7.17",
