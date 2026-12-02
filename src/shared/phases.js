@@ -27,3 +27,6 @@ export const SITE_URL = 'https://www.laligademarketers.com';
 
 /** Radiografía: el diagnóstico que decide por qué fase arranca cada clínica. */
 export const RX_PATH = '/radiografia';
+
+/** La agencia para cualquier negocio (búsquedas generales de marketing). */
+export const AGENCY_PATH = '/agencia-de-marketing-digital-cordoba';

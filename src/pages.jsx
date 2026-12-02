@@ -3,8 +3,10 @@
 import React from 'react';
 import Landing from './landing/Landing';
 import PhasePage from './pages/PhasePage';
+import AgencyPage from './pages/AgencyPage';
+import { AGENCY } from './pages/agency-content';
 import Radiografia from './radiografia/Radiografia';
-import { PHASES, SITE_URL } from './shared/phases';
+import { PHASES, SITE_URL, AGENCY_PATH } from './shared/phases';
 import { PHASE_CONTENT } from './pages/phase-content';
 
 const ORG_ID = `${SITE_URL}/#empresa`;
@@ -53,6 +55,39 @@ export const PAGES = [
       ],
     };
   }),
+  {
+    // la agencia para cualquier negocio: apunta a "agencia de marketing digital Córdoba" y "marketing para negocios"
+    path: AGENCY_PATH,
+    render: () => <AgencyPage />,
+    title: `${AGENCY.seoTitle} | La Liga de Marketers`,
+    description: AGENCY.description,
+    priority: '0.9',
+    schema: [
+      {
+        '@type': 'Service',
+        '@id': `${SITE_URL}${AGENCY_PATH}#servicio`,
+        name: 'Agencia de marketing digital',
+        serviceType: 'Marketing digital para negocios',
+        description: AGENCY.description,
+        url: SITE_URL + AGENCY_PATH,
+        provider: { '@id': ORG_ID },
+        areaServed: { '@type': 'City', name: 'Córdoba' },
+        audience: { '@type': 'BusinessAudience', name: 'Pymes, comercios y profesionales' },
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${SITE_URL}${AGENCY_PATH}#faq`,
+        mainEntity: AGENCY.faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'Agencia de marketing digital', item: SITE_URL + AGENCY_PATH },
+        ],
+      },
+    ],
+  },
   {
     // diagnóstico que hace la clínica sola o en vivo con nosotros; decide por qué fase arranca
     path: '/radiografia',

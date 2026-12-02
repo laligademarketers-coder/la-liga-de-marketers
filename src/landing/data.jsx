@@ -50,6 +50,15 @@ export const CLOSING = {
   highlight: 'regalarle ventas a tu competencia directa.',
 };
 
+// Formulario de la página de la agencia (cualquier negocio)
+export const BUSINESS_CHALLENGES = [
+  'Quiero conseguir clientes nuevos todos los meses',
+  'Invierto en publicidad y no veo resultados',
+  'Necesito una web que genere consultas',
+  'Quiero ordenar mis redes sociales',
+  'No sé por dónde empezar',
+];
+
 export const CHALLENGES = [
   'Quiero más pacientes particulares',
   'Necesito llenar turnos de implantes',

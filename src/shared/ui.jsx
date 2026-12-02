@@ -1,7 +1,7 @@
 import React, { useEffect, useLayoutEffect, useState } from 'react';
-import { WA_URL, WA_NUMBER, WA_PHONE_LABEL, CHALLENGES } from '../landing/data';
+import { WA_URL, WA_NUMBER, WA_PHONE_LABEL, CHALLENGES, BUSINESS_CHALLENGES } from '../landing/data';
 import { pushEvent } from '../landing/tracking';
-import { PHASES, RX_PATH } from './phases';
+import { PHASES, RX_PATH, AGENCY_PATH } from './phases';
 
 // useLayoutEffect en el navegador; en el prerender (Node) no hace nada y no emite avisos
 export const useIsoLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
@@ -21,7 +21,8 @@ export function WaLink({ location, className = 'btn-wa', children }) {
   );
 }
 
-export function ContactForm() {
+/** Formulario de contacto. `business` lo adapta a cualquier rubro (página de la agencia); por defecto es para clínicas. */
+export function ContactForm({ business = false }) {
   const [form, setForm] = useState({ name: '', phone: '', clinic: '', challenge: '' });
   const [error, setError] = useState(false);
   const onChange = e => setForm(p => ({ ...p, [e.target.name]: e.target.value }));
@@ -30,24 +31,24 @@ export function ContactForm() {
     if (!form.name.trim() || !form.phone.trim()) { setError(true); return; }
     setError(false);
     const msg = encodeURIComponent(
-      `Hola, soy ${form.name}${form.clinic ? ` de ${form.clinic}` : ''}. Mi WhatsApp es ${form.phone}.${form.challenge ? ` Desafío: ${form.challenge}.` : ''} Quiero hacer la radiografía de mi clínica.`
+      `Hola, soy ${form.name}${form.clinic ? ` de ${form.clinic}` : ''}. Mi WhatsApp es ${form.phone}.${form.challenge ? ` Desafío: ${form.challenge}.` : ''} ${business ? 'Quiero un diagnóstico de mi negocio.' : 'Quiero hacer la radiografía de mi clínica.'}`
     );
-    pushEvent('lead_form_submit', { user_name: form.name, lead_source: 'landing_dental', page: window.location.pathname });
+    pushEvent('lead_form_submit', { user_name: form.name, lead_source: business ? 'agencia' : 'landing_dental', page: window.location.pathname });
     window.open(`https://wa.me/${WA_NUMBER}?text=${msg}`, '_blank');
   };
   return (
     <form className="form" onSubmit={onSubmit} noValidate>
-      <label>Tu nombre<input name="name" value={form.name} onChange={onChange} placeholder="Dr. / Dra. nombre" autoComplete="name" required /></label>
+      <label>Tu nombre<input name="name" value={form.name} onChange={onChange} placeholder={business ? 'Nombre y apellido' : 'Dr. / Dra. nombre'} autoComplete="name" required /></label>
       <label>WhatsApp<input name="phone" type="tel" value={form.phone} onChange={onChange} placeholder="+54 9 351..." autoComplete="tel" required /></label>
-      <label>Clínica / Consultorio<input name="clinic" value={form.clinic} onChange={onChange} placeholder="Nombre de tu clínica" autoComplete="organization" /></label>
+      <label>{business ? 'Negocio / Empresa' : 'Clínica / Consultorio'}<input name="clinic" value={form.clinic} onChange={onChange} placeholder={business ? 'Nombre de tu negocio' : 'Nombre de tu clínica'} autoComplete="organization" /></label>
       <label>Principal desafío
         <select name="challenge" value={form.challenge} onChange={onChange}>
           <option value="">Seleccioná una opción</option>
-          {CHALLENGES.map(c => <option key={c}>{c}</option>)}
+          {(business ? BUSINESS_CHALLENGES : CHALLENGES).map(c => <option key={c}>{c}</option>)}
         </select>
       </label>
       {error && <p className="form-error" role="alert">Completá tu nombre y tu WhatsApp.</p>}
-      <button type="submit">Pedir mi radiografía →</button>
+      <button type="submit">{business ? 'Pedir mi diagnóstico →' : 'Pedir mi radiografía →'}</button>
     </form>
   );
 }
@@ -90,6 +91,7 @@ export function SiteHeader({ current, clock = false }) {
           </a>
         ))}
         <a href={RX_PATH} aria-current={current === RX_PATH ? 'page' : undefined}><small>Gratis · 10 minutos</small>Radiografía de tu clínica</a>
+        <a href={AGENCY_PATH} aria-current={current === AGENCY_PATH ? 'page' : undefined}><small>Para cualquier negocio</small>La agencia</a>
       </div>
     </header>
   );
@@ -100,12 +102,13 @@ export function SiteFooter() {
     <footer className="site-footer t-dark">
       <div className="f-brand">
         <a className="brand" href="/"><img src="/imagenes/logo-icon.png" alt="" width="30" height="30" /><span>La Liga de Marketers</span></a>
-        <p>Marketing odontológico para clínicas y consultorios dentales. Córdoba, Argentina.</p>
+        <p>Agencia de marketing digital en Córdoba, Argentina. Especialistas en clínicas y consultorios dentales.</p>
       </div>
       <nav aria-label="Fases">
         <p>Cómo trabajamos</p>
         {PHASES.map(p => <a key={p.n} href={p.path}>Fase {p.n} · {p.title}</a>)}
         <a href={RX_PATH}>Radiografía de tu clínica (gratis)</a>
+        <a href={AGENCY_PATH}>Agencia de marketing digital para negocios</a>
       </nav>
       <div>
         <p>Contacto</p>
