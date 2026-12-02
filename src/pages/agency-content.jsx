@@ -101,7 +101,7 @@ export const AGENCY = {
   team: {
     kicker: 'Quiénes somos',
     title: 'Detrás de La Liga',
-    text: 'La Liga de Marketers la fundaron Lucas y Mariel Calvet en Córdoba. Nos metemos de lleno en cada negocio: conocemos su rubro, su equipo y sus números como si fueran nuestros, y estamos en cada reunión.',
+    text: 'La Liga de Marketers la fundaron Lucas y Mariel en Córdoba. Nos metemos de lleno en cada negocio: conocemos su rubro, su equipo y sus números como si fueran nuestros, y estamos en cada reunión.',
   },
   faqs: [
     { q: '¿Con qué tipo de negocios trabajan?', a: 'Con cualquier negocio dispuesto a invertir para crecer: pymes, empresas de servicios, comercios y profesionales. Nuestra especialidad son las clínicas dentales, y en cada rubro nuevo empezamos por estudiar el mercado para volvernos expertos en él.' },
