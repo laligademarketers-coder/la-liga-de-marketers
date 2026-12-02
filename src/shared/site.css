@@ -173,3 +173,28 @@
   .ph-title{font-size:clamp(36px,4.8vw,76px)}
   .ph-block h2.display{font-size:clamp(30px,3.6vw,54px)}
 }
+
+/* ── Página de la agencia ── */
+.ag-proof{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:880px;margin:52px 0 0;padding:0}
+.ag-proof li{display:flex;flex-direction:column;gap:6px;padding:18px 20px;border-radius:18px;border:1px solid var(--line);background:var(--surface)}
+.ag-proof b{font-family:var(--display);font-weight:400;font-size:clamp(28px,2.6vw,40px);line-height:1;color:var(--gold)}
+.ag-proof span{font-size:12px;line-height:1.45;color:var(--muted)}
+.ag-vertical{position:relative}
+.ag-vertical.is-specialty{border-color:var(--pink);box-shadow:0 0 0 1px var(--pink) inset}
+.ag-badge{align-self:flex-start;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:var(--v);color:#fff}
+.ag-focus{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--pink)}
+.ag-niche{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:40px 0 0;padding:0;counter-reset:none}
+.ag-niche li{display:flex;flex-direction:column;gap:8px;padding:24px 22px;border-radius:20px;border:1px solid var(--line);background:var(--surface)}
+.ag-niche b{font-family:var(--display);font-weight:400;font-size:34px;line-height:1;color:var(--pink)}
+.ag-niche h3{font-size:17px;font-weight:800;line-height:1.25}
+.ag-niche p{font-size:14.5px;line-height:1.6;color:var(--muted)}
+.ag-quote{margin:0}
+.ag-quote blockquote{margin:0;font-size:16px;line-height:1.65}
+.ag-quote figcaption{display:flex;flex-direction:column;gap:2px;margin-top:8px}
+.ag-quote figcaption span{font-size:13px;color:var(--muted)}
+.ph-block .lead{margin:0 0 8px}
+@media (max-width:980px){.ag-niche{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){
+  .ag-proof{grid-template-columns:minmax(0,1fr);margin-top:36px}
+  .ag-niche{grid-template-columns:minmax(0,1fr)}
+}

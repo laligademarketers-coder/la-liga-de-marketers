@@ -3,20 +3,45 @@
 
 export const AGENCY = {
   seoTitle: 'Agencia de marketing digital en Córdoba',
-  description: 'Agencia de marketing digital en Córdoba para negocios que quieren crecer: diagnosticamos tu negocio con el Método Radiografía, instalamos un sistema de captación de clientes (Google Ads, Meta Ads, web y WhatsApp) y fortalecemos tus redes. Diagnóstico inicial sin costo.',
+  description: 'Agencia de marketing digital en Córdoba para negocios que quieren crecer: nos volvemos expertos en tu rubro, diagnosticamos tu negocio con el Método Radiografía y armamos una estrategia a medida para conseguir clientes de alto valor. Diagnóstico inicial sin costo.',
   kicker: 'Agencia de marketing digital · Córdoba',
   h1: 'Agencia de marketing digital en Córdoba para negocios que quieren crecer',
-  lead: 'No vendemos campañas sueltas. Primero diagnosticamos tu negocio y después invertimos donde rinde, para que consigas clientes todos los meses. Trabajamos con pymes, comercios y profesionales dispuestos a invertir para crecer.',
+  lead: 'No vendemos campañas sueltas. Nos metemos en tu rubro, diagnosticamos tu negocio y armamos una estrategia a medida del objetivo que buscás, para que consigas clientes de alto valor todos los meses. Trabajamos con pymes, comercios y profesionales dispuestos a invertir para crecer.',
+  proofBar: [
+    { value: '2.021', label: 'consultas generadas para un cliente en 4 meses' },
+    { value: '$1.111', label: 'costo promedio por consulta' },
+    { value: 'Semanal', label: 'reunión de seguimiento con cada cliente' },
+  ],
   why: {
     title: 'Por qué la publicidad sola no alcanza',
-    text: 'La mayoría de los negocios que llegan a nosotros ya probó con publicidad o con otra agencia. Llegaron mensajes, pero no clientes. Casi nunca falló el anuncio: faltaba una web que explique la propuesta, alguien que responda a tiempo o un seguimiento hasta la venta. Por eso empezamos siempre por un diagnóstico.',
+    text: 'La mayoría de los negocios que llegan a nosotros ya probó con publicidad o con otra agencia. Llegaron mensajes, pero no clientes. Casi nunca falló el anuncio: faltaba entender al cliente del rubro, una web que explique la propuesta, alguien que responda a tiempo o un seguimiento hasta la venta. Por eso empezamos siempre por un diagnóstico.',
   },
   forWho: [
     'Pymes y empresas de servicios que dependen del boca en boca y quieren clientes nuevos todos los meses.',
-    'Profesionales y consultorios con servicios de alto valor: salud, estética, legales, inmobiliarias, educación.',
+    'Profesionales y consultorios con servicios de alto valor que quieren llenar su agenda.',
     'Comercios y marcas que invierten en redes o publicidad y no saben qué les devuelve.',
     'Negocios que ya probaron con una agencia y no vieron resultados medibles.',
   ],
+  // rubros: en cada uno buscamos el servicio de mayor valor y el cliente que lo paga
+  verticals: [
+    { title: 'Salud y odontología', focus: 'Implantes, ortodoncia y estética dental', text: 'Nuestra especialidad: pacientes particulares para los tratamientos de mayor valor, no más volumen de obra social.', isSpecialty: true },
+    { title: 'Estética y bienestar', focus: 'Tratamientos y paquetes de mayor ticket', text: 'Consultas de personas decididas, con la confianza construida antes de que pregunten el precio.' },
+    { title: 'Servicios profesionales', focus: 'Estudios jurídicos, contables y consultoras', text: 'Clientes que buscan al especialista y valoran la experiencia más que el precio.' },
+    { title: 'Inmobiliarias y construcción', focus: 'Propietarios, inversores y obras', text: 'Consultas calificadas para operaciones de alto valor, filtradas antes de llegar al equipo comercial.' },
+    { title: 'Educación y capacitación', focus: 'Cursos, carreras e inscripciones', text: 'Inscriptos para cada cohorte, con un recorrido que acompaña la decisión hasta la matrícula.' },
+    { title: 'Comercios y servicios técnicos', focus: 'Ventas y trabajos de mayor monto', text: 'Clientes de tu zona que necesitan lo que hacés hoy, y los trabajos que más te dejan.' },
+  ],
+  niche: {
+    kicker: 'Estrategia a la medida',
+    title: 'Nos volvemos expertos en tu rubro',
+    text: 'Cada nicho tiene su cliente, su ticket y sus objeciones. Antes de invertir un peso, estudiamos tu mercado para encontrar dónde está el alto valor de tu negocio y cómo llegar a él.',
+    steps: [
+      { title: 'Estudiamos tu mercado', text: 'Competencia, precios, qué busca tu cliente en Google y qué le preguntan a tu equipo antes de comprar.' },
+      { title: 'Encontramos tu alto valor', text: 'Identificamos el servicio que más te deja y el cliente dispuesto a pagarlo: ahí ponemos el foco.' },
+      { title: 'Armamos la oferta y el mensaje', text: 'Una propuesta clara para ese cliente, con las respuestas a sus dudas antes de que las haga.' },
+      { title: 'Medimos y ajustamos', text: 'Probamos, medimos el costo por cliente y movemos la inversión a lo que funciona.' },
+    ],
+  },
   method: {
     title: 'Método Radiografía',
     text: 'Ningún médico trata sin una radiografía. Nosotros tampoco: cada negocio está en una etapa distinta. En una primera charla sin costo vemos dónde estás parado y por qué fase conviene empezar, siempre de lo más barato a lo más caro, para que la inversión no se pierda en el camino.',
@@ -26,6 +51,15 @@ export const AGENCY = {
     { n: 2, cost: '$$', name: 'Captación', title: 'Sistema de captación de clientes', text: 'Google Ads, Meta Ads, landings por servicio y WhatsApp, conectados y medidos: sabés cuánto invertiste y cuántos clientes conseguiste.' },
     { n: 3, cost: '$$$', name: 'Presencia', title: 'Redes sociales y community manager', text: 'Contenido y comunidad para que te elijan por confianza y dependas menos de la publicidad paga.' },
   ],
+  // el recorrido con cada cliente, de la primera charla al crecimiento
+  process: [
+    { when: 'Paso 1', title: 'Diagnóstico sin costo', text: 'Una charla de 30 minutos para entender tu negocio, tu objetivo y en qué etapa estás.' },
+    { when: 'Paso 2', title: 'Propuesta a medida', text: 'Te presentamos la fase por la que conviene arrancar, qué vamos a hacer, la inversión y la meta que vamos a medir.' },
+    { when: 'Paso 3', title: 'Inmersión en tu rubro', text: 'Estudiamos tu mercado, tu competencia y a tu cliente ideal, y definimos el servicio de mayor valor a impulsar.' },
+    { when: 'Paso 4', title: 'Implementación', text: 'Armamos las bases o el sistema de captación: web, campañas, WhatsApp, CRM y medición, todo conectado.' },
+    { when: 'Paso 5', title: 'Seguimiento semanal', text: 'Una reunión corta cada semana y un reporte con inversión, consultas, clientes y costo por cliente.' },
+    { when: 'Paso 6', title: 'Optimizar y escalar', text: 'Con datos reales decidimos juntos: ajustar, sumar canales o pasar a la siguiente fase.' },
+  ],
   deliverables: [
     { title: 'Diagnóstico de tu negocio', text: 'Revisamos web, Google, redes, atención y cómo llega hoy cada cliente, para saber qué conviene hacer primero.' },
     { title: 'Web y landing pages', text: 'Páginas pensadas para convertir visitas en consultas, con WhatsApp y formulario a un toque.' },
@@ -34,26 +68,47 @@ export const AGENCY = {
     { title: 'CRM y atención por WhatsApp', text: 'Guiones de respuesta y seguimiento para que ninguna consulta se pierda antes de la venta.' },
     { title: 'Medición de punta a punta', text: 'GTM y GA4: inversión, consultas y clientes, mes a mes, sin números inflados.' },
   ],
+  commitment: {
+    kicker: 'Nuestro compromiso',
+    title: 'Resultados reales, no promesas',
+    items: [
+      'Te mostramos números, no likes: inversión, consultas, clientes y costo por cliente, todos los meses.',
+      'Nos reunimos cada semana para revisar resultados y decidir los próximos pasos.',
+      'Hablás directo con los fundadores, no con un ejecutivo de cuentas que cambia cada tres meses.',
+      'Empezamos por lo que más rinde y recién después sumamos inversión.',
+      'En clínicas dentales lo ponemos por escrito: si al mes 3 no llegamos a 20 turnos por mes, el mes 4 no se cobra.',
+    ],
+  },
+  caseStudy: {
+    kicker: 'Caso real · Agosto–noviembre 2026',
+    title: 'Una clínica dental de Córdoba, 4 meses con el sistema de captación',
+    text: 'Combinamos Meta Ads y Google Ads con landings y atención por WhatsApp. Meta trajo el mayor volumen al menor costo; Google, las consultas de personas que ya estaban buscando el tratamiento.',
+    items: [
+      { value: '2.021', label: 'consultas en 4 meses' },
+      { value: '505', label: 'consultas promedio por mes' },
+      { value: '$1.111', label: 'costo promedio por consulta' },
+    ],
+    note: 'Costo por consulta: $837 en Meta Ads y $1.512 en Google Ads. El 14,2% de los clics terminó en consulta.',
+  },
+  // Testimonios reales de clientes: la sección aparece sola cuando hay al menos uno cargado.
+  // { quote: '...', name: 'Nombre Apellido', role: 'Cargo · Negocio' }
+  testimonials: [],
   specialty: {
     kicker: 'Nuestra especialidad',
     title: 'Marketing para clínicas dentales',
     text: 'Donde más experiencia tenemos es en salud dental: clínicas y consultorios que quieren llenar su agenda con pacientes particulares para implantes, ortodoncia y estética.',
-    cta: 'Ver marketing para clínicas dentales',
   },
-  results: {
-    title: 'Resultados reales · Agosto–noviembre 2026',
-    note: 'Promedio mensual de una clínica dental que atendemos en Córdoba, con Meta Ads y Google Ads.',
-    items: [
-      { value: '505', label: 'clientes potenciales por mes' },
-      { value: '$1.111', label: 'costo promedio por consulta' },
-      { value: '14,2%', label: 'de los clics se convierten en consulta' },
-    ],
+  team: {
+    kicker: 'Quiénes somos',
+    title: 'Detrás de La Liga',
+    text: 'La Liga de Marketers la fundaron Lucas y Mariel Calvet en Córdoba. Nos metemos de lleno en cada negocio: conocemos su rubro, su equipo y sus números como si fueran nuestros, y estamos en cada reunión.',
   },
   faqs: [
-    { q: '¿Con qué tipo de negocios trabajan?', a: 'Con cualquier negocio dispuesto a invertir para crecer: pymes, empresas de servicios, comercios y profesionales. Nuestra especialidad son las clínicas dentales, pero el método funciona igual en otros rubros.' },
-    { q: '¿Qué diferencia a La Liga de otra agencia de marketing?', a: 'Empezamos por un diagnóstico y no por la publicidad, avanzamos de lo más barato a lo más caro y medimos todo: inversión, consultas y clientes. Además hablás directo con los fundadores.' },
+    { q: '¿Con qué tipo de negocios trabajan?', a: 'Con cualquier negocio dispuesto a invertir para crecer: pymes, empresas de servicios, comercios y profesionales. Nuestra especialidad son las clínicas dentales, y en cada rubro nuevo empezamos por estudiar el mercado para volvernos expertos en él.' },
+    { q: '¿Qué diferencia a La Liga de otra agencia de marketing?', a: 'Empezamos por un diagnóstico y no por la publicidad, armamos la estrategia a medida de tu rubro y de tu objetivo, avanzamos de lo más barato a lo más caro y medimos todo: inversión, consultas y clientes. Además hablás directo con los fundadores.' },
     { q: '¿Cuánto hay que invertir?', a: 'Depende de la etapa de tu negocio y de tus objetivos. Lo definimos después del diagnóstico inicial, con una propuesta concreta y sin costos sorpresa.' },
     { q: '¿En cuánto tiempo se ven resultados?', a: 'Si hay que armar las bases, la Fase 1 dura 30 días. Con el sistema de captación en marcha, las primeras consultas llegan en las primeras semanas de campaña.' },
+    { q: '¿Cómo me entero de lo que pasa con mi inversión?', a: 'Con una reunión semanal y un reporte con inversión, consultas, clientes y costo por cliente. Medimos todo con Google Tag Manager y Google Analytics.' },
     { q: '¿Dónde están?', a: 'Somos una agencia de marketing digital de Córdoba, Argentina.' },
   ],
 };

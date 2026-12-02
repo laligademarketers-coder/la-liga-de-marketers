@@ -11,6 +11,9 @@ import { watchTheme } from '../shared/theme';
 /** La agencia para cualquier negocio: misma estructura y estilos que las páginas de fase. */
 export default function AgencyPage() {
   const root = useRef(null);
+  // fondos alternados blanco / negro entre bloques (ver shared/themes.css)
+  let k = 0;
+  const alt = () => (k++ % 2 ? 't-dark' : 't-light');
 
   useIsoLayoutEffect(() => {
     document.body.classList.add('is-landing');
@@ -31,6 +34,9 @@ export default function AgencyPage() {
             <WaLink location="agencia_hero" className="btn-wa lg">Pedir mi diagnóstico sin costo</WaLink>
             <a className="btn-ghost" href="#como">Cómo trabajamos</a>
           </div>
+          <ul className="ag-proof" aria-label="Resultados">
+            {c.proofBar.map(p => <li key={p.label}><b>{p.value}</b><span>{p.label}</span></li>)}
+          </ul>
         </section>
 
         <section className="ph-block ph-why t-violet">
@@ -38,12 +44,38 @@ export default function AgencyPage() {
           <p className="rv">{c.why.text}</p>
         </section>
 
-        <section className="ph-block t-light">
+        <section className={`ph-block ${alt()}`}>
           <h2 className="display rv">Es para tu negocio si…</h2>
           <ul className="ph-checks rv-stagger">{c.forWho.map(t => <li key={t}>{t}</li>)}</ul>
         </section>
 
-        <section className="ph-block t-dark" id="como">
+        <section className={`ph-block ${alt()}`}>
+          <p className="kicker rv">Rubros</p>
+          <h2 className="display rv">Con quiénes trabajamos</h2>
+          <div className="ph-cards rv-stagger">
+            {c.verticals.map(v => (
+              <article className={`ph-card ag-vertical${v.isSpecialty ? ' is-specialty' : ''}`} key={v.title}>
+                {v.isSpecialty && <span className="ag-badge">Especialidad</span>}
+                <h3>{v.title}</h3>
+                <span className="ag-focus">{v.focus}</span>
+                <p>{v.text}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className={`ph-block ${alt()}`}>
+          <p className="kicker rv">{c.niche.kicker}</p>
+          <h2 className="display rv">{c.niche.title}</h2>
+          <p className="lead rv">{c.niche.text}</p>
+          <ol className="ag-niche rv-stagger">
+            {c.niche.steps.map((s, i) => (
+              <li key={s.title}><b>{String(i + 1).padStart(2, '0')}</b><h3>{s.title}</h3><p>{s.text}</p></li>
+            ))}
+          </ol>
+        </section>
+
+        <section className={`ph-block ${alt()}`} id="como">
           <p className="kicker rv">Cómo trabajamos</p>
           <h2 className="display rv">{c.method.title}</h2>
           <p className="lead rv">{c.method.text}</p>
@@ -58,7 +90,53 @@ export default function AgencyPage() {
           </div>
         </section>
 
-        <section className="ph-block t-light">
+        <section className={`ph-block ${alt()}`}>
+          <p className="kicker rv">Paso a paso</p>
+          <h2 className="display rv">Así trabajamos con cada cliente</h2>
+          <div className="ph-steps">
+            <div className="ph-line" aria-hidden="true"><i /></div>
+            {c.process.map(s => (
+              <article className="ph-step" key={s.title}>
+                <span className="when">{s.when}</span>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="ph-block t-violet">
+          <p className="kicker rv">{c.commitment.kicker}</p>
+          <h2 className="display rv">{c.commitment.title}</h2>
+          <ul className="ph-checks gold rv-stagger">{c.commitment.items.map(t => <li key={t}>{t}</li>)}</ul>
+        </section>
+
+        <section className={`ph-block ph-results ${alt()}`}>
+          <p className="kicker rv">{c.caseStudy.kicker}</p>
+          <h2 className="display rv">{c.caseStudy.title}</h2>
+          <p className="lead rv">{c.caseStudy.text}</p>
+          <div className="ph-nums rv-stagger">
+            {c.caseStudy.items.map(r => <div key={r.label}><b className="display">{r.value}</b><span>{r.label}</span></div>)}
+          </div>
+          <p className="ph-note rv">{c.caseStudy.note}</p>
+        </section>
+
+        {c.testimonials.length > 0 && (
+          <section className={`ph-block ${alt()}`}>
+            <p className="kicker rv">Clientes</p>
+            <h2 className="display rv">Lo que dicen de trabajar con nosotros</h2>
+            <div className="ph-cards rv-stagger">
+              {c.testimonials.map(t => (
+                <figure className="ph-card ag-quote" key={t.name}>
+                  <blockquote>“{t.quote}”</blockquote>
+                  <figcaption><b>{t.name}</b><span>{t.role}</span></figcaption>
+                </figure>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <section className={`ph-block ${alt()}`}>
           <p className="kicker rv">Qué hacemos</p>
           <h2 className="display rv">Marketing para negocios, de punta a punta</h2>
           <div className="ph-cards rv-stagger">
@@ -72,15 +150,7 @@ export default function AgencyPage() {
           </div>
         </section>
 
-        <section className="ph-block ph-results t-dark">
-          <p className="kicker rv">{c.results.title}</p>
-          <div className="ph-nums rv-stagger">
-            {c.results.items.map(r => <div key={r.label}><b className="display">{r.value}</b><span>{r.label}</span></div>)}
-          </div>
-          <p className="ph-note rv">{c.results.note}</p>
-        </section>
-
-        <section className="ph-block ph-next t-light">
+        <section className={`ph-block ph-next ${alt()}`}>
           <a href="/" className="next-card rv">
             <span className="kicker">{c.specialty.kicker}</span>
             <b className="display">{c.specialty.title}</b>
@@ -89,7 +159,13 @@ export default function AgencyPage() {
           </a>
         </section>
 
-        <section className="ph-block ph-faq t-dark">
+        <section className={`ph-block ph-why ${alt()}`}>
+          <p className="kicker rv">{c.team.kicker}</p>
+          <h2 className="display rv">{c.team.title}</h2>
+          <p className="rv">{c.team.text}</p>
+        </section>
+
+        <section className={`ph-block ph-faq ${alt()}`}>
           <h2 className="display rv">Preguntas frecuentes</h2>
           <div className="rv-stagger">
             {c.faqs.map(f => (
