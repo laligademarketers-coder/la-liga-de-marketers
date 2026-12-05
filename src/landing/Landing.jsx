@@ -7,6 +7,7 @@ import { SiteHeader, SiteFooter, WaLink, ContactForm, useIsoLayoutEffect } from 
 import './landing.css';
 import '../shared/site.css';
 import '../shared/themes.css';
+import '../shared/brand.css';
 import { watchTheme } from '../shared/theme';
 
 const fmt = n => n.toLocaleString('es-AR');

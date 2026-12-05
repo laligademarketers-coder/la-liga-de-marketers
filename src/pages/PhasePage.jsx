@@ -6,6 +6,7 @@ import { initPageMotion } from './motion';
 import '../landing/landing.css';
 import '../shared/site.css';
 import '../shared/themes.css';
+import '../shared/brand.css';
 import { watchTheme } from '../shared/theme';
 
 /** Indicador 1 · 2 · 3: muestra en qué fase está la página y enlaza a las otras. */

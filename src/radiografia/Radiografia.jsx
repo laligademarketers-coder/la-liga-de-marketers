@@ -6,6 +6,7 @@ import { WA_NUMBER } from '../landing/data';
 import { pushEvent } from '../landing/tracking';
 import '../landing/landing.css';
 import '../shared/themes.css';
+import '../shared/brand.css';
 import './radiografia.css';
 
 const KEY = 'radiografia-v1';

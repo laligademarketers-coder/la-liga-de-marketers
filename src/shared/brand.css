@@ -1,0 +1,37 @@
+/* ── Design system "La Liga de Marketers" (artifact Design System, dic 2026) ──
+   Tres voces tipográficas + mono para datos:
+   · Unbounded (--display): titulares. 700–800, interletrado negativo. Nunca debajo de 18px.
+   · Instrument Serif itálica (--accent): UNA palabra por titular (el <em> del título).
+   · Geist (--body): todo lo que se lee.
+   · Geist Mono (--mono): métricas y etiquetas.
+   Los colores viven en landing.css (:root) y shared/themes.css (Noche / Claro / Violeta). */
+
+@font-face{font-family:Unbounded;src:url(/fonts/Unbounded-Variable.woff2) format('woff2');font-weight:200 900;font-style:normal;font-display:swap}
+@font-face{font-family:'Instrument Serif';src:url(/fonts/InstrumentSerif-Italic.woff2) format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'Instrument Serif';src:url(/fonts/InstrumentSerif-Regular.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Geist;src:url(/fonts/Geist-Variable.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:'Geist Mono';src:url(/fonts/GeistMono-Variable.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+
+/* titulares: Unbounded en caja normal (en mayúsculas es demasiado ancha) */
+.display{font-family:var(--display);font-weight:800;letter-spacing:-.035em;line-height:1.02;text-transform:none;padding-top:0;text-wrap:balance}
+.closing-q{font-family:var(--display);font-weight:700;letter-spacing:-.035em}
+.d-card h3,.ph-step h3{font-family:var(--display);font-weight:700;text-transform:none;letter-spacing:-.025em;padding-top:0}
+
+/* acento: la palabra que quiebra el titular */
+.display em,.closing-q em{font-family:var(--accent);font-style:italic;font-weight:400;letter-spacing:-.01em;font-size:1.1em;line-height:.9;color:var(--pink)}
+
+/* datos: las métricas son protagonistas, en mono */
+.agenda-meta b,.m-hud b,.out .x,.d-count b,.d-card.goal b,.g-bar b,.g-bill .free b,.ph-nums b,.ph-guarantee>b,
+.ag-proof b,.ag-niche b,.fase-card .front .num,.ph-card .n,.extra .front .n,.hero-time,.clock,.stepper b,
+.pain .n,.rx-areas b,.rx-scores b{
+  font-family:var(--mono);font-weight:500;font-style:normal;letter-spacing:-.04em;text-transform:none}
+.ph-nums b.display{font-weight:500}
+
+/* etiquetas: Geist Mono en mayúsculas */
+.kicker,.d-card .when,.ph-step .when,.ph-card .n,.ag-badge,.rx-label,.rx-found small,.rx-path small{
+  font-family:var(--mono);font-weight:500;letter-spacing:.12em}
+.kicker{font-size:12px}
+
+/* botón principal: primario del tema (violeta-profundo en Claro, orquídea en Noche y Violeta) */
+.form button{background:var(--cta);color:var(--on-cta)}
+.rx-link{background:var(--cta);color:var(--on-cta)!important}

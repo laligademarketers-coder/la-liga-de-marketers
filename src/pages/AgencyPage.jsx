@@ -6,6 +6,7 @@ import { initPageMotion } from './motion';
 import '../landing/landing.css';
 import '../shared/site.css';
 import '../shared/themes.css';
+import '../shared/brand.css';
 import { watchTheme } from '../shared/theme';
 
 /** La agencia para cualquier negocio: misma estructura y estilos que las páginas de fase. */
