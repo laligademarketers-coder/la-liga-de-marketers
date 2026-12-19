@@ -1,7 +1,7 @@
 // Registro de páginas: lo usan el cliente (main.jsx), el prerender (entry-server + scripts/prerender.mjs)
 // y el sitemap. Para sumar una página: agregarla acá con su componente y sus metadatos.
 import React from 'react';
-import Landing from './landing/Landing';
+import HomePage from './pages/HomePage';
 import PhasePage from './pages/PhasePage';
 import AgencyPage from './pages/AgencyPage';
 import { AGENCY } from './pages/agency-content';
@@ -14,7 +14,7 @@ const ORG_ID = `${SITE_URL}/#empresa`;
 export const PAGES = [
   {
     path: '/',
-    render: () => <Landing />,
+    render: () => <HomePage />,
     title: 'Marketing odontológico en Córdoba | La Liga de Marketers',
     description: 'Marketing para clínicas y consultorios dentales en Córdoba, en 3 fases: preparamos tu clínica, instalamos el sistema de captación de pacientes y fortalecemos tus redes. Radiografía de tu clínica sin costo.',
     priority: '1.0',
