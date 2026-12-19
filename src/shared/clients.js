@@ -1,34 +1,43 @@
-// Resultados de los negocios con los que trabajamos (Meta Ads, últimos 6 meses).
-// Fuente: Administrador de anuncios de cada cuenta, 18/06/2026 al 17/12/2026. Para actualizar, editar solo este archivo.
-export const CLIENTS_PERIOD = 'Meta Ads · junio a diciembre 2026';
+// Resultados de los negocios con los que trabajamos en Meta Ads (Facebook e Instagram).
+// Fuente: informes exportados del Administrador de anuncios de cada cuenta, 1/07/2026 al 19/12/2026
+// (Don Esteban hasta el 18/12). Se suman todas las campañas con inversión del período.
+// "Consultas" = mensajes iniciados + formularios completados + llamadas. Para actualizar, editar solo este archivo.
+export const CLIENTS_PERIOD = 'Meta Ads · julio a diciembre 2026';
 
 export const CLIENTS = [
   {
     name: 'Salud Odontológica Integral', sector: 'Clínica dental · Córdoba', dental: true,
-    main: { value: '693', label: 'conversaciones por WhatsApp' },
-    stats: [{ value: '$890', label: 'costo por conversación' }, { value: '89.925', label: 'personas alcanzadas' }],
+    main: { value: '2.118', label: 'consultas de pacientes' },
+    stats: [{ value: '1.420', label: 'formularios completados' }, { value: '698', label: 'conversaciones por WhatsApp' }, { value: '$723', label: 'costo promedio por consulta' }],
   },
   {
     name: 'Odontodos', sector: 'Consultorio dental', dental: true,
-    main: { value: '96', label: 'conversaciones por WhatsApp' },
-    stats: [{ value: '$818', label: 'costo por conversación' }, { value: '11.007', label: 'personas alcanzadas' }],
+    main: { value: '675', label: 'consultas de pacientes' },
+    stats: [{ value: '578', label: 'formularios completados' }, { value: '97', label: 'conversaciones por WhatsApp' }, { value: '$675', label: 'costo promedio por consulta' }],
   },
   {
     name: 'Don Jorge Argentina Grill', sector: 'Restaurante y catering',
-    main: { value: '825', label: 'clientes potenciales por formulario' },
-    stats: [{ value: 'USD 1,50', label: 'costo por cliente potencial' }, { value: '1.594', label: 'conversaciones por mensaje' }, { value: '78', label: 'llamadas desde el anuncio' }],
+    main: { value: '1.303', label: 'consultas de clientes' },
+    stats: [{ value: '825', label: 'formularios completados' }, { value: '400', label: 'conversaciones por mensaje' }, { value: '78', label: 'llamadas desde el anuncio' }, { value: 'USD 1,81', label: 'costo promedio por consulta' }],
   },
   {
     name: 'CP Club Service', sector: 'Tecnología',
-    main: { value: '746', label: 'conversaciones por WhatsApp' },
-    stats: [{ value: 'USD 1,71', label: 'costo por conversación' }],
+    main: { value: '594', label: 'conversaciones por WhatsApp' },
+    stats: [{ value: 'USD 1,77', label: 'costo promedio por conversación' }],
   },
   {
     name: 'Don Esteban Sauces USA', sector: 'Tienda online · Estados Unidos',
     main: { value: '26', label: 'ventas en la tienda online' },
-    stats: [{ value: 'USD 25,20', label: 'costo por venta' }],
+    stats: [{ value: '3.510', label: 'visitas a la tienda' }, { value: '175', label: 'productos agregados al carrito' }],
+  },
+  {
+    name: 'Profe Amor por la Biología', sector: 'Material educativo · tienda online',
+    main: { value: '15', label: 'ventas en la tienda online' },
+    stats: [{ value: '1.882', label: 'clics hacia la tienda' }, { value: '70', label: 'productos agregados al carrito' }],
   },
 ];
 
-/** Total de conversaciones iniciadas (WhatsApp, Messenger e Instagram) sumando todas las cuentas. */
-export const CLIENTS_TOTAL_CONVERSATIONS = '3.131';
+/** Consultas sumando todas las cuentas: mensajes, formularios y llamadas. */
+export const CLIENTS_TOTAL_CONTACTS = '4.690';
+/** Ventas online sumando las tiendas. */
+export const CLIENTS_TOTAL_SALES = '41';

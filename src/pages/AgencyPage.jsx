@@ -5,7 +5,7 @@ import { AGENCY as c } from './agency-content';
 import { initPageMotion } from './motion';
 import { Icon, IconBadge, More, Founders, CompareBars, Ecosystem, Waves, ToolStrip, TOOLS, CASE_COSTS, ShaderBg, PhotoCollage, ClientCards } from './bento/parts';
 import { initTilt } from './bento/tilt';
-import { CLIENTS, CLIENTS_PERIOD, CLIENTS_TOTAL_CONVERSATIONS } from '../shared/clients';
+import { CLIENTS, CLIENTS_PERIOD, CLIENTS_TOTAL_CONTACTS, CLIENTS_TOTAL_SALES } from '../shared/clients';
 import { PHOTOS } from '../shared/photos';
 import '../landing/landing.css';
 import '../shared/site.css';
@@ -87,7 +87,7 @@ export default function AgencyPage() {
           <div className="bx-wrap">
             <div className="bx-head rv">
               <div><span className="bx-label">{CLIENTS_PERIOD}</span><h2 style={{ marginTop: 14 }}>Los números de los negocios con los que trabajamos</h2></div>
-              <p>Más de {CLIENTS_TOTAL_CONVERSATIONS} conversaciones con clientes potenciales en 6 meses, en rubros muy distintos. Cada estrategia se arma a medida del negocio.</p>
+              <p>{CLIENTS_TOTAL_CONTACTS} consultas (mensajes, formularios y llamadas) y {CLIENTS_TOTAL_SALES} ventas online en 6 meses, en rubros muy distintos. Cada estrategia se arma a medida del negocio.</p>
             </div>
             <div className="rv-stagger"><ClientCards clients={CLIENTS} /></div>
           </div>

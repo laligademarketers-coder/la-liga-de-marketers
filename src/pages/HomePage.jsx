@@ -6,7 +6,7 @@ import Calculator from '../landing/Calculator';
 import { initPageMotion } from './motion';
 import { Icon, IconBadge, More, Founders, CompareBars, Ecosystem, Waves, ToolStrip, TOOLS, CASE_COSTS, ShaderBg, PhotoCollage, ClientCards } from './bento/parts';
 import { initTilt } from './bento/tilt';
-import { CLIENTS, CLIENTS_PERIOD, CLIENTS_TOTAL_CONVERSATIONS } from '../shared/clients';
+import { CLIENTS, CLIENTS_PERIOD } from '../shared/clients';
 import { PHOTOS } from '../shared/photos';
 import '../landing/landing.css';
 import '../shared/site.css';
@@ -93,7 +93,7 @@ export default function HomePage() {
           <div className="bx-wrap">
             <div className="bx-head rv">
               <div><span className="bx-label">{CLIENTS_PERIOD}</span><h2 style={{ marginTop: 14 }}>Clínicas que ya trabajan con nosotros</h2></div>
-              <p>Conversaciones reales de pacientes por WhatsApp, con el costo de cada una. También trabajamos con negocios de otros rubros: <a href="/agencia-de-marketing-digital-cordoba#resultados" style={{ color: 'var(--bx-vt)' }}>ver todos los resultados</a>.</p>
+              <p>Consultas reales de pacientes, por formulario y por WhatsApp, con lo que costó cada una. También trabajamos con negocios de otros rubros: <a href="/agencia-de-marketing-digital-cordoba#resultados" style={{ color: 'var(--bx-vt)' }}>ver todos los resultados</a>.</p>
             </div>
             <div className="rv-stagger"><ClientCards clients={CLIENTS.filter(x => x.dental)} /></div>
           </div>
