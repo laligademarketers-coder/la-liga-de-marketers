@@ -1,7 +1,7 @@
 // Piezas del formato "bento": tarjetas oscuras con borde fino, visuales de datos hechos en código (sin fotos).
 // Las usan la home (HomePage) y la página de la agencia (AgencyPage).
 import React from 'react';
-import Shape3D from './Shape3D';
+import RubikCube from './RubikCube';
 
 const PATHS = {
   search: <><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></>,
@@ -206,7 +206,7 @@ export function HeroVisual({ big, mini, side, photo, label }) {
     <div className="bx-hv rv-stagger" aria-label={label}>
       <div className="bx-card bx-hv-big bx-glow bx-tilt">
         <div className="bx-hv-num"><b data-count={big.value}>{big.value}</b><span>{big.label}</span></div>
-        <Shape3D />
+        <RubikCube />
       </div>
       <div className="bx-hv-photo"><Photo photo={photo} /></div>
       <div className="bx-card bx-hv-mini"><b>{mini.value}</b><span>{mini.label}</span></div>
