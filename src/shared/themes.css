@@ -3,29 +3,29 @@
    La barra fija, el índice y el aviso de scroll toman el tema de la sección que tienen debajo
    (body[data-top], lo actualiza watchTheme en theme.js). */
 
-/* Tokens del design system "La Liga de Marketers" (artifact Design System, dic 2026):
-   t-dark = Noche, t-light = Claro, t-violet = bloque de impacto en violeta-profundo.
-   --pink = marca-fuerte (acento de texto), --v / --cta = fondo de botón, --on-cta = su texto. */
+/* Paleta 60/30/10: blanco #FFFFFF (principal), negro #111111 (secundario), violeta #6A2696 (acento).
+   t-light = blanco, t-dark = negro, t-violet = bloque de acento (usar poco).
+   --pink = acento de texto (en fondo negro, un violeta más claro para que se lea), --cta / --on-cta = botón. */
 .t-dark,
 [data-top="dark"] :is(.topbar,.chapters,.scroll-hint){
-  --bg:#12071f; --bg2:#1d0b33; --ink:#f8f0f9; --muted:#c3b0cf; --dim:#9a86a8;
-  --pink:#e388d6; --gold:#e388d6; --os:#2a1149; --os-ink:#9a86a8; --line:#3a1d5e;
-  --glow:#2a0f45; --surface:rgba(255,255,255,.03); --field:rgba(0,0,0,.35); --scrim:18,7,31;
-  --cta:#e388d6; --on-cta:#170a28;
+  --bg:#111111; --bg2:#1c1c1c; --ink:#ffffff; --muted:#b8b8b8; --dim:#8f8f8f;
+  --pink:#c49ae0; --gold:#c49ae0; --os:#262626; --os-ink:#8f8f8f; --line:#2c2c2c;
+  --glow:#1f1626; --surface:rgba(255,255,255,.03); --field:rgba(255,255,255,.04); --scrim:17,17,17;
+  --cta:#6A2696; --on-cta:#ffffff;
 }
 .t-light,
 [data-top="light"] :is(.topbar,.chapters,.scroll-hint){
-  --bg:#fbf7fc; --bg2:#f3e8f6; --ink:#170a28; --muted:#5e4a6e; --dim:#76628a;
-  --pink:#6a2696; --gold:#6a2696; --os:#efe4f3; --os-ink:#76628a; --line:#e2d3e8;
-  --glow:#f3e8f6; --surface:rgba(23,10,40,.025); --field:#ffffff; --scrim:251,247,252;
-  --cta:#41117a; --on-cta:#ffffff;
+  --bg:#ffffff; --bg2:#f4f4f4; --ink:#111111; --muted:#555555; --dim:#737373;
+  --pink:#6A2696; --gold:#6A2696; --os:#efefef; --os-ink:#737373; --line:#e4e4e4;
+  --glow:#f6f0fa; --surface:rgba(17,17,17,.025); --field:#ffffff; --scrim:255,255,255;
+  --cta:#6A2696; --on-cta:#ffffff;
 }
 .t-violet,
 [data-top="violet"] :is(.topbar,.chapters,.scroll-hint){
-  --bg:#41117a; --bg2:#350d65; --ink:#ffffff; --muted:#e9dcf2; --dim:#cbb3de;
-  --pink:#e388d6; --gold:#e388d6; --os:rgba(255,255,255,.12); --os-ink:#e3d2ee; --line:rgba(255,255,255,.22);
-  --glow:#5a1f96; --surface:rgba(255,255,255,.07); --field:rgba(18,7,31,.3); --scrim:65,17,122;
-  --cta:#e388d6; --on-cta:#170a28;
+  --bg:#6A2696; --bg2:#5a1f80; --ink:#ffffff; --muted:#efe3f6; --dim:#d6bfe6;
+  --pink:#ffffff; --gold:#ffffff; --os:rgba(255,255,255,.14); --os-ink:#eadcf3; --line:rgba(255,255,255,.26);
+  --glow:#7d33ad; --surface:rgba(255,255,255,.08); --field:rgba(17,17,17,.25); --scrim:106,38,150;
+  --cta:#111111; --on-cta:#ffffff;
 }
 
 :is(.t-dark,.t-light,.t-violet){background-color:var(--bg);color:var(--ink)}
@@ -38,17 +38,18 @@ body[data-top="light"]::after{opacity:.035}
 /* ── Ajustes por tema ── */
 /* blanco: el teléfono y las tarjetas se separan del fondo con sombra en vez de brillo */
 .t-light .phone{box-shadow:0 40px 100px rgba(11,7,16,.18),0 0 0 1px rgba(11,7,16,.06)}
-.t-light .fase-card .front{background:linear-gradient(170deg,rgba(65,17,122,.10),#fff);box-shadow:0 18px 50px rgba(11,7,16,.06)}
-.t-light .ph-card{background:linear-gradient(170deg,rgba(65,17,122,.07),#fff);box-shadow:0 18px 50px rgba(11,7,16,.05)}
+.t-light .fase-card .front{background:linear-gradient(170deg,rgba(106,38,150,.10),#fff);box-shadow:0 18px 50px rgba(11,7,16,.06)}
+.t-light .ph-card{background:linear-gradient(170deg,rgba(106,38,150,.07),#fff);box-shadow:0 18px 50px rgba(11,7,16,.05)}
 .t-light .d-card:not(.goal){background:#fff;box-shadow:0 18px 50px rgba(11,7,16,.06)}
 .t-light .cell{border-color:rgba(11,7,16,.14)}
-.t-light .btn-ghost:hover{background:rgba(65,17,122,.06)}
+.t-light .out .x{background-image:linear-gradient(180deg,#111111,var(--pink))}
+.t-light .btn-ghost:hover{background:rgba(106,38,150,.06)}
 
-/* violeta: botón en orquídea con texto oscuro (primario en Noche) */
+/* violeta: botón negro sobre el bloque de acento */
 .t-violet .form button{background:var(--cta);color:var(--on-cta)}
 .t-violet .form button:hover{box-shadow:0 14px 40px rgba(18,7,31,.35)}
-.t-violet .form input:focus,.t-violet .form select:focus{box-shadow:0 0 0 4px rgba(227,136,214,.2)}
-.t-violet .next-card,.t-violet .fase-card .back{background:linear-gradient(140deg,#12071f,#2a1149)}
+.t-violet .form input:focus,.t-violet .form select:focus{box-shadow:0 0 0 4px rgba(106,38,150,.2)}
+.t-violet .next-card,.t-violet .fase-card .back{background:linear-gradient(140deg,#111111,#262626)}
 
 /* páginas de fase: el bloque pinta su fondo a todo el ancho aunque el contenido esté centrado */
 .ph-block:is(.t-dark,.t-light,.t-violet){padding-bottom:12vh;box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax)}

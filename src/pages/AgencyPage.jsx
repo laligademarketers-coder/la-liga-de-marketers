@@ -12,9 +12,9 @@ import { watchTheme } from '../shared/theme';
 /** La agencia para cualquier negocio: misma estructura y estilos que las páginas de fase. */
 export default function AgencyPage() {
   const root = useRef(null);
-  // fondos alternados blanco / negro entre bloques (ver shared/themes.css)
+  // 60/30/10: dos bloques blancos por cada negro; el violeta queda solo para el cierre (ver shared/themes.css)
   let k = 0;
-  const alt = () => (k++ % 2 ? 't-dark' : 't-light');
+  const alt = () => (k++ % 3 === 2 ? 't-dark' : 't-light');
 
   useIsoLayoutEffect(() => {
     document.body.classList.add('is-landing');
@@ -40,7 +40,7 @@ export default function AgencyPage() {
           </ul>
         </section>
 
-        <section className="ph-block ph-why t-violet">
+        <section className="ph-block ph-why t-light">
           <h2 className="display rv">{c.why.title}</h2>
           <p className="rv">{c.why.text}</p>
         </section>
@@ -106,7 +106,7 @@ export default function AgencyPage() {
           </div>
         </section>
 
-        <section className="ph-block t-violet">
+        <section className={`ph-block ${alt()}`}>
           <p className="kicker rv">{c.commitment.kicker}</p>
           <h2 className="display rv">{c.commitment.title}</h2>
           <ul className="ph-checks gold rv-stagger">{c.commitment.items.map(t => <li key={t}>{t}</li>)}</ul>

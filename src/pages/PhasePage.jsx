@@ -29,9 +29,9 @@ export default function PhasePage({ n }) {
   const phase = PHASES[n - 1];
   const c = PHASE_CONTENT[n];
   const next = PHASES[n] || null;
-  // fondos alternados blanco / negro entre bloques (ver shared/themes.css)
+  // 60/30/10: dos bloques blancos por cada negro; el violeta queda solo para el cierre (ver shared/themes.css)
   let k = 0;
-  const alt = () => (k++ % 2 ? 't-dark' : 't-light');
+  const alt = () => (k++ % 3 === 2 ? 't-dark' : 't-light');
 
   useIsoLayoutEffect(() => {
     document.body.classList.add('is-landing');
@@ -55,7 +55,7 @@ export default function PhasePage({ n }) {
           <PhaseStepper current={n} />
         </section>
 
-        <section className="ph-block ph-why t-violet">
+        <section className="ph-block ph-why t-light">
           <h2 className="display rv">{c.why.title}</h2>
           <p className="rv">{c.why.text}</p>
         </section>
@@ -132,7 +132,7 @@ export default function PhasePage({ n }) {
           </div>
         </section>
 
-        <section className={`ph-block ph-next ${alt()}`}>
+        <section className="ph-block ph-next t-light">
           {next ? (
             <a href={next.path} className="next-card rv">
               <span className="kicker">Después · Fase {next.n}</span>

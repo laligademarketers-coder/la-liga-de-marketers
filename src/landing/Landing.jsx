@@ -105,7 +105,7 @@ export default function Landing() {
         </section>
 
         {/* 2 · BÚSQUEDA */}
-        <section id="s-busqueda" className="t-violet" data-chapter="El paciente">
+        <section id="s-busqueda" className="t-light" data-chapter="El paciente">
           <div className="scene">
             <div className="lines">{SEARCH_LINES.map((l, i) => <p key={i}><span>{l}</span></p>)}</div>
             <div className="phone" aria-hidden="true">
@@ -178,7 +178,7 @@ export default function Landing() {
         </section>
 
         {/* 4 · OBJECIÓN */}
-        <section id="s-objecion" className="t-dark" data-chapter="La duda">
+        <section id="s-objecion" className="t-light" data-chapter="La duda">
           <p className="kicker center">La pregunta que más escuchamos</p>
           <h2 className="quote display center">{'“¿Y si gasto plata y no funciona?”'.split(' ').map((w, i) => <span className="w" key={i}>{w}</span>)}</h2>
           <p className="obj-sub">Tiene sentido: nadie quiere invertir sin certeza. Entonces <b>hacé la cuenta vos.</b> Con tus precios, con tu tasa de cierre.</p>
@@ -240,7 +240,7 @@ export default function Landing() {
           </div>
         </section>
         {/* CIERRE · la frase de la propuesta */}
-        <section id="s-frase" className="t-dark" data-chapter="Final">
+        <section id="s-frase" className="t-light" data-chapter="Final">
           <div className="closing">
             <p className="closing-q">
               {CLOSING.text.split(' ').map((w, i) => <span className="w" key={`t${i}`}>{w} </span>)}

@@ -32,6 +32,6 @@
   font-family:var(--mono);font-weight:500;letter-spacing:.12em}
 .kicker{font-size:12px}
 
-/* botón principal: primario del tema (violeta-profundo en Claro, orquídea en Noche y Violeta) */
+/* botón principal: primario del tema (violeta en blanco y negro, negro sobre el bloque violeta) */
 .form button{background:var(--cta);color:var(--on-cta)}
 .rx-link{background:var(--cta);color:var(--on-cta)!important}
