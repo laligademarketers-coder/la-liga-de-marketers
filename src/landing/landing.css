@@ -465,3 +465,6 @@ footer a:hover{color:var(--ink)}
 .f-cta{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:12px}
 .f-cta .btn-wa,.f-cta .btn-ghost{font-size:15px;padding:14px 24px;margin-top:0}
 .f-cta p{order:3;flex-basis:100%;margin:2px 0 0}
+
+/* Contacto de las fases sin formulario: una sola columna, centrado */
+.ph-contact .contact{grid-template-columns:minmax(0,1fr);max-width:760px;text-align:center}

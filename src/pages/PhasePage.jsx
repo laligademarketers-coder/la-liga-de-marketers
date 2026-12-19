@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import { PHASES, RX_PATH } from '../shared/phases';
-import { SiteHeader, SiteFooter, WaLink, ContactForm, useIsoLayoutEffect } from '../shared/ui';
+import { SiteHeader, SiteFooter, WaLink, useIsoLayoutEffect } from '../shared/ui';
 import { PHASE_CONTENT, EVALUACION } from './phase-content';
 import { initPageMotion } from './motion';
 import '../landing/landing.css';
@@ -158,7 +158,6 @@ export default function PhasePage({ n }) {
               <p className="lead">{EVALUACION}</p>
               <WaLink location={`fase${n}_contact`} className="btn-wa lg">Escribinos por WhatsApp</WaLink>
             </div>
-            <ContactForm />
           </div>
         </section>
       </main>

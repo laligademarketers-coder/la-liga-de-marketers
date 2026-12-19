@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import { AGENCY_PATH, DENTAL_PATH } from '../shared/phases';
-import { SiteHeader, SiteFooter, WaLink, ContactForm, useIsoLayoutEffect } from '../shared/ui';
+import { SiteHeader, SiteFooter, WaLink, useIsoLayoutEffect } from '../shared/ui';
 import { AGENCY as c } from './agency-content';
 import { initPageMotion } from './motion';
 import { Icon, IconBadge, More, Founders, CompareBars, Ecosystem, Waves, ToolStrip, TOOLS, CASE_COSTS, ShaderBg, PhotoCollage, ClientCards, HeroVisual, SocialProof } from './bento/parts';
@@ -249,7 +249,6 @@ export default function AgencyPage() {
                 <ul className="bx-checks">{c.commitment.items.slice(0, 4).map(t => <li key={t}>{t}</li>)}</ul>
                 <WaLink location="agencia_contact" className="btn-wa lg">Escribinos por WhatsApp</WaLink>
               </div>
-              <ContactForm business />
             </div>
           </div>
         </section>

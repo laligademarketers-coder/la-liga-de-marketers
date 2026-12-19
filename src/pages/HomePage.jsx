@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import { DENTAL_PATH } from '../shared/phases';
-import { SiteHeader, SiteFooter, WaLink, ContactForm, useIsoLayoutEffect } from '../shared/ui';
+import { SiteHeader, SiteFooter, WaLink, useIsoLayoutEffect } from '../shared/ui';
 import { HOME as h } from './home-content';
 import { AGENCY as c } from './agency-content';
 import { initPageMotion } from './motion';
@@ -167,7 +167,6 @@ export default function HomePage() {
                 <ul className="bx-checks">{c.commitment.items.slice(0, 4).map(t => <li key={t}>{t}</li>)}</ul>
                 <WaLink location="home_contact" className="btn-wa lg">Escribinos por WhatsApp</WaLink>
               </div>
-              <ContactForm business />
             </div>
           </div>
         </section>

@@ -281,3 +281,8 @@ a.bx-card:hover{border-color:rgba(196,154,224,.5);transform:translateY(-3px)}
 .bx-specialty p{margin-top:10px;max-width:620px}
 .bx-specialty .bx-more{white-space:nowrap}
 @media (max-width:760px){.bx-specialty{flex-direction:column;align-items:flex-start;padding:28px}}
+
+/* Banner final sin formulario: una sola columna, centrado */
+.bx-banner{grid-template-columns:1fr;justify-items:center;text-align:center}
+.bx-banner > div{max-width:720px}
+.bx-banner .bx-checks{display:inline-grid;text-align:left}

@@ -1,7 +1,7 @@
 import React, { useRef } from 'react';
 import { RESULTS, PAINS, TIMELINE } from '../landing/data';
 import { PHASES, RX_PATH, DENTAL_PATH } from '../shared/phases';
-import { SiteHeader, SiteFooter, WaLink, ContactForm, useIsoLayoutEffect } from '../shared/ui';
+import { SiteHeader, SiteFooter, WaLink, useIsoLayoutEffect } from '../shared/ui';
 import Calculator from '../landing/Calculator';
 import { initPageMotion } from './motion';
 import { Icon, IconBadge, More, Founders, CompareBars, Ecosystem, Waves, ToolStrip, TOOLS, CASE_COSTS, ShaderBg, PhotoCollage, ClientCards, HeroVisual, SocialProof } from './bento/parts';
@@ -224,7 +224,6 @@ export default function DentalPage() {
                 </ul>
                 <WaLink location="contact" className="btn-wa lg">Escribir por WhatsApp</WaLink>
               </div>
-              <ContactForm />
             </div>
           </div>
         </section>
