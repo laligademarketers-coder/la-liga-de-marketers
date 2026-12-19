@@ -45,13 +45,13 @@ export function initPageMotion(root) {
 
     // números de resultados que cuentan al aparecer
     root.querySelectorAll('[data-count]').forEach(el => {
-      const target = el.dataset.count, num = parseFloat(target.replace(/[^\d]/g, '')), prefix = target.startsWith('$') ? '$' : '';
+      const target = el.dataset.count, num = parseFloat(target.replace(/[^\d]/g, '')), prefix = target.match(/^[^\d]*/)[0], suffix = target.match(/[^\d]*$/)[0];
       const o = { v: 0 };
-      el.textContent = prefix + '0';
+      el.textContent = prefix + '0' + suffix;
       gsap.to(o, {
         v: num, duration: 1.6, ease: 'power2.out',
         scrollTrigger: { trigger: el, start: 'top 85%' },
-        onUpdate: () => (el.textContent = prefix + Math.round(o.v).toLocaleString('es-AR')),
+        onUpdate: () => (el.textContent = prefix + Math.round(o.v).toLocaleString('es-AR') + suffix),
         onComplete: () => (el.textContent = target),
       });
     });

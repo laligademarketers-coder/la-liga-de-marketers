@@ -211,15 +211,24 @@ export function ClientCards({ clients }) {
  * y dos tarjetas chicas abajo. Todos los números tienen que ser reales.
  */
 export function HeroVisual({ big, mini, side, photo, label }) {
+  // dos columnas desfasadas: izquierda tarjeta alta + baja; derecha foto + tarjeta mediana
   return (
     <div className="bx-hv rv-stagger" aria-label={label}>
-      <div className="bx-card bx-hv-big bx-glow bx-tilt">
-        <div className="bx-hv-num"><b data-count={big.value}>{big.value}</b><span>{big.label}</span></div>
-        <RubikCube />
+      <div className="bx-hv-col">
+        <div className="bx-card bx-hv-big bx-glow bx-tilt">
+          <div className="bx-hv-num">
+            <b data-count={big.value}>{big.value}</b>
+            {big.unit && <strong>{big.unit}</strong>}
+            <span>{big.label}</span>
+          </div>
+          <RubikCube />
+        </div>
+        <div className="bx-card bx-hv-mini"><b>{mini.value}</b><span>{mini.label}</span></div>
       </div>
-      <div className="bx-hv-photo"><Photo photo={photo} /></div>
-      <div className="bx-card bx-hv-mini"><b>{mini.value}</b><span>{mini.label}</span></div>
-      <div className="bx-card bx-hv-side bx-tilt"><b>{side.value}</b><span>{side.label}</span></div>
+      <div className="bx-hv-col">
+        <div className="bx-hv-photo"><Photo photo={photo} /></div>
+        <div className="bx-card bx-hv-side bx-tilt"><b>{side.value}</b><span>{side.label}</span></div>
+      </div>
     </div>
   );
 }

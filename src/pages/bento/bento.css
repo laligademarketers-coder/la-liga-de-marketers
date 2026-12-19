@@ -311,3 +311,25 @@ a.bx-card:hover{border-color:rgba(196,154,224,.5);transform:translateY(-3px)}
 .bx-hero-big h1{font-size:clamp(46px,6.4vw,80px);line-height:1;letter-spacing:-.045em}
 .bx-hero-big .lead{font-size:16px;line-height:1.6}
 @media (max-width:560px){.bx-hero-big .lead{font-size:15px}}
+
+/* Hero v3: dos columnas desfasadas (izq. alta + baja, der. foto + mediana) */
+.bx-hv{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:none;gap:16px;align-items:stretch}
+.bx-hv-col{display:flex;flex-direction:column;gap:16px;min-height:580px}
+.bx-hv-big,.bx-hv-photo{grid-row:auto;min-height:0}
+.bx-hv-big{flex:1;padding:34px 26px 0}
+.bx-hv-photo{flex:1}
+.bx-hv-photo .bx-photo{min-height:0;height:100%}
+.bx-hv-mini{flex:0 0 auto;min-height:118px;justify-content:center}
+.bx-hv-side{flex:0 0 auto;min-height:190px}
+.bx-hv-num b{font-size:clamp(44px,4.2vw,64px)}
+.bx-hv-num strong{display:block;margin-top:6px;font:800 clamp(20px,1.7vw,26px)/1.15 var(--display);letter-spacing:-.03em;color:#fff}
+.bx-hv-num span{margin-top:12px;font-size:14px;color:#bdbdbd}
+.bx-hv-mini b{font-size:30px}
+@media (max-width:1000px){.bx-hv-col{min-height:520px}}
+@media (max-width:560px){
+  .bx-hv{grid-template-columns:1fr}
+  .bx-hv-col{min-height:0}
+  .bx-hv-big{min-height:380px}
+  .bx-hv-photo{flex:0 0 auto;height:320px}
+  .bx-hv-side{min-height:150px}
+}

@@ -50,9 +50,9 @@ export default function AgencyPage() {
               <SocialProof title="Hablás directo con Lucas y Mariel, los fundadores."/>
             </div>
             <HeroVisual label="Resultados reales" photo={PHOTOS.fundadores}
-              big={{ value: '12.295', label: 'consultas y clientes potenciales generados en 6 meses' }}
-              mini={{ value: '14,2%', label: 'de los clics terminó en consulta' }}
-              side={{ value: '6', label: 'rubros con resultados medidos' }} />
+              big={{ value: '+12 mil', unit: 'clientes potenciales', label: 'para negocios como el tuyo, en los últimos 6 meses' }}
+              mini={{ value: '36%', label: 'de los clics se convirtió en cliente potencial (imprenta, Rosario)' }}
+              side={{ value: '6', label: 'rubros distintos con resultados medidos' }} />
           </div>
         </section>
 
