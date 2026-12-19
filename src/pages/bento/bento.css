@@ -340,7 +340,9 @@ a.bx-card:hover{border-color:rgba(196,154,224,.5);transform:translateY(-3px)}
 /* Hero: tarjeta del 36% en una sola línea cuando la tarjeta es ancha (celular/tablet) */
 .bx-hv-col{container-type:inline-size}
 @container (min-width:300px){
-  .bx-hv-mini{flex-direction:row;align-items:baseline;justify-content:flex-start;gap:2.4cqi;white-space:nowrap}
+  .bx-hv-mini{flex-direction:row;align-items:center;justify-content:center;gap:2.4cqi;white-space:nowrap}
   .bx-hv-mini b{font-size:6.2cqi}
   .bx-hv-mini span{font-size:3.55cqi}
 }
+/* Tarjeta del 36% centrada (en compu, número arriba y texto abajo, al medio) */
+.bx-hv-mini{align-items:center;justify-content:center;text-align:center}
