@@ -5,7 +5,7 @@ import { AGENCY as c } from './agency-content';
 import { initPageMotion } from './motion';
 import { Icon, IconBadge, More, Founders, CompareBars, Ecosystem, Waves, ToolStrip, TOOLS, CASE_COSTS, ShaderBg, PhotoCollage, ClientCards, HeroVisual, SocialProof } from './bento/parts';
 import { initTilt } from './bento/tilt';
-import { CLIENTS, CLIENTS_PERIOD, CLIENTS_TOTAL_CONTACTS, CLIENTS_TOTAL_SALES, CLIENTS_TOTAL_GOOGLE } from '../shared/clients';
+import { CLIENTS, CLIENTS_TOTAL_CONTACTS, CLIENTS_TOTAL_SALES, CLIENTS_TOTAL_GOOGLE } from '../shared/clients';
 import { PHOTOS } from '../shared/photos';
 import '../landing/landing.css';
 import '../shared/site.css';
@@ -41,14 +41,13 @@ export default function AgencyPage() {
           <ShaderBg />
           <div className="bx-wrap">
             <div className="rv-stagger">
-              <span className="bx-label">{c.kicker}</span>
               <h1>{c.h1}</h1>
               <p className="lead">{c.lead}</p>
               <div className="bx-ctas">
                 <WaLink location="agencia_hero" className="btn-wa lg">Pedir mi diagnóstico sin costo</WaLink>
                 <a className="bx-link" href="#como">Cómo trabajamos <Icon name="arrow" size={18} /></a>
               </div>
-              <SocialProof title="Hablás directo con Lucas y Mariel, los fundadores." sub="Odontología · gastronomía · industria y más" />
+              <SocialProof title="Hablás directo con Lucas y Mariel, los fundadores."/>
             </div>
             <HeroVisual label="Resultados reales" photo={PHOTOS.fundadores}
               big={{ value: '12.295', label: 'consultas y clientes potenciales generados en 6 meses' }}
@@ -63,14 +62,12 @@ export default function AgencyPage() {
         <section className="bx-sec bx-impact t-dark">
           <div className="bx-wrap">
             <div className="rv">
-              <span className="bx-label">{c.caseStudy.kicker}</span>
-              <h2 style={{ marginTop: 14 }}>Resultados reales, <em>no promesas</em></h2>
+              <h2>Resultados reales, <em>no promesas</em></h2>
             </div>
             <div className="bx-impact-nums rv-stagger">
               {c.caseStudy.items.map(r => (
                 <div key={r.label}><b className="bx-num" data-count={r.value}>{r.value}</b><span>{r.label}</span></div>
               ))}
-              <p className="bx-note">{c.caseStudy.text} {c.caseStudy.note}</p>
             </div>
           </div>
         </section>
@@ -79,7 +76,7 @@ export default function AgencyPage() {
         <section className="bx-sec t-dark" id="resultados">
           <div className="bx-wrap">
             <div className="bx-head rv">
-              <div><span className="bx-label">{CLIENTS_PERIOD}</span><h2 style={{ marginTop: 14 }}>Los números de los negocios con los que trabajamos</h2></div>
+              <div><h2>Los números de los negocios con los que trabajamos</h2></div>
               <p>En 6 meses: {CLIENTS_TOTAL_CONTACTS} consultas y {CLIENTS_TOTAL_SALES} ventas online desde Meta, y {CLIENTS_TOTAL_GOOGLE} clientes potenciales desde Google, en rubros muy distintos. Cada estrategia se arma a medida del negocio.</p>
             </div>
             <div className="rv-stagger"><ClientCards clients={CLIENTS} /></div>
@@ -91,8 +88,7 @@ export default function AgencyPage() {
           <div className="bx-wrap">
             <div>
               <div className="bx-features-head rv">
-                <span className="bx-label">{c.niche.kicker}</span>
-                <h2 style={{ marginTop: 14 }}>{c.niche.title}</h2>
+                <h2>{c.niche.title}</h2>
                 <p>{c.niche.text}</p>
               </div>
               <div className="bx-cards rv-stagger" style={{ '--cols': 2 }}>
@@ -107,7 +103,6 @@ export default function AgencyPage() {
             </div>
             <aside className="bx-card bx-side bx-accent rv">
               <Waves />
-              <span className="bx-label">Cómo empezamos</span>
               <h3 style={{ marginTop: 12 }}>{c.method.title}</h3>
               <p style={{ marginTop: 10 }}>Una charla sin costo para ver por qué fase conviene arrancar, de lo más barato a lo más caro.</p>
               <ol className="bx-phases">
@@ -122,7 +117,7 @@ export default function AgencyPage() {
         <section className="bx-sec t-dark">
           <div className="bx-wrap">
             <div className="bx-head rv">
-              <div><span className="bx-label">Qué hacemos</span><h2 style={{ marginTop: 14 }}>Marketing para negocios, de punta a punta</h2></div>
+              <div><h2>Marketing para negocios, de punta a punta</h2></div>
               <p>{c.method.text}</p>
             </div>
             <div className="bx-grid rv-stagger">
@@ -167,8 +162,7 @@ export default function AgencyPage() {
               ))}
             </div>
             <div className="bx-split-copy rv">
-              <span className="bx-label">Rubros</span>
-              <h2 style={{ marginTop: 14 }}>Con quiénes trabajamos</h2>
+              <h2>Con quiénes trabajamos</h2>
               <p>{c.why.text}</p>
               <div className="bx-split-cols">
                 <div><h3>Es para tu negocio si…</h3><p>{c.forWho[0]}</p></div>
@@ -184,8 +178,7 @@ export default function AgencyPage() {
           <div className="bx-wrap">
             <div className="rv"><PhotoCollage photos={[PHOTOS.fundadores, PHOTOS.reunion, PHOTOS.trabajo]} /></div>
             <div className="bx-split-copy rv">
-              <span className="bx-label">{c.team.kicker}</span>
-              <h2 style={{ marginTop: 14 }}>{c.team.title}</h2>
+              <h2>{c.team.title}</h2>
               <p>{c.team.text}</p>
               <div className="bx-split-cols">
                 <div><h3>Hablás con los fundadores</h3><p>No con un ejecutivo de cuentas que cambia cada tres meses.</p></div>
@@ -199,7 +192,7 @@ export default function AgencyPage() {
         <section className="bx-sec bx-steps t-dark">
           <div className="bx-wrap">
             <div className="bx-head rv">
-              <div><span className="bx-label">Paso a paso</span><h2 style={{ marginTop: 14 }}>Así trabajamos con cada cliente</h2></div>
+              <div><h2>Así trabajamos con cada cliente</h2></div>
               <p>De la primera charla al crecimiento: sabés qué pasa en cada etapa y quién se ocupa.</p>
             </div>
             <div className="bx-cards rv-stagger">
@@ -235,7 +228,7 @@ export default function AgencyPage() {
         <section className="bx-sec bx-faq t-dark">
           <div className="bx-wrap">
             <div className="bx-head rv">
-              <div><span className="bx-label">Dudas</span><h2 style={{ marginTop: 14 }}>Preguntas frecuentes</h2></div>
+              <div><h2>Preguntas frecuentes</h2></div>
             </div>
             <div className="rv-stagger">
               {c.faqs.map(f => (
@@ -251,7 +244,6 @@ export default function AgencyPage() {
             <div className="bx-banner rv">
               <ShaderBg intensity={0.8} />
               <div>
-                <span className="bx-label">Diagnóstico sin costo</span>
                 <h2>¿Dónde está parado tu negocio?</h2>
                 <p>Una charla de 30 minutos, sin costo: vemos en qué etapa está tu negocio y qué conviene hacer primero.</p>
                 <ul className="bx-checks">{c.commitment.items.slice(0, 4).map(t => <li key={t}>{t}</li>)}</ul>

@@ -99,7 +99,6 @@ export function ToolStrip({ label, tools }) {
   );
   return (
     <section className="bx-strip t-dark" aria-label={label}>
-      <p className="bx-label">{label}</p>
       <div className="bx-marquee">
         <div className="bx-marquee-track">{row(false)}{row(true)}</div>
       </div>

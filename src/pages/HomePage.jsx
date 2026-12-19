@@ -6,7 +6,7 @@ import Calculator from '../landing/Calculator';
 import { initPageMotion } from './motion';
 import { Icon, IconBadge, More, Founders, CompareBars, Ecosystem, Waves, ToolStrip, TOOLS, CASE_COSTS, ShaderBg, PhotoCollage, ClientCards, HeroVisual, SocialProof } from './bento/parts';
 import { initTilt } from './bento/tilt';
-import { CLIENTS, CLIENTS_PERIOD } from '../shared/clients';
+import { CLIENTS } from '../shared/clients';
 import { PHOTOS } from '../shared/photos';
 import '../landing/landing.css';
 import '../shared/site.css';
@@ -47,14 +47,13 @@ export default function HomePage() {
           <ShaderBg />
           <div className="bx-wrap">
             <div className="rv-stagger">
-              <span className="bx-label">Marketing odontológico · Córdoba</span>
               <h1>Llenamos la agenda de tu clínica dental con <em>pacientes particulares</em></h1>
               <p className="lead">Bases digitales, sistema de captación y redes, en 3 fases. Empezamos con una radiografía de tu clínica, sin costo.</p>
               <div className="bx-ctas">
                 <WaLink location="hero" className="btn-wa lg">Pedir mi radiografía sin costo</WaLink>
                 <a className="bx-link" href="#fases">Ver las 3 fases <Icon name="arrow" size={18} /></a>
               </div>
-              <SocialProof title="Hablás directo con Lucas y Mariel, los fundadores." sub="Clínicas dentales en Córdoba" />
+              <SocialProof title="Hablás directo con Lucas y Mariel, los fundadores."/>
             </div>
             <HeroVisual label="Resultados reales" photo={PHOTOS.fundadores}
               big={{ value: '4.643', label: 'consultas de pacientes para clínicas dentales en 6 meses' }}
@@ -69,14 +68,12 @@ export default function HomePage() {
         <section className="bx-sec bx-impact t-dark">
           <div className="bx-wrap">
             <div className="rv">
-              <span className="bx-label">Resultados reales · {RESULTS.periodo}</span>
-              <h2 style={{ marginTop: 14 }}>Un ecosistema, <em>no campañas sueltas</em></h2>
+              <h2>Un ecosistema, <em>no campañas sueltas</em></h2>
             </div>
             <div className="bx-impact-nums rv-stagger">
-              <div><b className="bx-num" data-count={String(RESULTS.leads)}>{RESULTS.leads}</b><span>pacientes potenciales</span></div>
+              <div><b className="bx-num" data-count={String(RESULTS.leads)}>{RESULTS.leads}</b><span>pacientes potenciales en {RESULTS.periodo.toLowerCase()}</span></div>
               <div><b className="bx-num" data-count={String(RESULTS.turnos)}>{RESULTS.turnos}</b><span>turnos confirmados</span></div>
               <div><b className="bx-num" data-count={`$${fmt(RESULTS.costoTurnoEspecial)}`}>${fmt(RESULTS.costoTurnoEspecial)}</b><span>costo por turno de tratamiento especial</span></div>
-              <p className="bx-note">Clínicas dentales activas en Córdoba, con el sistema completo.</p>
             </div>
           </div>
         </section>
@@ -85,8 +82,8 @@ export default function HomePage() {
         <section className="bx-sec t-dark" id="resultados">
           <div className="bx-wrap">
             <div className="bx-head rv">
-              <div><span className="bx-label">{CLIENTS_PERIOD}</span><h2 style={{ marginTop: 14 }}>Clínicas que ya trabajan con nosotros</h2></div>
-              <p>Consultas reales de pacientes desde Meta y Google, con lo que costó cada una. También trabajamos con negocios de otros rubros: <a href="/agencia-de-marketing-digital-cordoba#resultados" style={{ color: 'var(--bx-vt)' }}>ver todos los resultados</a>.</p>
+              <div><h2>Clínicas que ya trabajan con nosotros</h2></div>
+              <p>Consultas de pacientes desde Meta y Google en los últimos 6 meses. También trabajamos con negocios de otros rubros: <a href="/agencia-de-marketing-digital-cordoba#resultados" style={{ color: 'var(--bx-vt)' }}>ver todos los resultados</a>.</p>
             </div>
             <div className="rv-stagger"><ClientCards clients={CLIENTS.filter(x => x.dental)} /></div>
           </div>
@@ -97,8 +94,7 @@ export default function HomePage() {
           <div className="bx-wrap">
             <div>
               <div className="bx-features-head rv">
-                <span className="bx-label">El problema</span>
-                <h2 style={{ marginTop: 14 }}>Los pacientes particulares existen. <em>No te encuentran.</em></h2>
+                <h2>Los pacientes particulares existen. <em>No te encuentran.</em></h2>
                 <p>Ahora mismo, alguien en Córdoba está buscando un implante. Tiene con qué pagarlo y va a elegir al primero que aparezca.</p>
               </div>
               <div className="bx-cards rv-stagger">
@@ -113,7 +109,6 @@ export default function HomePage() {
             </div>
             <aside className="bx-card bx-side bx-accent rv">
               <Waves />
-              <span className="bx-label">Gratis · 10 minutos</span>
               <h3 style={{ marginTop: 12 }}>Radiografía de tu clínica</h3>
               <p style={{ marginTop: 10 }}>Respondé 20 preguntas y te decimos en qué fase está tu clínica y qué conviene hacer primero.</p>
               <a className="bx-btn" href={RX_PATH}>Hacer la radiografía <Icon name="arrow" size={18} /></a>
@@ -125,7 +120,7 @@ export default function HomePage() {
         <section className="bx-sec t-dark" id="fases">
           <div className="bx-wrap">
             <div className="bx-head rv">
-              <div><span className="bx-label">Cómo trabajamos</span><h2 style={{ marginTop: 14 }}>No todas las clínicas están listas para recibir pacientes</h2></div>
+              <div><h2>No todas las clínicas están listas para recibir pacientes</h2></div>
               <p>Por eso trabajamos en 3 fases. Con la radiografía vemos si tu clínica ya está preparada para ir directo a la captación o si primero asentamos las bases.</p>
             </div>
             <div className="bx-grid rv-stagger">
@@ -168,8 +163,7 @@ export default function HomePage() {
           <div className="bx-wrap">
             <div className="rv"><Calculator /></div>
             <div className="bx-split-copy rv">
-              <span className="bx-label">La pregunta que más escuchamos</span>
-              <h2 style={{ marginTop: 14 }}>“¿Y si gasto plata y no funciona?”</h2>
+              <h2>“¿Y si gasto plata y no funciona?”</h2>
               <p>Tiene sentido: nadie quiere invertir sin certeza. Entonces hacé la cuenta vos, con tus precios y con tu tasa de cierre.</p>
               <div className="bx-split-cols">
                 <div><h3>Reporte semanal</h3><p>Leads, turnos y costo por paciente, con una reunión corta cada viernes.</p></div>
@@ -185,8 +179,7 @@ export default function HomePage() {
           <div className="bx-wrap">
             <div className="rv"><PhotoCollage photos={[PHOTOS.clinica, PHOTOS.reunion, PHOTOS.grabacion]} /></div>
             <div className="bx-split-copy rv">
-              <span className="bx-label">Quiénes somos</span>
-              <h2 style={{ marginTop: 14 }}>Trabajamos codo a codo con tu clínica</h2>
+              <h2>Trabajamos codo a codo con tu clínica</h2>
               <p>La Liga de Marketers la fundaron Lucas y Mariel en Córdoba. Conocemos tu clínica, tu equipo y tus números como si fueran nuestros, y estamos en cada reunión.</p>
               <div className="bx-split-cols">
                 <div><h3>En tu clínica</h3><p>Fotos y videos reales de tu equipo y tus tratamientos, no de banco de imágenes.</p></div>
@@ -200,7 +193,7 @@ export default function HomePage() {
         <section className="bx-sec bx-steps t-dark">
           <div className="bx-wrap">
             <div className="bx-head rv">
-              <div><span className="bx-label">Fase 2 · El proceso</span><h2 style={{ marginTop: 14 }}>Sabés qué pasa cada semana</h2></div>
+              <div><h2>Sabés qué pasa cada semana</h2></div>
               <p>Los primeros 90 días con el sistema de captación, de la reunión de arranque a la decisión con datos reales.</p>
             </div>
             <div className="bx-cards rv-stagger" style={{ '--cols': 4 }}>
@@ -222,7 +215,6 @@ export default function HomePage() {
             <div className="bx-banner rv">
               <ShaderBg intensity={0.8} />
               <div>
-                <span className="bx-label">Radiografía sin costo</span>
                 <h2>¿En qué fase está tu clínica?</h2>
                 <p>Completá el formulario y te contactamos en menos de 24 hs para hacer juntos la radiografía de tu clínica.</p>
                 <ul className="bx-checks">
