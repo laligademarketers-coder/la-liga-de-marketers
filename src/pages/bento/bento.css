@@ -333,3 +333,6 @@ a.bx-card:hover{border-color:rgba(196,154,224,.5);transform:translateY(-3px)}
   .bx-hv-photo{flex:0 0 auto;height:320px}
   .bx-hv-side{min-height:150px}
 }
+
+/* Hero: textos de los indicadores chicos con el mismo peso que "clientes potenciales" */
+.bx-hv-mini span,.bx-hv-side span{font:800 clamp(15px,1.15vw,18px)/1.25 var(--display);letter-spacing:-.02em;color:#fff}
