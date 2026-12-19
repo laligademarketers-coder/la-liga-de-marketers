@@ -35,7 +35,7 @@ export const CLIENTS = [
   },
   {
     name: 'E-commerce de infoproductos', sector: 'Educación',
-    main: { value: '15', label: 'ventas en la tienda online' },
+    main: { value: '15', label: 'ventas online en el primer mes de campaña' },
     stats: [{ value: '1.882', label: 'clics hacia la tienda' }, { value: '70', label: 'productos agregados al carrito' }],
   },
 ];
