@@ -4,7 +4,10 @@ import { PHASES, RX_PATH } from '../shared/phases';
 import { SiteHeader, SiteFooter, WaLink, ContactForm, useIsoLayoutEffect } from '../shared/ui';
 import Calculator from '../landing/Calculator';
 import { initPageMotion } from './motion';
-import { Icon, IconBadge, More, Founders, CompareBars, Ecosystem, Waves, ToolStrip, TOOLS, CASE_COSTS } from './bento/parts';
+import { Icon, IconBadge, More, Founders, CompareBars, Ecosystem, Waves, ToolStrip, TOOLS, CASE_COSTS, ShaderBg, PhotoCollage, ClientCards } from './bento/parts';
+import { initTilt } from './bento/tilt';
+import { CLIENTS, CLIENTS_PERIOD, CLIENTS_TOTAL_CONVERSATIONS } from '../shared/clients';
+import { PHOTOS } from '../shared/photos';
 import '../landing/landing.css';
 import '../shared/site.css';
 import '../shared/themes.css';
@@ -31,7 +34,8 @@ export default function HomePage() {
     document.body.classList.add('is-landing');
     const destroy = initPageMotion(root.current);
     const unwatch = watchTheme(root.current);
-    return () => { destroy(); unwatch(); document.body.classList.remove('is-landing'); };
+    const untilt = initTilt(root.current);
+    return () => { destroy(); unwatch(); untilt(); document.body.classList.remove('is-landing'); };
   }, []);
 
   return (
@@ -40,6 +44,7 @@ export default function HomePage() {
       <main>
         {/* HERO */}
         <section className="bx-hero t-dark">
+          <ShaderBg />
           <div className="bx-wrap">
             <div className="rv-stagger">
               <span className="bx-label">Marketing odontológico · Córdoba</span>
@@ -52,11 +57,11 @@ export default function HomePage() {
               <Founders text="Hablás directo con Lucas y Mariel, los fundadores" />
             </div>
             <div className="bx-collage rv-stagger" aria-label="Resultados de un caso real">
-              <div className="bx-card bx-tall bx-glow bx-stat">
+              <div className="bx-card bx-tall bx-glow bx-stat bx-tilt">
                 <span className="bx-label">Caso real · 4 meses</span>
                 <div><b data-count="2.021">2.021</b><span>consultas para una clínica dental de Córdoba</span></div>
               </div>
-              <div className="bx-card bx-tall">
+              <div className="bx-card bx-tall bx-tilt">
                 <CompareBars title="Costo por consulta" rows={CASE_COSTS} />
               </div>
               <div className="bx-card bx-mini"><b>14,2%</b><span>de los clics terminó en consulta</span></div>
@@ -80,6 +85,17 @@ export default function HomePage() {
               <div><b className="bx-num" data-count={`$${fmt(RESULTS.costoTurnoEspecial)}`}>${fmt(RESULTS.costoTurnoEspecial)}</b><span>costo por turno de tratamiento especial</span></div>
               <p className="bx-note">Clínicas dentales activas en Córdoba, con el sistema completo.</p>
             </div>
+          </div>
+        </section>
+
+        {/* RESULTADOS POR CLIENTE */}
+        <section className="bx-sec t-dark" id="resultados">
+          <div className="bx-wrap">
+            <div className="bx-head rv">
+              <div><span className="bx-label">{CLIENTS_PERIOD}</span><h2 style={{ marginTop: 14 }}>Clínicas que ya trabajan con nosotros</h2></div>
+              <p>Conversaciones reales de pacientes por WhatsApp, con el costo de cada una. También trabajamos con negocios de otros rubros: <a href="/agencia-de-marketing-digital-cordoba#resultados" style={{ color: 'var(--bx-vt)' }}>ver todos los resultados</a>.</p>
+            </div>
+            <div className="rv-stagger"><ClientCards clients={CLIENTS.filter(x => x.dental)} /></div>
           </div>
         </section>
 
@@ -171,6 +187,22 @@ export default function HomePage() {
           </div>
         </section>
 
+        {/* FOTOS: el trabajo con la clínica */}
+        <section className="bx-sec bx-split t-dark">
+          <div className="bx-wrap">
+            <div className="rv"><PhotoCollage photos={[PHOTOS.clinica, PHOTOS.reunion, PHOTOS.grabacion]} /></div>
+            <div className="bx-split-copy rv">
+              <span className="bx-label">Quiénes somos</span>
+              <h2 style={{ marginTop: 14 }}>Trabajamos codo a codo con tu clínica</h2>
+              <p>La Liga de Marketers la fundaron Lucas y Mariel en Córdoba. Conocemos tu clínica, tu equipo y tus números como si fueran nuestros, y estamos en cada reunión.</p>
+              <div className="bx-split-cols">
+                <div><h3>En tu clínica</h3><p>Fotos y videos reales de tu equipo y tus tratamientos, no de banco de imágenes.</p></div>
+                <div><h3>Atención que convierte</h3><p>Trabajamos con tu recepción el flujo de respuesta desde el día 1.</p></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* PASOS: los primeros 90 días */}
         <section className="bx-sec bx-steps t-dark">
           <div className="bx-wrap">
@@ -195,6 +227,7 @@ export default function HomePage() {
         <section id="contacto" className="bx-cta t-dark">
           <div className="bx-wrap">
             <div className="bx-banner rv">
+              <ShaderBg intensity={0.8} />
               <div>
                 <span className="bx-label">Radiografía sin costo</span>
                 <h2>¿En qué fase está tu clínica?</h2>

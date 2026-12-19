@@ -115,3 +115,65 @@ export const CASE_COSTS = [
   { label: 'Promedio', value: 1111, display: '$1.111' },
   { label: 'Google Ads', value: 1512, display: '$1.512' },
 ];
+
+// ─── Fondo con gradiente animado (WebGL, Paper Shaders). Solo en el navegador: el HTML prerenderizado lleva un gradiente CSS. ───
+const MeshGradient = React.lazy(() => import('@paper-design/shaders-react').then(m => ({ default: m.MeshGradient })));
+const SHADER_COLORS = ['#111111', '#6A2696', '#2a0f3d', '#8a45b8', '#111111'];
+
+export function ShaderBg({ intensity = 1 }) {
+  const [on, setOn] = React.useState(false);
+  const [still, setStill] = React.useState(false);
+  React.useEffect(() => {
+    setStill(matchMedia('(prefers-reduced-motion: reduce)').matches);
+    setOn(true);
+  }, []);
+  return (
+    <div className="bx-shader" aria-hidden="true" style={{ '--bx-shader-o': intensity }}>
+      {on && (
+        <React.Suspense fallback={null}>
+          <MeshGradient colors={SHADER_COLORS} distortion={0.8} swirl={0.6} speed={still ? 0 : 0.18} style={{ width: '100%', height: '100%' }} />
+        </React.Suspense>
+      )}
+    </div>
+  );
+}
+
+// ─── Fotos reales con espacio reservado mientras no estén cargadas ───
+export function Photo({ photo, className = '' }) {
+  if (photo.ready) {
+    return <img className={`bx-photo ${className}`} src={`/imagenes/fotos/${photo.file}`} alt={photo.alt} loading="lazy" />;
+  }
+  return (
+    <div className={`bx-photo bx-photo-empty ${className}`} role="img" aria-label={photo.alt}>
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+        <path d="M4 8h3l2-3h6l2 3h3v11H4z" /><circle cx="12" cy="13" r="3.5" />
+      </svg>
+      <span>Foto: {photo.hint}</span>
+    </div>
+  );
+}
+
+/** Mosaico de 3 fotos: una alta y dos apiladas. */
+export const PhotoCollage = ({ photos }) => (
+  <div className="bx-photos">
+    <Photo photo={photos[0]} className="tall" />
+    <Photo photo={photos[1]} />
+    <Photo photo={photos[2]} />
+  </div>
+);
+
+// ─── Resultados por cliente ───
+export function ClientCards({ clients }) {
+  return (
+    <div className="bx-clients">
+      {clients.map(c => (
+        <article className="bx-card bx-client bx-tilt" key={c.name}>
+          <span className="bx-tag">{c.sector}</span>
+          <h3>{c.name}</h3>
+          <div className="bx-client-main"><b className="bx-num">{c.main.value}</b><span>{c.main.label}</span></div>
+          <ul>{c.stats.map(s => <li key={s.label}><b>{s.value}</b>{s.label}</li>)}</ul>
+        </article>
+      ))}
+    </div>
+  );
+}
