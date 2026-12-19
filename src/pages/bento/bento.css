@@ -306,3 +306,8 @@ a.bx-card:hover{border-color:rgba(196,154,224,.5);transform:translateY(-3px)}
   .bx-strip ul.bx-marquee-row{gap:44px;padding:0 22px}
 }
 @media (prefers-reduced-motion:reduce){.bx-marquee-m{display:none}.bx-marquee-full{display:block}}
+
+/* Hero: el título mide al menos 3 veces la descripción */
+.bx-hero-big h1{font-size:clamp(46px,6.4vw,80px);line-height:1;letter-spacing:-.045em}
+.bx-hero-big .lead{font-size:16px;line-height:1.6}
+@media (max-width:560px){.bx-hero-big .lead{font-size:15px}}

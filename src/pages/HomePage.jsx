@@ -32,7 +32,7 @@ export default function HomePage() {
       <SiteHeader current="/" />
       <main>
         {/* HERO */}
-        <section className="bx-hero t-dark">
+        <section className="bx-hero bx-hero-big t-dark">
           <ShaderBg />
           <div className="bx-wrap">
             <div className="rv-stagger">
