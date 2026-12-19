@@ -247,3 +247,27 @@ a.bx-card:hover{border-color:rgba(196,154,224,.5);transform:translateY(-3px)}
 @media (max-width:1000px){.bx-hero .bx-wrap{grid-template-columns:1fr}}
 @media (max-width:560px){.bx-hv-big,.bx-hv-photo,.bx-hv-photo .bx-photo{min-height:320px}.bx-hv-num b{font-size:44px}}
 @media (max-width:560px){.bx-hv{grid-template-columns:1fr 1fr}.bx-hv-big,.bx-hv-photo{grid-row:auto;grid-column:1 / -1}.bx-hv-mini,.bx-hv-side{padding:18px 16px}.bx-hv-side b{font-size:32px}}
+
+/* Herramientas v2: logotipos de texto en cinta continua */
+.bx-strip{padding:44px 0 50px}
+.bx-marquee{margin-top:26px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.bx-marquee-track{display:flex;width:max-content;animation:bx-marquee 60s linear infinite}
+.bx-marquee:hover .bx-marquee-track{animation-play-state:paused}
+.bx-marquee-row{display:flex;align-items:center;gap:72px;padding:0 36px;margin:0;list-style:none}
+.bx-marquee-row li{font:700 clamp(22px,2.2vw,30px)/1 var(--body);letter-spacing:-.035em;color:#8a8a8a;white-space:nowrap;transition:color .2s}
+.bx-marquee-row li:hover{color:#fff}
+@keyframes bx-marquee{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.bx-marquee-track{animation:none;flex-wrap:wrap;width:auto}.bx-marquee-row[aria-hidden]{display:none}.bx-marquee-row{flex-wrap:wrap;justify-content:center;gap:20px 40px}}
+
+/* Impacto v2: título a la izquierda + 3 cifras grandes */
+.bx-impact{padding-block:110px}
+.bx-impact .bx-wrap{grid-template-columns:1fr 2.4fr}
+.bx-impact h2{font-size:clamp(28px,2.8vw,42px)}
+.bx-impact-nums .bx-num{font:800 clamp(46px,5.4vw,84px)/1 var(--display);letter-spacing:-.05em;color:var(--bx-vt);white-space:nowrap}
+.bx-impact-nums span{font-size:17px;color:#e6e6e6;max-width:240px;line-height:1.45}
+.bx-impact-nums .bx-note{grid-column:1 / -1;margin-top:8px}
+@media (max-width:1000px){.bx-impact .bx-wrap{grid-template-columns:1fr}}
+@media (max-width:700px){.bx-impact-nums{grid-template-columns:1fr}.bx-impact{padding-block:72px}}
+.bx-strip ul.bx-marquee-row{flex-wrap:nowrap;max-width:none;justify-content:flex-start;margin:0;gap:72px}
+.bx-impact-nums{gap:40px}
+.bx-impact-nums .bx-num{font-size:clamp(38px,3.9vw,62px)}

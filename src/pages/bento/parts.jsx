@@ -87,19 +87,22 @@ export const Waves = () => (
   </svg>
 );
 
-/** Herramientas con las que trabajamos (no son clientes). Logos en /public/imagenes/herramientas. */
+/**
+ * Herramientas con las que trabajamos (no son clientes), como logotipos de texto
+ * (sin isologo) en una cinta que se desplaza sola. La lista va duplicada para el bucle.
+ */
 export function ToolStrip({ label, tools }) {
+  const row = (hidden) => (
+    <ul className="bx-marquee-row" aria-hidden={hidden || undefined}>
+      {tools.map(t => <li key={t.label}>{t.label}</li>)}
+    </ul>
+  );
   return (
     <section className="bx-strip t-dark" aria-label={label}>
       <p className="bx-label">{label}</p>
-      <ul className="bx-tools">
-        {tools.map(t => (
-          <li key={t.label}>
-            <span className="bx-tool-ic"><img src={`/imagenes/herramientas/${t.file}`} alt="" width="32" height="32" loading="lazy" /></span>
-            {t.label}
-          </li>
-        ))}
-      </ul>
+      <div className="bx-marquee">
+        <div className="bx-marquee-track">{row(false)}{row(true)}</div>
+      </div>
     </section>
   );
 }
