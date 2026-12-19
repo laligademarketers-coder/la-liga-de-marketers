@@ -93,7 +93,7 @@ export default function HomePage() {
           <div className="bx-wrap">
             <div className="bx-head rv">
               <div><span className="bx-label">{CLIENTS_PERIOD}</span><h2 style={{ marginTop: 14 }}>Clínicas que ya trabajan con nosotros</h2></div>
-              <p>Consultas reales de pacientes, por formulario y por WhatsApp, con lo que costó cada una. También trabajamos con negocios de otros rubros: <a href="/agencia-de-marketing-digital-cordoba#resultados" style={{ color: 'var(--bx-vt)' }}>ver todos los resultados</a>.</p>
+              <p>Consultas reales de pacientes desde Meta y Google, con lo que costó cada una. También trabajamos con negocios de otros rubros: <a href="/agencia-de-marketing-digital-cordoba#resultados" style={{ color: 'var(--bx-vt)' }}>ver todos los resultados</a>.</p>
             </div>
             <div className="rv-stagger"><ClientCards clients={CLIENTS.filter(x => x.dental)} /></div>
           </div>
