@@ -3,7 +3,7 @@ import { AGENCY_PATH } from '../shared/phases';
 import { SiteHeader, SiteFooter, WaLink, ContactForm, useIsoLayoutEffect } from '../shared/ui';
 import { AGENCY as c } from './agency-content';
 import { initPageMotion } from './motion';
-import { Icon, IconBadge, More, Founders, CompareBars, Ecosystem, Waves, ToolStrip, TOOLS, CASE_COSTS, ShaderBg, PhotoCollage, ClientCards } from './bento/parts';
+import { Icon, IconBadge, More, Founders, CompareBars, Ecosystem, Waves, ToolStrip, TOOLS, CASE_COSTS, ShaderBg, PhotoCollage, ClientCards, HeroVisual, SocialProof } from './bento/parts';
 import { initTilt } from './bento/tilt';
 import { CLIENTS, CLIENTS_PERIOD, CLIENTS_TOTAL_CONTACTS, CLIENTS_TOTAL_SALES, CLIENTS_TOTAL_GOOGLE } from '../shared/clients';
 import { PHOTOS } from '../shared/photos';
@@ -48,19 +48,12 @@ export default function AgencyPage() {
                 <WaLink location="agencia_hero" className="btn-wa lg">Pedir mi diagnóstico sin costo</WaLink>
                 <a className="bx-link" href="#como">Cómo trabajamos <Icon name="arrow" size={18} /></a>
               </div>
-              <Founders text="Hablás directo con Lucas y Mariel, los fundadores" />
+              <SocialProof title="Hablás directo con Lucas y Mariel, los fundadores." sub="Odontología · gastronomía · industria y más" />
             </div>
-            <div className="bx-collage rv-stagger" aria-label="Resultados de un caso real">
-              <div className="bx-card bx-tall bx-glow bx-stat bx-tilt">
-                <span className="bx-label">Caso real · 4 meses</span>
-                <div><b data-count="2.021">2.021</b><span>consultas generadas para una clínica de Córdoba</span></div>
-              </div>
-              <div className="bx-card bx-tall bx-tilt">
-                <CompareBars title="Costo por consulta" rows={CASE_COSTS} />
-              </div>
-              <div className="bx-card bx-mini"><b>14,2%</b><span>de los clics terminó en consulta</span></div>
-              <div className="bx-card bx-mini"><b>1×</b><span>reunión de seguimiento por semana</span></div>
-            </div>
+            <HeroVisual label="Resultados reales" photo={PHOTOS.fundadores}
+              big={{ value: '12.295', label: 'consultas y clientes potenciales generados en 6 meses' }}
+              mini={{ value: '14,2%', label: 'de los clics terminó en consulta' }}
+              side={{ value: '6', label: 'rubros con resultados medidos' }} />
           </div>
         </section>
 

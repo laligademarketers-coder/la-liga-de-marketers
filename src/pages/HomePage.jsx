@@ -4,7 +4,7 @@ import { PHASES, RX_PATH } from '../shared/phases';
 import { SiteHeader, SiteFooter, WaLink, ContactForm, useIsoLayoutEffect } from '../shared/ui';
 import Calculator from '../landing/Calculator';
 import { initPageMotion } from './motion';
-import { Icon, IconBadge, More, Founders, CompareBars, Ecosystem, Waves, ToolStrip, TOOLS, CASE_COSTS, ShaderBg, PhotoCollage, ClientCards } from './bento/parts';
+import { Icon, IconBadge, More, Founders, CompareBars, Ecosystem, Waves, ToolStrip, TOOLS, CASE_COSTS, ShaderBg, PhotoCollage, ClientCards, HeroVisual, SocialProof } from './bento/parts';
 import { initTilt } from './bento/tilt';
 import { CLIENTS, CLIENTS_PERIOD } from '../shared/clients';
 import { PHOTOS } from '../shared/photos';
@@ -54,19 +54,12 @@ export default function HomePage() {
                 <WaLink location="hero" className="btn-wa lg">Pedir mi radiografía sin costo</WaLink>
                 <a className="bx-link" href="#fases">Ver las 3 fases <Icon name="arrow" size={18} /></a>
               </div>
-              <Founders text="Hablás directo con Lucas y Mariel, los fundadores" />
+              <SocialProof title="Hablás directo con Lucas y Mariel, los fundadores." sub="Clínicas dentales en Córdoba" />
             </div>
-            <div className="bx-collage rv-stagger" aria-label="Resultados de un caso real">
-              <div className="bx-card bx-tall bx-glow bx-stat bx-tilt">
-                <span className="bx-label">Caso real · 4 meses</span>
-                <div><b data-count="2.021">2.021</b><span>consultas para una clínica dental de Córdoba</span></div>
-              </div>
-              <div className="bx-card bx-tall bx-tilt">
-                <CompareBars title="Costo por consulta" rows={CASE_COSTS} />
-              </div>
-              <div className="bx-card bx-mini"><b>14,2%</b><span>de los clics terminó en consulta</span></div>
-              <div className="bx-card bx-mini"><b>{RESULTS.metaTurnosMes}</b><span>turnos por mes: la meta que garantizamos al mes 3</span></div>
-            </div>
+            <HeroVisual label="Resultados reales" photo={PHOTOS.fundadores}
+              big={{ value: '4.643', label: 'consultas de pacientes para clínicas dentales en 6 meses' }}
+              mini={{ value: '14,2%', label: 'de los clics terminó en consulta' }}
+              side={{ value: RESULTS.metaTurnosMes, label: 'turnos por mes: la meta que garantizamos al mes 3' }} />
           </div>
         </section>
 

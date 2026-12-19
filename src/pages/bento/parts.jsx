@@ -1,6 +1,7 @@
 // Piezas del formato "bento": tarjetas oscuras con borde fino, visuales de datos hechos en código (sin fotos).
 // Las usan la home (HomePage) y la página de la agencia (AgencyPage).
 import React from 'react';
+import Shape3D from './Shape3D';
 
 const PATHS = {
   search: <><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></>,
@@ -190,6 +191,39 @@ export function ClientCards({ clients }) {
           <ul>{c.stats.map(s => <li key={s.label}><b>{s.value}</b>{s.label}</li>)}</ul>
         </article>
       ))}
+    </div>
+  );
+}
+
+/**
+ * Mosaico del hero: tarjeta alta con el número grande y una figura 3D, foto alta,
+ * y dos tarjetas chicas abajo. Todos los números tienen que ser reales.
+ */
+export function HeroVisual({ big, mini, side, photo, label }) {
+  return (
+    <div className="bx-hv rv-stagger" aria-label={label}>
+      <div className="bx-card bx-hv-big bx-glow bx-tilt">
+        <div className="bx-hv-num"><b data-count={big.value}>{big.value}</b><span>{big.label}</span></div>
+        <Shape3D />
+      </div>
+      <div className="bx-hv-photo"><Photo photo={photo} /></div>
+      <div className="bx-card bx-hv-mini"><b>{mini.value}</b><span>{mini.label}</span></div>
+      <div className="bx-card bx-hv-side bx-tilt"><b>{side.value}</b><span>{side.label}</span></div>
+    </div>
+  );
+}
+
+/** Prueba social bajo los botones: fundadores + una línea de respaldo real. Estrellas solo con una calificación real. */
+export function SocialProof({ title, sub, rating }) {
+  return (
+    <div className="bx-proof">
+      <div className="bx-avatars" aria-hidden="true"><i>L</i><i>M</i></div>
+      <div>
+        <p>{title}</p>
+        {rating
+          ? <p className="bx-stars"><span aria-hidden="true">★★★★★</span> <b>{rating.value}</b> {rating.source}</p>
+          : sub && <p className="bx-proof-sub">{sub}</p>}
+      </div>
     </div>
   );
 }
