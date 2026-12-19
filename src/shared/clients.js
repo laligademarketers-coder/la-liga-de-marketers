@@ -9,12 +9,12 @@ export const CLIENTS_PERIOD = 'Meta Ads y Google Ads · julio a diciembre 2026';
 // `name` es el título de la tarjeta (el rubro) y `sector` la etiqueta de arriba.
 export const CLIENTS = [
   {
-    name: 'Odontología', sector: '2 clínicas · Córdoba', dental: true,
+    name: 'Odontología', sector: 'Córdoba', dental: true,
     main: { value: '2.793', label: 'consultas de pacientes desde Meta' },
     stats: [{ value: '1.850', label: 'clientes potenciales desde Google' }, { value: '$711', label: 'costo promedio por consulta en Meta' }, { value: '$1.348', label: 'costo promedio por cliente potencial en Google' }],
   },
   {
-    name: 'Gastronomía', sector: '2 negocios · Estados Unidos',
+    name: 'Gastronomía', sector: 'Estados Unidos',
     main: { value: '1.303', label: 'consultas para catering y eventos' },
     stats: [{ value: 'USD 1,81', label: 'costo promedio por consulta' }, { value: '26', label: 'ventas online de salsas y chimichurri' }],
   },
