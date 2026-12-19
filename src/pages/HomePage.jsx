@@ -41,7 +41,7 @@ export default function HomePage() {
               <h1>{h.h1[0]}<em>{h.h1[1]}</em></h1>
               <p className="lead">{h.lead}</p>
               <div className="bx-ctas">
-                <WaLink location="home_hero" className="btn-wa lg">Pedir mi diagnóstico sin costo</WaLink>
+                <WaLink business location="home_hero" className="btn-wa lg">Pedir mi diagnóstico sin costo</WaLink>
                 <a className="bx-link" href="#dolores">Qué resolvemos <Icon name="arrow" size={18} /></a>
               </div>
               <SocialProof title="Hablás directo con Lucas y Mariel, los fundadores." />
@@ -165,7 +165,7 @@ export default function HomePage() {
                 <h2>¿Qué está frenando a tu negocio?</h2>
                 <p>Una charla de 30 minutos, sin costo: vemos dónde se pierden tus clientes y qué conviene resolver primero.</p>
                 <ul className="bx-checks">{c.commitment.items.slice(0, 4).map(t => <li key={t}>{t}</li>)}</ul>
-                <WaLink location="home_contact" className="btn-wa lg">Escribinos por WhatsApp</WaLink>
+                <WaLink business location="home_contact" className="btn-wa lg">Escribinos por WhatsApp</WaLink>
               </div>
             </div>
           </div>

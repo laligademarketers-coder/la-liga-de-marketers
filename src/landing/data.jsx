@@ -13,6 +13,10 @@ export const WA_PHONE_LABEL = '+54 9 351 203-3845';
 export const WA_URL = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(
   'Hola, quiero saber cómo conseguir más pacientes particulares para mi clínica dental'
 )}`;
+/** Mensaje para cualquier negocio (home y agencia). */
+export const WA_URL_BUSINESS = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(
+  'Hola, quiero conseguir más clientes para mi negocio'
+)}`;
 
 export const PAINS = [
   { title: ['Agenda', 'impredecible'], desc: 'No sabés cuántos pacientes tenés el mes que viene. Dependés del boca en boca y de lo que manda la obra social.' },

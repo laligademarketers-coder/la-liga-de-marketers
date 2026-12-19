@@ -4,8 +4,8 @@
 export const HOME = {
   seoTitle: 'Marketing digital para negocios en Córdoba',
   description: 'Encontramos qué frena a tu negocio y lo resolvemos: aparecer en Google, conseguir clientes nuevos todos los meses, convertir consultas en ventas y medir cada peso invertido. Agencia de marketing digital en Córdoba. Diagnóstico sin costo.',
-  h1: ['Encontramos qué frena a tu negocio y ', 'lo resolvemos'],
-  lead: 'Detectamos dónde se pierden tus clientes y armamos el sistema para que lleguen todos los meses: Google, Meta, WhatsApp y medición, conectados.',
+  h1: ['Más clientes cada mes, ', 'sin gastar de más'],
+  lead: 'Primero diagnosticamos dónde se pierden tus clientes. Después invertimos por fases, de lo más barato a lo más caro, y medimos cuánto te costó cada cliente.',
   // cada dolor, en palabras del cliente, y cómo lo resolvemos
   pains: [
     { icon: 'search', pain: 'No me encuentran en Google', fix: 'Te ponemos donde te buscan: perfil de Google, una web que explica lo que hacés y anuncios para quienes ya buscan lo que vendés.' },

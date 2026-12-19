@@ -1,5 +1,5 @@
 import React, { useEffect, useLayoutEffect, useState } from 'react';
-import { WA_URL, WA_NUMBER, WA_PHONE_LABEL, CHALLENGES, BUSINESS_CHALLENGES } from '../landing/data';
+import { WA_URL, WA_URL_BUSINESS, WA_NUMBER, WA_PHONE_LABEL, CHALLENGES, BUSINESS_CHALLENGES } from '../landing/data';
 import { pushEvent } from '../landing/tracking';
 import { PHASES, RX_PATH, AGENCY_PATH, DENTAL_PATH } from './phases';
 
@@ -12,9 +12,9 @@ export const WhatsAppIcon = () => (
   </svg>
 );
 
-export function WaLink({ location, className = 'btn-wa', children }) {
+export function WaLink({ location, className = 'btn-wa', business = false, children }) {
   return (
-    <a className={className} href={WA_URL} target="_blank" rel="noopener noreferrer"
+    <a className={className} href={business ? WA_URL_BUSINESS : WA_URL} target="_blank" rel="noopener noreferrer"
       onClick={() => pushEvent('wa_click', { location })}>
       <WhatsAppIcon />{children}
     </a>
@@ -74,7 +74,7 @@ export function SiteHeader({ current, clock = false }) {
       </nav>
       <div className="top-right">
         {clock && <div className="clock" aria-hidden="true"><span className="clock-time">09:00</span><small>Martes</small></div>}
-        <WaLink location="nav">WhatsApp</WaLink>
+        <WaLink location="nav" business={current === '/' || current === AGENCY_PATH}>WhatsApp</WaLink>
         <button type="button" className="menu-btn" aria-expanded={open} aria-controls="menu-panel"
           onClick={() => setOpen(o => !o)}>
           <span className="sr-only">{open ? 'Cerrar menú' : 'Abrir menú'}</span><i /><i />

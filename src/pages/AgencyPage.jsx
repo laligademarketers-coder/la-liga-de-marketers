@@ -44,7 +44,7 @@ export default function AgencyPage() {
               <h1>{c.h1}</h1>
               <p className="lead">{c.lead}</p>
               <div className="bx-ctas">
-                <WaLink location="agencia_hero" className="btn-wa lg">Pedir mi diagnóstico sin costo</WaLink>
+                <WaLink business location="agencia_hero" className="btn-wa lg">Pedir mi diagnóstico sin costo</WaLink>
                 <a className="bx-link" href="#como">Cómo trabajamos <Icon name="arrow" size={18} /></a>
               </div>
               <SocialProof title="Hablás directo con Lucas y Mariel, los fundadores."/>
@@ -247,7 +247,7 @@ export default function AgencyPage() {
                 <h2>¿Dónde está parado tu negocio?</h2>
                 <p>Una charla de 30 minutos, sin costo: vemos en qué etapa está tu negocio y qué conviene hacer primero.</p>
                 <ul className="bx-checks">{c.commitment.items.slice(0, 4).map(t => <li key={t}>{t}</li>)}</ul>
-                <WaLink location="agencia_contact" className="btn-wa lg">Escribinos por WhatsApp</WaLink>
+                <WaLink business location="agencia_contact" className="btn-wa lg">Escribinos por WhatsApp</WaLink>
               </div>
             </div>
           </div>
