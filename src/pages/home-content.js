@@ -10,7 +10,7 @@ export const HOME = {
   pains: [
     { icon: 'search', pain: 'No me encuentran en Google', fix: 'Te ponemos donde te buscan: perfil de Google, una web que explica lo que hacés y anuncios para quienes ya buscan lo que vendés.' },
     { icon: 'users', pain: 'Dependo del boca en boca', fix: 'Instalamos un sistema de captación con Google y Meta Ads para que lleguen clientes nuevos todos los meses, no solo cuando te recomiendan.' },
-    { icon: 'chat', pain: 'Me escriben, pero no me compran', fix: 'Ordenamos la atención: respuestas rápidas por WhatsApp, guiones y seguimiento para que cada consulta llegue a la venta.' },
+    { icon: 'chat', pain: 'Me escriben, pero no me compran', fix: 'Te instalamos un CRM y ordenamos la atención: respuestas rápidas por WhatsApp, guiones y seguimiento para que cada consulta llegue a la venta.' },
     { icon: 'chart', pain: 'Invierto en publicidad y no sé si funciona', fix: 'Medimos de punta a punta: cuánto invertiste, cuántas consultas llegaron, cuántos clientes cerraste y cuánto te costó cada uno.' },
     { icon: 'calendar', pain: 'No tengo tiempo para el marketing', fix: 'Nos ocupamos de todo. Vos atendés a tus clientes y nos vemos 30 minutos por semana para revisar números y decidir.' },
     { icon: 'shield', pain: 'Ya probé con una agencia y no funcionó', fix: 'Empezamos por un diagnóstico, no por la publicidad, y avanzamos de lo más barato a lo más caro. Y los números los ves cada semana.' },
