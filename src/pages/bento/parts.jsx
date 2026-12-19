@@ -219,7 +219,7 @@ export function HeroVisual({ big, mini, side, photo, label }) {
           <div className="bx-hv-num">
             <b data-count={big.value}>{big.value}</b>
             {big.unit && <strong>{big.unit}</strong>}
-            <span>{big.label}</span>
+            {big.label && <span>{big.label}</span>}
           </div>
           <RubikCube />
         </div>
