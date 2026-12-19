@@ -51,7 +51,7 @@ export default function AgencyPage() {
             </div>
             <HeroVisual label="Resultados reales" photo={PHOTOS.fundadores}
               big={{ value: '+12 mil', unit: 'clientes potenciales' }}
-              mini={{ value: '36%', label: 'de los clics se convirtió en cliente potencial' }}
+              mini={{ value: '36%', label: 'de los clics terminó en cliente' }}
               side={{ value: '6', label: 'rubros distintos con resultados medidos' }} />
           </div>
         </section>

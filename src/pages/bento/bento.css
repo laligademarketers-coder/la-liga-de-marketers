@@ -336,3 +336,11 @@ a.bx-card:hover{border-color:rgba(196,154,224,.5);transform:translateY(-3px)}
 
 /* Hero: textos de los indicadores chicos con el mismo peso que "clientes potenciales" */
 .bx-hv-mini span,.bx-hv-side span{font:800 clamp(15px,1.15vw,18px)/1.25 var(--display);letter-spacing:-.02em;color:#fff}
+
+/* Hero: tarjeta del 36% en una sola línea cuando la tarjeta es ancha (celular/tablet) */
+.bx-hv-col{container-type:inline-size}
+@container (min-width:300px){
+  .bx-hv-mini{flex-direction:row;align-items:baseline;justify-content:flex-start;gap:2.4cqi;white-space:nowrap}
+  .bx-hv-mini b{font-size:6.2cqi}
+  .bx-hv-mini span{font-size:3.55cqi}
+}
