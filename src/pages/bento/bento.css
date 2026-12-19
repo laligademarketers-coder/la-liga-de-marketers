@@ -291,3 +291,18 @@ a.bx-card:hover{border-color:rgba(196,154,224,.5);transform:translateY(-3px)}
 .bx-services-cta{justify-content:flex-start;padding-top:30px}
 .bx-services-cta .bx-shape{flex:0 0 auto;height:260px;min-height:0;margin-bottom:18px}
 .bx-services-cta .btn-wa.lg{margin-top:26px;border-radius:10px}
+
+/* Herramientas: separación entre la última y la primera al repetir la fila */
+.bx-strip ul.bx-marquee-row{padding:0 36px}
+/* En celular: dos filas, una hacia la izquierda y otra hacia la derecha */
+.bx-marquee-m{display:none}
+@keyframes bx-marquee-rev{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@media (max-width:760px){
+  .bx-marquee-full{display:none}
+  .bx-marquee-m{display:block;margin-top:0}
+  .bx-marquee-m + .bx-marquee-m{margin-top:22px}
+  .bx-marquee-m .bx-marquee-track{animation-duration:32s}
+  .bx-marquee-rev .bx-marquee-track{animation-name:bx-marquee-rev}
+  .bx-strip ul.bx-marquee-row{gap:44px;padding:0 22px}
+}
+@media (prefers-reduced-motion:reduce){.bx-marquee-m{display:none}.bx-marquee-full{display:block}}

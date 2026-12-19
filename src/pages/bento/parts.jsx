@@ -94,16 +94,23 @@ export const Waves = () => (
  * (sin isologo) en una cinta que se desplaza sola. La lista va duplicada para el bucle.
  */
 export function ToolStrip({ label, tools }) {
-  const row = (hidden) => (
+  const row = (list, hidden) => (
     <ul className="bx-marquee-row" aria-hidden={hidden || undefined}>
-      {tools.map(t => <li key={t.label}>{t.label}</li>)}
+      {list.map(t => <li key={t.label}>{t.label}</li>)}
     </ul>
+  );
+  // en compu una sola fila; en celular dos filas que se mueven en sentidos opuestos
+  const half = Math.ceil(tools.length / 2);
+  const track = (list, cls, hidden) => (
+    <div className={`bx-marquee ${cls}`} aria-hidden={hidden || undefined}>
+      <div className="bx-marquee-track">{row(list, false)}{row(list, true)}</div>
+    </div>
   );
   return (
     <section className="bx-strip t-dark" aria-label={label}>
-      <div className="bx-marquee">
-        <div className="bx-marquee-track">{row(false)}{row(true)}</div>
-      </div>
+      {track(tools, 'bx-marquee-full')}
+      {track(tools.slice(0, half), 'bx-marquee-m')}
+      {track(tools.slice(half), 'bx-marquee-m bx-marquee-rev')}
     </section>
   );
 }
