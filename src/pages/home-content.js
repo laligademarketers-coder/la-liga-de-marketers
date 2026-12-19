@@ -15,6 +15,22 @@ export const HOME = {
     { icon: 'calendar', pain: 'No tengo tiempo para el marketing', fix: 'Nos ocupamos de todo. Vos atendés a tus clientes y nos vemos 30 minutos por semana para revisar números y decidir.' },
     { icon: 'shield', pain: 'Ya probé con una agencia y no funcionó', fix: 'Empezamos por un diagnóstico, no por la publicidad, y avanzamos de lo más barato a lo más caro. Y los números los ves cada semana.' },
   ],
+  // qué hacemos, resumido: una tarjeta por servicio
+  services: {
+    title: ['Todo lo que tu negocio necesita para ', 'vender más'],
+    text: 'Publicidad, web, email y datos, conectados en un mismo sistema.',
+    items: [
+      { icon: 'megaphone', title: 'Publicidad en Meta y Google', text: 'Campañas en Meta Ads y Google Ads para llegar a quienes ya buscan lo que vendés y a quienes todavía no te conocen.' },
+      { icon: 'layout', title: 'Webs y tiendas online', text: 'Páginas y e-commerce de alta conversión en WordPress, Tiendanube y Shopify.' },
+      { icon: 'mail', title: 'Email marketing', text: 'Campañas y automatizaciones con Perfit, Mailchimp y Envialo Simple para que tus clientes vuelvan a comprar.' },
+      { icon: 'chart', title: 'Business intelligence', text: 'Tracking de datos y tableros en Power BI, Looker Studio y Supabase: sabés qué funciona y cuánto te deja.' },
+    ],
+    cta: {
+      title: 'Empezá con un diagnóstico sin costo',
+      text: 'Vemos dónde se pierden tus clientes y por dónde conviene arrancar.',
+      button: 'Empezar mi diagnóstico',
+    },
+  },
   specialty: {
     title: 'Somos especialistas en clínicas dentales',
     text: 'Donde más experiencia tenemos es en salud dental: clínicas y consultorios que quieren llenar su agenda con pacientes particulares.',

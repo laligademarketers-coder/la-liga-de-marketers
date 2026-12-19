@@ -4,7 +4,7 @@ import { SiteHeader, SiteFooter, WaLink, useIsoLayoutEffect } from '../shared/ui
 import { HOME as h } from './home-content';
 import { AGENCY as c } from './agency-content';
 import { initPageMotion } from './motion';
-import { Icon, IconBadge, Waves, ToolStrip, TOOLS, ShaderBg, PhotoCollage, ClientCards, HeroVisual, SocialProof } from './bento/parts';
+import { Icon, IconBadge, RubikCube, ToolStrip, TOOLS, ShaderBg, PhotoCollage, ClientCards, HeroVisual, SocialProof } from './bento/parts';
 import { initTilt } from './bento/tilt';
 import { CLIENTS, CLIENTS_TOTAL_CONTACTS, CLIENTS_TOTAL_SALES, CLIENTS_TOTAL_GOOGLE } from '../shared/clients';
 import { PHOTOS } from '../shared/photos';
@@ -14,8 +14,6 @@ import '../shared/themes.css';
 import '../shared/brand.css';
 import './bento/bento.css';
 import { watchTheme } from '../shared/theme';
-
-const NICHE_ICONS = ['search', 'target', 'compass', 'chart'];
 
 /** Home: para cualquier negocio. Los dolores del cliente y cómo los resolvemos. */
 export default function HomePage() {
@@ -98,32 +96,29 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* CÓMO LO RESOLVEMOS: experto en tu rubro + Método Radiografía */}
-        <section className="bx-sec bx-features t-dark" id="como">
+        {/* SERVICIOS: qué hacemos, resumido, y el diagnóstico para empezar */}
+        <section className="bx-sec bx-features bx-services t-dark" id="servicios">
           <div className="bx-wrap">
             <div>
               <div className="bx-features-head rv">
-                <h2>{c.niche.title}</h2>
-                <p>{c.niche.text}</p>
+                <h2>{h.services.title[0]}<em>{h.services.title[1]}</em></h2>
+                <p>{h.services.text}</p>
               </div>
               <div className="bx-cards rv-stagger" style={{ '--cols': 2 }}>
-                {c.niche.steps.map((s, i) => (
+                {h.services.items.map(s => (
                   <article className="bx-card" key={s.title}>
-                    <IconBadge name={NICHE_ICONS[i]} />
+                    <IconBadge name={s.icon} />
                     <h3>{s.title}</h3>
                     <p>{s.text}</p>
                   </article>
                 ))}
               </div>
             </div>
-            <aside className="bx-card bx-side bx-accent rv">
-              <Waves />
-              <h3 style={{ marginTop: 12 }}>{c.method.title}</h3>
-              <p style={{ marginTop: 10 }}>Una charla sin costo para ver por qué fase conviene arrancar, de lo más barato a lo más caro.</p>
-              <ol className="bx-phases">
-                {c.phases.map(p => <li key={p.n}><b>{p.cost}</b>Fase {p.n} · {p.name}</li>)}
-              </ol>
-              <a className="bx-btn" href="#contacto">Pedir mi diagnóstico <Icon name="arrow" size={18} /></a>
+            <aside className="bx-card bx-side bx-accent bx-services-cta rv">
+              <RubikCube solve={false} />
+              <h3>{h.services.cta.title}</h3>
+              <p style={{ marginTop: 10 }}>{h.services.cta.text}</p>
+              <WaLink business location="home_servicios" className="btn-wa lg">{h.services.cta.button}</WaLink>
             </aside>
           </div>
         </section>

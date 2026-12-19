@@ -29,7 +29,7 @@ function makeCube() {
   return cubies;
 }
 
-export default function RubikCube({ className = '' }) {
+export default function RubikCube({ className = '', solve = true }) {
   const ref = useRef(null);
   useEffect(() => {
     const cv = ref.current; if (!cv) return;
@@ -111,13 +111,13 @@ export default function RubikCube({ className = '' }) {
       } else if (queue.length) {
         current = { ...queue.shift(), t: 0 };
       } else if (wait > 0) wait--;
-      else nextPhase();
+      else if (solve) nextPhase();
       draw();
     };
     const loop = () => { step(); raf = requestAnimationFrame(loop); };
     draw();
     if (!still) raf = requestAnimationFrame(loop);
     return () => { cancelAnimationFrame(raf); io.disconnect(); };
-  }, []);
+  }, [solve]);
   return <canvas ref={ref} className={`bx-shape ${className}`} aria-hidden="true" />;
 }

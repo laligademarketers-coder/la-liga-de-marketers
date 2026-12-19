@@ -286,3 +286,8 @@ a.bx-card:hover{border-color:rgba(196,154,224,.5);transform:translateY(-3px)}
 .bx-banner{grid-template-columns:1fr;justify-items:center;text-align:center}
 .bx-banner > div{max-width:720px}
 .bx-banner .bx-checks{display:inline-grid;text-align:left}
+
+/* Home: servicios. Tarjeta de la derecha con el cubo armado arriba y el CTA abajo */
+.bx-services-cta{justify-content:flex-start;padding-top:30px}
+.bx-services-cta .bx-shape{flex:0 0 auto;height:260px;min-height:0;margin-bottom:18px}
+.bx-services-cta .btn-wa.lg{margin-top:26px;border-radius:10px}
