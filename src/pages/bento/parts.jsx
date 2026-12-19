@@ -86,14 +86,17 @@ export const Waves = () => (
   </svg>
 );
 
-/** Franja de herramientas con las que trabajamos (no son clientes). */
+/** Herramientas con las que trabajamos (no son clientes). Logos en /public/imagenes/herramientas. */
 export function ToolStrip({ label, tools }) {
   return (
     <section className="bx-strip t-dark" aria-label={label}>
       <p className="bx-label">{label}</p>
-      <ul>
+      <ul className="bx-tools">
         {tools.map(t => (
-          <li key={t.label}><img src={`https://cdn.simpleicons.org/${t.icon}/9a9a9a`} alt="" width="22" height="22" loading="lazy" />{t.label}</li>
+          <li key={t.label}>
+            <span className="bx-tool-ic"><img src={`/imagenes/herramientas/${t.file}`} alt="" width="32" height="32" loading="lazy" /></span>
+            {t.label}
+          </li>
         ))}
       </ul>
     </section>
@@ -101,12 +104,22 @@ export function ToolStrip({ label, tools }) {
 }
 
 export const TOOLS = [
-  { icon: 'googleads', label: 'Google Ads' },
-  { icon: 'meta', label: 'Meta Ads' },
-  { icon: 'instagram', label: 'Instagram' },
-  { icon: 'whatsapp', label: 'WhatsApp' },
-  { icon: 'googlemaps', label: 'Google Maps' },
-  { icon: 'googleanalytics', label: 'Analytics 4' },
+  { file: 'meta.svg', label: 'Meta Ads' },
+  { file: 'googleads.svg', label: 'Google Ads' },
+  { file: 'googlebusiness.png', label: 'Google Business Profile' },
+  { file: 'merchantcenter.png', label: 'Merchant Center' },
+  { file: 'googlesearchconsole.svg', label: 'Search Console' },
+  { file: 'googleanalytics.svg', label: 'Google Analytics 4' },
+  { file: 'clarity.png', label: 'Microsoft Clarity' },
+  { file: 'lookerstudio.svg', label: 'Looker Studio' },
+  { file: 'powerbi.png', label: 'Power BI' },
+  { file: 'hubspot.svg', label: 'HubSpot' },
+  { file: 'kommo.svg', label: 'Kommo' },
+  { file: 'perfit.svg', label: 'Perfit' },
+  { file: 'wordpress.svg', label: 'WordPress' },
+  { file: 'supabase.svg', label: 'Supabase' },
+  { file: 'vercel.svg', label: 'Vercel' },
+  { file: 'hostinger.svg', label: 'Hostinger' },
 ];
 
 /** Costos por consulta del caso real (agosto–noviembre 2026). */
@@ -168,7 +181,10 @@ export function ClientCards({ clients }) {
     <div className="bx-clients">
       {clients.map(c => (
         <article className="bx-card bx-client bx-tilt" key={c.name}>
-          <span className="bx-tag">{c.sector}</span>
+          <div className="bx-client-top">
+            <span className="bx-tag">{c.sector}</span>
+            {c.logo && <img className="bx-client-logo" src={`/imagenes/clientes/${c.logo}`} alt={`Logo de ${c.name}`} loading="lazy" />}
+          </div>
           <h3>{c.name}</h3>
           <div className="bx-client-main"><b className="bx-num">{c.main.value}</b><span>{c.main.label}</span></div>
           <ul>{c.stats.map(s => <li key={s.label}><b>{s.value}</b>{s.label}</li>)}</ul>

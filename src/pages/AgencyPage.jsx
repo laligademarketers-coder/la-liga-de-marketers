@@ -87,7 +87,7 @@ export default function AgencyPage() {
           <div className="bx-wrap">
             <div className="bx-head rv">
               <div><span className="bx-label">{CLIENTS_PERIOD}</span><h2 style={{ marginTop: 14 }}>Los números de los negocios con los que trabajamos</h2></div>
-              <p>En 6 meses: {CLIENTS_TOTAL_CONTACTS} consultas y {CLIENTS_TOTAL_SALES} ventas online desde Meta, y {CLIENTS_TOTAL_GOOGLE} conversiones desde Google, en rubros muy distintos. Cada estrategia se arma a medida del negocio.</p>
+              <p>En 6 meses: {CLIENTS_TOTAL_CONTACTS} consultas y {CLIENTS_TOTAL_SALES} ventas online desde Meta, y {CLIENTS_TOTAL_GOOGLE} clientes potenciales desde Google, en rubros muy distintos. Cada estrategia se arma a medida del negocio.</p>
             </div>
             <div className="rv-stagger"><ClientCards clients={CLIENTS} /></div>
           </div>

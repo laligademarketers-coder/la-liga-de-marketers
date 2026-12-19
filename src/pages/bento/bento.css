@@ -198,3 +198,15 @@ a.bx-card:hover{border-color:rgba(196,154,224,.5);transform:translateY(-3px)}
 .bx-client li{font-size:14px;color:var(--bx-muted)}
 .bx-client li b{font:500 14px var(--mono);color:#fff;margin-right:8px}
 @media (max-width:700px){.bx-photos{grid-template-rows:180px 180px}.bx-clients{grid-template-columns:1fr}}
+
+/* Herramientas: grilla de logos homogénea (mosaico blanco igual para todos) */
+.bx-strip .bx-tools{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:26px 12px;justify-content:initial}
+.bx-strip .bx-tools li{flex-direction:column;gap:10px;font:500 12.5px/1.25 var(--body);color:#a9a9a9;text-align:center}
+.bx-tool-ic{width:60px;height:60px;border-radius:16px;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 6px 18px rgba(0,0,0,.35);transition:transform .25s}
+.bx-tool-ic img{width:32px;height:32px;object-fit:contain}
+.bx-tools li:hover .bx-tool-ic{transform:translateY(-3px)}
+@media (max-width:1000px){.bx-strip .bx-tools{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:420px){.bx-tool-ic{width:52px;height:52px;border-radius:14px}.bx-tool-ic img{width:28px;height:28px}.bx-strip .bx-tools li{font-size:11.5px}}
+.bx-client-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bx-client-logo{height:36px;width:auto;max-width:110px;object-fit:contain;border-radius:8px;background:#fff;padding:4px 8px}
+.bx-tool-ic img[src*="lookerstudio"]{transform:scale(1.3)}
