@@ -2,11 +2,13 @@
 // y el sitemap. Para sumar una página: agregarla acá con su componente y sus metadatos.
 import React from 'react';
 import HomePage from './pages/HomePage';
+import DentalPage from './pages/DentalPage';
+import { HOME } from './pages/home-content';
 import PhasePage from './pages/PhasePage';
 import AgencyPage from './pages/AgencyPage';
 import { AGENCY } from './pages/agency-content';
 import Radiografia from './radiografia/Radiografia';
-import { PHASES, SITE_URL, AGENCY_PATH } from './shared/phases';
+import { PHASES, SITE_URL, AGENCY_PATH, DENTAL_PATH } from './shared/phases';
 import { PHASE_CONTENT } from './pages/phase-content';
 
 const ORG_ID = `${SITE_URL}/#empresa`;
@@ -15,9 +17,36 @@ export const PAGES = [
   {
     path: '/',
     render: () => <HomePage />,
+    title: `${HOME.seoTitle} | La Liga de Marketers`,
+    description: HOME.description,
+    priority: '1.0',
+  },
+  {
+    // la especialidad: antes era la home
+    path: DENTAL_PATH,
+    render: () => <DentalPage />,
     title: 'Marketing odontológico en Córdoba | La Liga de Marketers',
     description: 'Marketing para clínicas y consultorios dentales en Córdoba, en 3 fases: preparamos tu clínica, instalamos el sistema de captación de pacientes y fortalecemos tus redes. Radiografía de tu clínica sin costo.',
-    priority: '1.0',
+    priority: '0.9',
+    schema: [
+      {
+        '@type': 'Service',
+        '@id': `${SITE_URL}${DENTAL_PATH}#servicio`,
+        name: 'Marketing odontológico',
+        serviceType: 'Marketing para clínicas dentales',
+        url: SITE_URL + DENTAL_PATH,
+        provider: { '@id': ORG_ID },
+        areaServed: { '@type': 'City', name: 'Córdoba' },
+        audience: { '@type': 'BusinessAudience', name: 'Clínicas y consultorios dentales' },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'Marketing odontológico', item: SITE_URL + DENTAL_PATH },
+        ],
+      },
+    ],
   },
   ...PHASES.map(p => {
     const c = PHASE_CONTENT[p.n];

@@ -271,3 +271,13 @@ a.bx-card:hover{border-color:rgba(196,154,224,.5);transform:translateY(-3px)}
 .bx-strip ul.bx-marquee-row{flex-wrap:nowrap;max-width:none;justify-content:flex-start;margin:0;gap:72px}
 .bx-impact-nums{gap:40px}
 .bx-impact-nums .bx-num{font-size:clamp(38px,3.9vw,62px)}
+
+/* Home: dolores del cliente (cita en blanco, solución en gris) */
+.bx-pains h3{font-size:19px;line-height:1.3}
+.bx-pains p{margin-top:10px}
+/* Home: banda de la especialidad dental */
+.bx-specialty{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;padding:40px}
+.bx-specialty h2{font-size:clamp(24px,2.6vw,36px)}
+.bx-specialty p{margin-top:10px;max-width:620px}
+.bx-specialty .bx-more{white-space:nowrap}
+@media (max-width:760px){.bx-specialty{flex-direction:column;align-items:flex-start;padding:28px}}

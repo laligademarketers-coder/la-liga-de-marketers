@@ -30,3 +30,6 @@ export const RX_PATH = '/radiografia';
 
 /** La agencia para cualquier negocio (búsquedas generales de marketing). */
 export const AGENCY_PATH = '/agencia-de-marketing-digital-cordoba';
+
+/** Marketing odontológico: la especialidad (antes era la home). */
+export const DENTAL_PATH = '/marketing-odontologico-cordoba';

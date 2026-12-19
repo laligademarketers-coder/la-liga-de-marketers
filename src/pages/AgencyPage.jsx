@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { AGENCY_PATH } from '../shared/phases';
+import { AGENCY_PATH, DENTAL_PATH } from '../shared/phases';
 import { SiteHeader, SiteFooter, WaLink, ContactForm, useIsoLayoutEffect } from '../shared/ui';
 import { AGENCY as c } from './agency-content';
 import { initPageMotion } from './motion';
@@ -131,7 +131,7 @@ export default function AgencyPage() {
               <article className="bx-card"><IconBadge name={DELIV_ICONS[1]} /><h3>{d1.title}</h3><p>{d1.text}</p></article>
               <article className="bx-card"><IconBadge name={DELIV_ICONS[3]} /><h3>{d3.title}</h3><p>{d3.text}</p></article>
               <article className="bx-card"><IconBadge name={DELIV_ICONS[4]} /><h3>{d4.title}</h3><p>{d4.text}</p></article>
-              <a className="bx-card bx-big" href="/">
+              <a className="bx-card bx-big" href={DENTAL_PATH}>
                 <span className="bx-tag">{c.specialty.kicker}</span>
                 <h3>{c.specialty.title}</h3>
                 <p>{c.specialty.text}</p>

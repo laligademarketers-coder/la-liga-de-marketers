@@ -1,7 +1,7 @@
 import React, { useEffect, useLayoutEffect, useState } from 'react';
 import { WA_URL, WA_NUMBER, WA_PHONE_LABEL, CHALLENGES, BUSINESS_CHALLENGES } from '../landing/data';
 import { pushEvent } from '../landing/tracking';
-import { PHASES, RX_PATH, AGENCY_PATH } from './phases';
+import { PHASES, RX_PATH, AGENCY_PATH, DENTAL_PATH } from './phases';
 
 // useLayoutEffect en el navegador; en el prerender (Node) no hace nada y no emite avisos
 export const useIsoLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
@@ -67,12 +67,9 @@ export function SiteHeader({ current, clock = false }) {
       <a className="brand" href="/" aria-label="La Liga de Marketers, inicio">
         <img src="/imagenes/logo-icon.png" alt="" width="30" height="30" /><span>La Liga de Marketers</span>
       </a>
-      <nav className="nav-links" aria-label="Fases">
-        {PHASES.map(p => (
-          <a key={p.n} href={p.path} aria-current={current === p.path ? 'page' : undefined}>
-            <small>Fase {p.n}</small>{p.name}
-          </a>
-        ))}
+      <nav className="nav-links" aria-label="Secciones">
+        <a href={AGENCY_PATH} aria-current={current === AGENCY_PATH ? 'page' : undefined}><small>Para negocios</small>La agencia</a>
+        <a href={DENTAL_PATH} aria-current={current === DENTAL_PATH ? 'page' : undefined}><small>Especialidad</small>Clínicas dentales</a>
         <a href={RX_PATH} className="nav-rx" aria-current={current === RX_PATH ? 'page' : undefined}><small>Gratis</small>Radiografía</a>
       </nav>
       <div className="top-right">
@@ -85,13 +82,14 @@ export function SiteHeader({ current, clock = false }) {
       </div>
       <div className="menu-panel" id="menu-panel" hidden={!open}>
         <a href="/" aria-current={current === '/' ? 'page' : undefined}>Inicio</a>
+        <a href={AGENCY_PATH} aria-current={current === AGENCY_PATH ? 'page' : undefined}><small>Para cualquier negocio</small>La agencia</a>
+        <a href={DENTAL_PATH} aria-current={current === DENTAL_PATH ? 'page' : undefined}><small>Especialidad</small>Marketing para clínicas dentales</a>
         {PHASES.map(p => (
           <a key={p.n} href={p.path} aria-current={current === p.path ? 'page' : undefined}>
             <small>Fase {p.n}</small>{p.name} · {p.title}
           </a>
         ))}
         <a href={RX_PATH} aria-current={current === RX_PATH ? 'page' : undefined}><small>Gratis · 10 minutos</small>Radiografía de tu clínica</a>
-        <a href={AGENCY_PATH} aria-current={current === AGENCY_PATH ? 'page' : undefined}><small>Para cualquier negocio</small>La agencia</a>
       </div>
     </header>
   );
@@ -102,13 +100,14 @@ export function SiteFooter() {
     <footer className="site-footer t-dark">
       <div className="f-brand">
         <a className="brand" href="/"><img src="/imagenes/logo-icon.png" alt="" width="30" height="30" /><span>La Liga de Marketers</span></a>
-        <p>Agencia de marketing digital en Córdoba, Argentina. Especialistas en clínicas y consultorios dentales.</p>
+        <p>Agencia de marketing digital en Córdoba, Argentina.</p>
       </div>
       <nav aria-label="Fases">
         <p>Cómo trabajamos</p>
+        <a href={AGENCY_PATH}>Agencia de marketing digital para negocios</a>
+        <a href={DENTAL_PATH}>Marketing para clínicas dentales</a>
         {PHASES.map(p => <a key={p.n} href={p.path}>Fase {p.n} · {p.title}</a>)}
         <a href={RX_PATH}>Radiografía de tu clínica (gratis)</a>
-        <a href={AGENCY_PATH}>Agencia de marketing digital para negocios</a>
       </nav>
       <div>
         <p>Contacto</p>
