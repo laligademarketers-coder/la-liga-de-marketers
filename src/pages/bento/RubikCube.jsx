@@ -1,10 +1,11 @@
 import { useEffect, useRef } from 'react';
 
-// Cubo Rubik 3D en canvas, sin librerías. Se desarma con movimientos al azar y después
+// Cubo Rubik 3D en canvas, sin librerías. Representa que sabemos resolver problemas (Lucas arma cubos). Se desarma con movimientos al azar y después
 // se arma solo deshaciéndolos, en bucle. Con "reducir movimiento" queda armado y quieto.
 // Solo corre en el navegador (useEffect).
 
-const COLORS = { px: '#d94c3d', nx: '#f08a32', py: '#f4f1ea', ny: '#f2c83f', pz: '#3a8de0', nz: '#3fae6b' };
+// Seis tonos del violeta de la marca (#6A2696), del más claro al más oscuro.
+const COLORS = { py: '#f4ecfb', px: '#d6b8f0', pz: '#b07fdd', nx: '#8a45b8', nz: '#6A2696', ny: '#43166a' };
 const DIRS = [[1,0,0,'px'],[-1,0,0,'nx'],[0,1,0,'py'],[0,-1,0,'ny'],[0,0,1,'pz'],[0,0,-1,'nz']];
 const ID = [[1,0,0],[0,1,0],[0,0,1]];
 
