@@ -451,3 +451,6 @@ a.bx-card:hover{border-color:rgba(196,154,224,.5);transform:translateY(-3px)}
   .bx-sv-list{min-height:0}
 }
 @media (max-width:560px){.bx-sv-catalog,.bx-sv-system .bx-cards{--cols:1 !important}}
+.bx-plan{container-type:inline-size}
+.bx-plan-cost b{font-size:min(56px,17cqi);white-space:nowrap}
+.bx-plan .btn-wa.lg{white-space:nowrap;padding-left:16px;padding-right:16px;font-size:min(16px,5.6cqi)}

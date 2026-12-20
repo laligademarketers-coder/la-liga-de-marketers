@@ -38,14 +38,14 @@ export const SERVICES = {
   },
   plans: {
     title: ['Elegí por dónde ', 'empezar'],
-    text: 'Avanzamos por fases, de lo más barato a lo más caro. En el diagnóstico te decimos por cuál conviene arrancar y cuál es la inversión.',
+    text: 'Avanzamos por fases, de lo más barato a lo más caro. En el diagnóstico te decimos por cuál conviene arrancar.',
     items: [
-      { n: 1, cost: '$', name: 'Preparación', title: 'Bases y asesoría', text: 'En 30 días armamos lo que falta para que cada cliente que llegue tenga dónde convertirse en venta.',
+      { n: 1, price: '$300.000', name: 'Preparación', title: 'Bases y asesoría', text: 'En 30 días armamos lo que falta para que cada cliente que llegue tenga dónde convertirse en venta.',
         includes: ['Diagnóstico del negocio', 'Web con landing de tu servicio principal', 'Perfil de Google Business', 'Atención por WhatsApp con guiones', 'Seguimiento de cada consulta'] },
-      { n: 2, cost: '$$', name: 'Captación', title: 'Sistema de captación de clientes', text: 'Instalamos el sistema completo y enviamos tráfico para conseguir clientes nuevos todos los meses.',
-        includes: ['Google Ads', 'Meta Ads', 'Landings por servicio', 'WhatsApp y CRM conectados', 'Medición con GTM y GA4', 'Reporte y reunión semanal'], featured: true },
-      { n: 3, cost: '$$$', name: 'Presencia', title: 'Redes sociales y community manager', text: 'Contenido y comunidad para que te elijan por confianza y dependas menos de la publicidad paga.',
-        includes: ['Plan de contenido', 'Diseño y publicación', 'Community manager', 'Reporte mensual de redes'] },
+      { n: 2, price: '$500.000', name: 'Captación', title: 'Sistema de captación de clientes', text: 'Instalamos el sistema completo y enviamos tráfico para conseguir clientes nuevos todos los meses.',
+        includes: ['Todo lo de la Fase 1', 'Google Ads', 'Meta Ads', 'Landings por servicio', 'WhatsApp y CRM conectados', 'Medición con GTM y GA4', 'Reporte y reunión semanal'], featured: true },
+      { n: 3, price: '$800.000', name: 'Presencia', title: 'Redes sociales y community manager', text: 'Contenido y comunidad para que te elijan por confianza y dependas menos de la publicidad paga.',
+        includes: ['Todo lo de la Fase 2', 'Plan de contenido', 'Diseño y publicación', 'Community manager', 'Reporte mensual de redes'] },
     ],
   },
   closing: {
