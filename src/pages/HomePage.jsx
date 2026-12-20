@@ -4,7 +4,7 @@ import { SiteHeader, SiteFooter, WaLink, useIsoLayoutEffect } from '../shared/ui
 import { HOME as h } from './home-content';
 import { AGENCY as c } from './agency-content';
 import { initPageMotion } from './motion';
-import { Icon, IconBadge, RubikCube, ToolStrip, TOOLS, ShaderBg, PhotoCollage, ClientCards, HeroVisual, SocialProof, Photo, Lines } from './bento/parts';
+import { Icon, IconBadge, RubikCube, ToolStrip, TOOLS, ShaderBg, PhotoCollage, ClientCards, HeroVisual, SocialProof, Photo, Lines, VideoRotator } from './bento/parts';
 import { initTilt } from './bento/tilt';
 import { CLIENTS, CLIENTS_TOTAL_CONTACTS, CLIENTS_TOTAL_SALES, CLIENTS_TOTAL_GOOGLE } from '../shared/clients';
 import { PHOTOS } from '../shared/photos';
@@ -192,7 +192,7 @@ export default function HomePage() {
                 <p>{h.specialty.text}</p>
                 <span className="bx-more">Ver marketing odontológico <Icon name="arrow" size={16} /></span>
               </div>
-              <div className="bx-media-pic"><Photo photo={PHOTOS.reunion} /></div>
+              <div className="bx-media-pic"><VideoRotator photos={[PHOTOS.reunion, PHOTOS.clinica]} /></div>
             </a>
           </div>
         </section>
