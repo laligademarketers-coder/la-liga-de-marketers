@@ -366,12 +366,13 @@ a.bx-card:hover{border-color:rgba(196,154,224,.5);transform:translateY(-3px)}
 
 /* Línea de luz violeta que recorre el borde de cada tarjeta, todo el tiempo */
 @property --bx-a{syntax:'<angle>';inherits:false;initial-value:0deg}
-.bx-card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;z-index:2;
-  background:conic-gradient(from var(--bx-a),transparent 0deg,transparent 250deg,rgba(138,69,184,.7) 300deg,#d6b8f0 345deg,#f4ecfb 355deg,transparent 360deg);filter:drop-shadow(0 0 4px rgba(196,154,224,.7));
+.bx-card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;z-index:2;
+  background:conic-gradient(from var(--bx-a),transparent 0deg,transparent 190deg,rgba(138,69,184,.55) 250deg,#b07fdd 310deg,#d6b8f0 345deg,#fff 357deg,transparent 360deg);filter:drop-shadow(0 0 6px rgba(196,154,224,.9));
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
   mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
-  animation:bx-border 6s linear infinite}
-.bx-card:nth-child(2n)::before{animation-delay:-2s}
-.bx-card:nth-child(3n)::before{animation-delay:-4s}
+  animation:bx-border 5s linear infinite}
+.bx-card{border-color:rgba(138,69,184,.28)}
+.bx-card:nth-child(2n)::before{animation-delay:-1.7s}
+.bx-card:nth-child(3n)::before{animation-delay:-3.4s}
 @keyframes bx-border{to{--bx-a:360deg}}
 @media (prefers-reduced-motion:reduce){.bx-card::before{animation:none;--bx-a:300deg}}
