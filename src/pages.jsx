@@ -7,6 +7,8 @@ import { HOME } from './pages/home-content';
 import PhasePage from './pages/PhasePage';
 import AgencyPage from './pages/AgencyPage';
 import { AGENCY } from './pages/agency-content';
+import ServicesPage from './pages/ServicesPage';
+import { SERVICES, SERVICES_PATH } from './pages/services-content';
 import Radiografia from './radiografia/Radiografia';
 import { PHASES, SITE_URL, AGENCY_PATH, DENTAL_PATH } from './shared/phases';
 import { PHASE_CONTENT } from './pages/phase-content';
@@ -120,6 +122,32 @@ export const PAGES = [
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${SITE_URL}/` },
           { '@type': 'ListItem', position: 2, name: 'Agencia de marketing digital', item: SITE_URL + AGENCY_PATH },
+        ],
+      },
+    ],
+  },
+  {
+    // servicios para cualquier negocio: el catálogo y las 3 fases
+    path: SERVICES_PATH,
+    render: () => <ServicesPage />,
+    title: `${SERVICES.seoTitle} | La Liga de Marketers`,
+    description: SERVICES.description,
+    priority: '0.9',
+    schema: [
+      {
+        '@type': 'ItemList',
+        '@id': `${SITE_URL}${SERVICES_PATH}#servicios`,
+        name: 'Servicios de marketing digital',
+        itemListElement: SERVICES.catalog.items.map((x, i) => ({
+          '@type': 'ListItem', position: i + 1,
+          item: { '@type': 'Service', name: x.title, description: x.text, provider: { '@id': ORG_ID }, areaServed: { '@type': 'City', name: 'Córdoba' } },
+        })),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'Servicios', item: SITE_URL + SERVICES_PATH },
         ],
       },
     ],

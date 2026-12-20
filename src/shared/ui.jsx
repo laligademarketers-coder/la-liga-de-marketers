@@ -2,6 +2,7 @@ import React, { useEffect, useLayoutEffect, useState } from 'react';
 import { WA_URL, WA_URL_BUSINESS, WA_NUMBER, WA_PHONE_LABEL, CHALLENGES, BUSINESS_CHALLENGES } from '../landing/data';
 import { pushEvent } from '../landing/tracking';
 import { PHASES, RX_PATH, AGENCY_PATH, DENTAL_PATH } from './phases';
+import { SERVICES_PATH } from '../pages/services-content';
 
 // useLayoutEffect en el navegador; en el prerender (Node) no hace nada y no emite avisos
 export const useIsoLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
@@ -69,12 +70,13 @@ export function SiteHeader({ current, clock = false }) {
       </a>
       <nav className="nav-links" aria-label="Secciones">
         <a href={AGENCY_PATH} aria-current={current === AGENCY_PATH ? 'page' : undefined}><small>Para negocios</small>La agencia</a>
+        <a href={SERVICES_PATH} aria-current={current === SERVICES_PATH ? 'page' : undefined}><small>Qué hacemos</small>Servicios</a>
         <a href={DENTAL_PATH} aria-current={current === DENTAL_PATH ? 'page' : undefined}><small>Especialidad</small>Clínicas dentales</a>
         <a href={RX_PATH} className="nav-rx" aria-current={current === RX_PATH ? 'page' : undefined}><small>Gratis</small>Radiografía</a>
       </nav>
       <div className="top-right">
         {clock && <div className="clock" aria-hidden="true"><span className="clock-time">09:00</span><small>Martes</small></div>}
-        <WaLink location="nav" business={current === '/' || current === AGENCY_PATH}>WhatsApp</WaLink>
+        <WaLink location="nav" business={current === '/' || current === AGENCY_PATH || current === SERVICES_PATH}>WhatsApp</WaLink>
         <button type="button" className="menu-btn" aria-expanded={open} aria-controls="menu-panel"
           onClick={() => setOpen(o => !o)}>
           <span className="sr-only">{open ? 'Cerrar menú' : 'Abrir menú'}</span><i /><i />
@@ -83,6 +85,7 @@ export function SiteHeader({ current, clock = false }) {
       <div className="menu-panel" id="menu-panel" hidden={!open}>
         <a href="/" aria-current={current === '/' ? 'page' : undefined}>Inicio</a>
         <a href={AGENCY_PATH} aria-current={current === AGENCY_PATH ? 'page' : undefined}><small>Para cualquier negocio</small>La agencia</a>
+        <a href={SERVICES_PATH} aria-current={current === SERVICES_PATH ? 'page' : undefined}><small>Qué hacemos</small>Servicios</a>
         <a href={DENTAL_PATH} aria-current={current === DENTAL_PATH ? 'page' : undefined}><small>Especialidad</small>Marketing para clínicas dentales</a>
         {PHASES.map(p => (
           <a key={p.n} href={p.path} aria-current={current === p.path ? 'page' : undefined}>
@@ -125,6 +128,7 @@ export function SiteFooter() {
       <nav aria-label="Fases">
         <p>Cómo trabajamos</p>
         <a href={AGENCY_PATH}>Agencia de marketing digital para negocios</a>
+        <a href={SERVICES_PATH}>Servicios de marketing digital</a>
         <a href={DENTAL_PATH}>Marketing para clínicas dentales</a>
         {PHASES.map(p => <a key={p.n} href={p.path}>Fase {p.n} · {p.title}</a>)}
         <a href={RX_PATH}>Radiografía de tu clínica (gratis)</a>
