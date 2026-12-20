@@ -359,7 +359,7 @@ a.bx-card:hover{border-color:rgba(196,154,224,.5);transform:translateY(-3px)}
 .bx-client li b{font:800 15px var(--display);letter-spacing:-.01em}
 
 /* Hero: foto de los fundadores con zoom a la cintura, sin cortar ninguna cara.
-   Se muestra el tramo x 205–925 px de la foto original (1125 px de ancho) desde y 260 px. */
+   Se muestra el tramo x 210–890 px de la foto original (1125 px de ancho) desde y 290 px. */
 .bx-hv-photo{position:relative}
-.bx-hv-photo .bx-photo-zoom{position:absolute;top:0;left:-28.5%;width:156.25%;max-width:none;height:auto;min-height:0;margin-top:-36.1%;object-fit:fill;border:0;border-radius:0}
+.bx-hv-photo .bx-photo-zoom{position:absolute;top:0;left:-30.88%;width:165.44%;max-width:none;height:auto;min-height:0;margin-top:-42.65%;object-fit:fill;border:0;border-radius:0}
 @media (max-width:560px){.bx-hv-photo .bx-photo-zoom{left:0;width:100%;margin-top:-24.9%}}
