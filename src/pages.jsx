@@ -20,6 +20,13 @@ export const PAGES = [
     title: `${HOME.seoTitle} | La Liga de Marketers`,
     description: HOME.description,
     priority: '1.0',
+    schema: [
+      {
+        '@type': 'FAQPage',
+        '@id': `${SITE_URL}/#faq`,
+        mainEntity: HOME.faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+      },
+    ],
   },
   {
     // la especialidad: antes era la home

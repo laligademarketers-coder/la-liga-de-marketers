@@ -31,6 +31,28 @@ export const HOME = {
       button: 'Empezar mi diagnóstico',
     },
   },
+  // qué pasa cuando nos escribís, en 4 pasos
+  process: {
+    title: ['Así arrancamos ', 'con tu negocio'],
+    steps: [
+      { icon: 'chat', when: 'Paso 1', title: 'Diagnóstico sin costo', text: 'Una videollamada de 30 minutos para entender tu negocio y ver dónde se pierden tus clientes.' },
+      { icon: 'layers', when: 'Paso 2', title: 'Propuesta a medida', text: 'Te decimos por qué fase conviene arrancar, qué vamos a hacer, la inversión y la meta a medir.' },
+      { icon: 'spark', when: 'Paso 3', title: 'Puesta en marcha', text: 'Armamos y conectamos todo: web, campañas, WhatsApp, CRM y medición.' },
+      { icon: 'chart', when: 'Paso 4', title: 'Reporte semanal', text: 'Cada semana ves inversión, consultas, clientes y costo por cliente, y decidimos juntos.' },
+    ],
+  },
+  // testimonios reales: la sección aparece sola cuando hay al menos uno
+  // { quote: '...', name: 'Nombre Apellido', role: 'Cargo · Negocio' }
+  testimonials: [],
+  faqs: [
+    { q: '¿Con qué tipo de negocios trabajan?', a: 'Con cualquier negocio dispuesto a invertir para crecer: pymes, empresas de servicios, comercios, tiendas online y profesionales. En cada rubro nuevo empezamos por estudiar el mercado.' },
+    { q: '¿Qué pasa en el diagnóstico?', a: 'Es una videollamada de 30 minutos, sin costo. Vemos cómo llegan hoy tus clientes, dónde se pierden y te decimos por qué fase conviene arrancar.' },
+    { q: '¿Cuánto hay que invertir?', a: 'Depende de la etapa de tu negocio y de tus objetivos. Lo definimos después del diagnóstico, con una propuesta concreta y sin costos sorpresa.' },
+    { q: '¿En cuánto tiempo se ven resultados?', a: 'Si hay que armar las bases, la primera fase dura 30 días. Con el sistema de captación en marcha, las primeras consultas llegan en las primeras semanas de campaña.' },
+    { q: '¿Cómo me entero de lo que pasa con mi inversión?', a: 'Con una reunión semanal y un reporte con inversión, consultas, clientes y costo por cliente. Medimos todo con Google Tag Manager y Google Analytics.' },
+    { q: '¿Con quién voy a hablar?', a: 'Con Lucas y Mariel, los fundadores. No hay ejecutivos de cuenta en el medio.' },
+  ],
+  waNote: 'Te respondemos en menos de 24 hs.',
   specialty: {
     title: 'Somos especialistas en clínicas dentales',
     text: 'Donde más experiencia tenemos es en salud dental: clínicas y consultorios que quieren llenar su agenda con pacientes particulares.',

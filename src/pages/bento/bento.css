@@ -346,3 +346,10 @@ a.bx-card:hover{border-color:rgba(196,154,224,.5);transform:translateY(-3px)}
 }
 /* Tarjeta del 36% centrada (en compu, número arriba y texto abajo, al medio) */
 .bx-hv-mini{align-items:center;justify-content:center;text-align:center}
+
+/* Home: resultados unidos (cifras arriba, tarjetas por rubro abajo) */
+.bx-results .bx-impact-nums{margin:8px 0 44px;padding-bottom:40px;border-bottom:1px solid var(--bx-line)}
+/* Línea de respuesta debajo de los botones de WhatsApp */
+.bx-wa-note{margin-top:12px;font:500 13px var(--mono);color:#9a9a9a;letter-spacing:.02em}
+.bx-wa-note::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#25d366;margin-right:8px;vertical-align:1px}
+.bx-services-cta .bx-wa-note{margin-top:14px}
