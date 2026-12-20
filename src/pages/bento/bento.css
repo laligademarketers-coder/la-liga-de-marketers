@@ -353,3 +353,7 @@ a.bx-card:hover{border-color:rgba(196,154,224,.5);transform:translateY(-3px)}
 .bx-wa-note{margin-top:12px;font:500 13px var(--mono);color:#9a9a9a;letter-spacing:.02em}
 .bx-wa-note::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#25d366;margin-right:8px;vertical-align:1px}
 .bx-services-cta .bx-wa-note{margin-top:14px}
+
+/* Tarjetas por rubro: números con la misma tipografía que las cifras totales */
+.bx-client-main .bx-num{font:800 clamp(44px,4.2vw,64px)/1 var(--display);letter-spacing:-.05em;color:var(--bx-vt)}
+.bx-client li b{font:800 15px var(--display);letter-spacing:-.01em}
