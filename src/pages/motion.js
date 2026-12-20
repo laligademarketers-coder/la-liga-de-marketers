@@ -9,6 +9,7 @@ export function initPageMotion(root) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return () => {};
 
   const lenis = new Lenis({ lerp: 0.1 });
+  window.__lenis = lenis;
   lenis.on('scroll', ScrollTrigger.update);
   const raf = t => lenis.raf(t * 1000);
   gsap.ticker.add(raf);
@@ -59,5 +60,5 @@ export function initPageMotion(root) {
 
   document.fonts?.ready.then(() => ScrollTrigger.refresh());
 
-  return () => { ctx.revert(); gsap.ticker.remove(raf); lenis.destroy(); };
+  return () => { ctx.revert(); gsap.ticker.remove(raf); lenis.destroy(); window.__lenis = null; };
 }

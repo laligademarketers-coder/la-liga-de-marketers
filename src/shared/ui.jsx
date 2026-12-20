@@ -95,6 +95,26 @@ export function SiteHeader({ current, clock = false }) {
   );
 }
 
+/** Botón flotante para volver arriba: aparece después de bajar un poco. */
+export function BackToTop() {
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    const on = () => setShow(window.scrollY > 700);
+    on();
+    window.addEventListener('scroll', on, { passive: true });
+    return () => window.removeEventListener('scroll', on);
+  }, []);
+  const up = () => {
+    if (window.__lenis) window.__lenis.scrollTo(0, { duration: 1.2 });
+    else window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+  return (
+    <button type="button" className={`to-top${show ? ' is-on' : ''}`} onClick={up} aria-label="Volver arriba" tabIndex={show ? 0 : -1}>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
+    </button>
+  );
+}
+
 export function SiteFooter() {
   return (
     <footer className="site-footer t-dark">
@@ -114,6 +134,7 @@ export function SiteFooter() {
         <a href={`https://wa.me/${WA_NUMBER}`} target="_blank" rel="noopener noreferrer"
           onClick={() => pushEvent('wa_click', { location: 'footer' })}>WhatsApp {WA_PHONE_LABEL}</a>
       </div>
+      <BackToTop />
     </footer>
   );
 }

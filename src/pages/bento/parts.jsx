@@ -163,6 +163,9 @@ export function ShaderBg({ intensity = 1 }) {
   );
 }
 
+/** Fondo de franjas diagonales que se desplazan, con un destello violeta que cruza. */
+export const Lines = () => <div className="bx-lines" aria-hidden="true" />;
+
 // ─── Fotos reales con espacio reservado mientras no estén cargadas ───
 export function Photo({ photo, className = '' }) {
   if (photo.ready && photo.video) {

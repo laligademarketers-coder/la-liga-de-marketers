@@ -468,3 +468,12 @@ footer a:hover{color:var(--ink)}
 
 /* Contacto de las fases sin formulario: una sola columna, centrado */
 .ph-contact .contact{grid-template-columns:minmax(0,1fr);max-width:760px;text-align:center}
+
+/* Botón flotante para volver arriba */
+.to-top{position:fixed;right:22px;bottom:22px;z-index:85;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;cursor:pointer;
+  background:#6A2696;color:#fff;border:1px solid rgba(196,154,224,.45);box-shadow:0 10px 30px rgba(0,0,0,.45);
+  opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .3s,transform .3s,background .2s}
+.to-top.is-on{opacity:1;transform:none;pointer-events:auto}
+.to-top:hover{background:#8a45b8}
+.to-top:focus-visible{outline:2px solid #c49ae0;outline-offset:3px}
+@media (max-width:560px){.to-top{right:16px;bottom:16px;width:44px;height:44px}}

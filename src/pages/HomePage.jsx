@@ -4,7 +4,7 @@ import { SiteHeader, SiteFooter, WaLink, useIsoLayoutEffect } from '../shared/ui
 import { HOME as h } from './home-content';
 import { AGENCY as c } from './agency-content';
 import { initPageMotion } from './motion';
-import { Icon, IconBadge, RubikCube, ToolStrip, TOOLS, ShaderBg, PhotoCollage, ClientCards, HeroVisual, SocialProof } from './bento/parts';
+import { Icon, IconBadge, RubikCube, ToolStrip, TOOLS, ShaderBg, PhotoCollage, ClientCards, HeroVisual, SocialProof, Photo, Lines } from './bento/parts';
 import { initTilt } from './bento/tilt';
 import { CLIENTS, CLIENTS_TOTAL_CONTACTS, CLIENTS_TOTAL_SALES, CLIENTS_TOTAL_GOOGLE } from '../shared/clients';
 import { PHOTOS } from '../shared/photos';
@@ -185,12 +185,14 @@ export default function HomePage() {
         {/* ESPECIALIDAD: clínicas dentales */}
         <section className="bx-sec t-dark">
           <div className="bx-wrap">
-            <a className="bx-card bx-accent bx-specialty rv" href={DENTAL_PATH}>
-              <div>
+            <a className="bx-card bx-accent bx-specialty bx-media-card rv" href={DENTAL_PATH}>
+              <Lines />
+              <div className="bx-media-copy">
                 <h2>{h.specialty.title}</h2>
                 <p>{h.specialty.text}</p>
+                <span className="bx-more">Ver marketing odontológico <Icon name="arrow" size={16} /></span>
               </div>
-              <span className="bx-more">Ver marketing odontológico <Icon name="arrow" size={16} /></span>
+              <div className="bx-media-pic"><Photo photo={PHOTOS.reunion} /></div>
             </a>
           </div>
         </section>
@@ -198,15 +200,17 @@ export default function HomePage() {
         {/* BANNER FINAL */}
         <section id="contacto" className="bx-cta t-dark">
           <div className="bx-wrap">
-            <div className="bx-banner rv">
+            <div className="bx-banner bx-banner-split bx-media-card rv">
               <ShaderBg intensity={0.8} />
-              <div>
+              <Lines />
+              <div className="bx-media-copy">
                 <h2>¿Qué está frenando a tu negocio?</h2>
                 <p>Una charla de 30 minutos, sin costo: vemos dónde se pierden tus clientes y qué conviene resolver primero.</p>
                 <ul className="bx-checks">{c.commitment.items.slice(0, 4).map(t => <li key={t}>{t}</li>)}</ul>
                 <WaLink business location="home_contact" className="btn-wa lg">Escribinos por WhatsApp</WaLink>
                 <p className="bx-wa-note">{h.waNote}</p>
               </div>
+              <div className="bx-media-pic"><Photo photo={PHOTOS.fundadores} /></div>
             </div>
           </div>
         </section>
