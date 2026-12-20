@@ -42,7 +42,6 @@ export default function HomePage() {
                 <WaLink business location="home_hero" className="btn-wa lg">Pedir mi diagnóstico sin costo</WaLink>
                 <a className="bx-link" href="#dolores">Qué resolvemos <Icon name="arrow" size={18} /></a>
               </div>
-              <p className="bx-wa-note">{h.waNote}</p>
               <SocialProof title="Hablás directo con Lucas y Mariel, los fundadores." />
             </div>
             <HeroVisual label="Resultados reales" photo={PHOTOS.fundadoresHero}
@@ -95,7 +94,6 @@ export default function HomePage() {
               <h3>{h.services.cta.title}</h3>
               <p style={{ marginTop: 10 }}>{h.services.cta.text}</p>
               <WaLink business location="home_servicios" className="btn-wa lg">{h.services.cta.button}</WaLink>
-              <p className="bx-wa-note">{h.waNote}</p>
             </aside>
           </div>
         </section>
@@ -208,7 +206,6 @@ export default function HomePage() {
                 <p>Una charla de 30 minutos, sin costo: vemos dónde se pierden tus clientes y qué conviene resolver primero.</p>
                 <ul className="bx-checks">{c.commitment.items.slice(0, 4).map(t => <li key={t}>{t}</li>)}</ul>
                 <WaLink business location="home_contact" className="btn-wa lg">Escribinos por WhatsApp</WaLink>
-                <p className="bx-wa-note">{h.waNote}</p>
               </div>
               <div className="bx-media-pic"><Photo photo={PHOTOS.fundadores} /></div>
             </div>

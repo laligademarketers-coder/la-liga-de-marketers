@@ -52,7 +52,6 @@ export const HOME = {
     { q: '¿Cómo me entero de lo que pasa con mi inversión?', a: 'Con una reunión semanal y un reporte con inversión, consultas, clientes y costo por cliente. Medimos todo con Google Tag Manager y Google Analytics.' },
     { q: '¿Con quién voy a hablar?', a: 'Con Lucas y Mariel, los fundadores. No hay ejecutivos de cuenta en el medio.' },
   ],
-  waNote: 'Te respondemos en menos de 24 hs.',
   specialty: {
     title: 'Somos especialistas en clínicas dentales',
     text: 'Donde más experiencia tenemos es en salud dental: clínicas y consultorios que quieren llenar su agenda con pacientes particulares.',

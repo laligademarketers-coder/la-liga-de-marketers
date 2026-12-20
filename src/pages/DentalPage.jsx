@@ -216,7 +216,7 @@ export default function DentalPage() {
               <ShaderBg intensity={0.8} />
               <div>
                 <h2>¿En qué fase está tu clínica?</h2>
-                <p>Completá el formulario y te contactamos en menos de 24 hs para hacer juntos la radiografía de tu clínica.</p>
+                <p>Escribinos y hacemos juntos la radiografía de tu clínica: 30 minutos, sin costo.</p>
                 <ul className="bx-checks">
                   <li>30 minutos por videollamada, sin costo.</li>
                   <li>Te decimos por qué fase conviene arrancar.</li>
