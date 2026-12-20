@@ -166,18 +166,6 @@ export function ShaderBg({ intensity = 1 }) {
 /** Fondo de franjas diagonales que se desplazan, con un destello violeta que cruza. */
 export const Lines = () => <div className="bx-lines" aria-hidden="true" />;
 
-/** Varios videos en el mismo lugar: cuando termina uno, empieza el siguiente. */
-export function VideoRotator({ photos }) {
-  const [i, setI] = React.useState(0);
-  const p = photos[i];
-  return (
-    <video key={p.video} className="bx-photo" src={`/imagenes/videos/${p.video}`} poster={`/imagenes/videos/${p.file}`}
-      autoPlay muted playsInline preload="metadata" aria-label={p.alt}
-      onEnded={() => setI((i + 1) % photos.length)}
-      style={p.position ? { objectPosition: p.position } : undefined} />
-  );
-}
-
 // ─── Fotos reales con espacio reservado mientras no estén cargadas ───
 export function Photo({ photo, className = '' }) {
   if (photo.ready && photo.video) {
