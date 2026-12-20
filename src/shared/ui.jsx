@@ -12,11 +12,11 @@ export const WhatsAppIcon = () => (
   </svg>
 );
 
-export function WaLink({ location, className = 'btn-wa', business = false, children }) {
+export function WaLink({ location, className = 'btn-wa', business = false, icon = true, children }) {
   return (
     <a className={className} href={business ? WA_URL_BUSINESS : WA_URL} target="_blank" rel="noopener noreferrer"
       onClick={() => pushEvent('wa_click', { location })}>
-      <WhatsAppIcon />{children}
+      {icon && <WhatsAppIcon />}{children}
     </a>
   );
 }

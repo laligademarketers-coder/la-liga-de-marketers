@@ -107,12 +107,13 @@ export default function HomePage() {
               <div><h2>{h.process.title[0]}<em>{h.process.title[1]}</em></h2></div>
             </div>
             <div className="bx-cards rv-stagger" style={{ '--cols': 4 }}>
-              {h.process.steps.map(st => (
+              {h.process.steps.map((st, i) => (
                 <article className="bx-card" key={st.title}>
                   <IconBadge name={st.icon} />
                   <span className="bx-step-n">{st.when}</span>
                   <h3>{st.title}</h3>
                   <p>{st.text}</p>
+                  <WaLink business icon={false} location={`home_paso_${i + 1}`} className="bx-step-cta">Empezar ahora <Icon name="arrow" size={16} /></WaLink>
                 </article>
               ))}
             </div>

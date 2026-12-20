@@ -376,3 +376,18 @@ a.bx-card:hover{border-color:rgba(196,154,224,.5);transform:translateY(-3px)}
 .bx-card:nth-child(3n)::before{animation-delay:-3.4s}
 @keyframes bx-border{to{--bx-a:360deg}}
 @media (prefers-reduced-motion:reduce){.bx-card::before{animation:none;--bx-a:300deg}}
+
+/* "Así arrancamos": al pasar el puntero, la tarjeta toma el violeta de acento; enlace abajo */
+.bx-steps .bx-card{display:flex;flex-direction:column;transition:background .35s,border-color .35s,transform .35s}
+.bx-steps .bx-card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;
+  background:linear-gradient(180deg,rgba(106,38,150,.95) 0%,rgba(106,38,150,.45) 45%,rgba(106,38,150,0) 85%)}
+.bx-steps .bx-card > *{position:relative;z-index:1}
+.bx-steps .bx-card:hover,.bx-steps .bx-card:focus-within{border-color:rgba(196,154,224,.45)}
+.bx-steps .bx-card:hover::after,.bx-steps .bx-card:focus-within::after{opacity:1}
+.bx-steps .bx-card:hover .bx-step-n,.bx-steps .bx-card:focus-within .bx-step-n{color:#fff}
+.bx-steps .bx-card:hover p,.bx-steps .bx-card:focus-within p{color:#e6e6e6}
+.bx-steps .bx-step-cta{display:inline-flex;align-items:center;gap:8px;margin-top:auto;padding-top:22px;font:600 15px var(--body);color:var(--bx-vt);text-decoration:none;align-self:flex-start}
+.bx-steps .bx-step-cta svg{transition:transform .25s}
+.bx-steps .bx-step-cta:hover svg{transform:translateX(4px)}
+.bx-steps .bx-card:hover .bx-step-cta,.bx-steps .bx-card:focus-within .bx-step-cta{color:#fff}
+@media (prefers-reduced-motion:reduce){.bx-steps .bx-card{transition:none}.bx-steps .bx-card:hover{transform:none}}
