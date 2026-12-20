@@ -115,7 +115,7 @@ export default function ServicesPage() {
                   <span className="bx-plan-tag">Fase {p.n} · {p.name}</span>
                   <h3>{p.title}</h3>
                   <p>{p.text}</p>
-                  <div className="bx-plan-cost"><b>{p.price}</b></div>
+                  <div className="bx-plan-cost"><b>{p.price}</b><span>/mes</span></div>
                   <WaLink business location={`servicios_fase_${p.n}`} className="btn-wa lg">Consultar por WhatsApp</WaLink>
                   <ul className="bx-checks">{p.includes.map(t => <li key={t}>{t}</li>)}</ul>
                 </article>
