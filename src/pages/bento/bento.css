@@ -363,3 +363,15 @@ a.bx-card:hover{border-color:rgba(196,154,224,.5);transform:translateY(-3px)}
 .bx-hv-photo{position:relative}
 .bx-hv-photo .bx-photo-zoom{position:absolute;top:0;left:-30.88%;width:165.44%;max-width:none;height:auto;min-height:0;margin-top:-42.65%;object-fit:fill;border:0;border-radius:0}
 @media (max-width:560px){.bx-hv-photo .bx-photo-zoom{left:0;width:100%;margin-top:-24.9%}}
+
+/* Línea de luz violeta que recorre el borde de cada tarjeta, todo el tiempo */
+@property --bx-a{syntax:'<angle>';inherits:false;initial-value:0deg}
+.bx-card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;z-index:2;
+  background:conic-gradient(from var(--bx-a),transparent 0deg,transparent 250deg,rgba(138,69,184,.7) 300deg,#d6b8f0 345deg,#f4ecfb 355deg,transparent 360deg);filter:drop-shadow(0 0 4px rgba(196,154,224,.7));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+  animation:bx-border 6s linear infinite}
+.bx-card:nth-child(2n)::before{animation-delay:-2s}
+.bx-card:nth-child(3n)::before{animation-delay:-4s}
+@keyframes bx-border{to{--bx-a:360deg}}
+@media (prefers-reduced-motion:reduce){.bx-card::before{animation:none;--bx-a:300deg}}
