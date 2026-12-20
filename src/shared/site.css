@@ -198,3 +198,20 @@
   .ag-proof{grid-template-columns:minmax(0,1fr);margin-top:36px}
   .ag-niche{grid-template-columns:minmax(0,1fr)}
 }
+
+/* Línea de luz violeta que recorre el borde: también en tarjetas fuera del sistema bento */
+@property --bx-a{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes bx-border{to{--bx-a:360deg}}
+.bx-banner,.bx-hv-photo,.calc,.ph-card,.ph-step,.ph-guarantee,.ph-nums div,.ph-checks li{position:relative}
+.bx-banner::before,.bx-hv-photo::before,.calc::before,.ph-card::after,.ph-step::after,.ph-guarantee::after,.ph-nums div::after,.ph-checks li::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;z-index:2;opacity:.75;
+  background:conic-gradient(from var(--bx-a),transparent 0deg,transparent 210deg,rgba(138,69,184,.4) 270deg,#b07fdd 320deg,#d6b8f0 352deg,transparent 360deg);filter:drop-shadow(0 0 3px rgba(196,154,224,.5));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+  animation:bx-border 5s linear infinite}
+.ph-card:nth-child(2n)::after,.ph-step:nth-child(2n)::after,.ph-nums div:nth-child(2n)::after,.ph-checks li:nth-child(2n)::after{animation-delay:-1.7s}
+.ph-card:nth-child(3n)::after,.ph-step:nth-child(3n)::after,.ph-nums div:nth-child(3n)::after,.ph-checks li:nth-child(3n)::after{animation-delay:-3.4s}
+.bx-hv-photo::before{animation-delay:-2.5s}
+@media (prefers-reduced-motion:reduce){
+  .bx-banner::before,.bx-hv-photo::before,.calc::before,.ph-card::after,.ph-step::after,.ph-guarantee::after,.ph-nums div::after,.ph-checks li::after{animation:none;--bx-a:300deg}
+}
