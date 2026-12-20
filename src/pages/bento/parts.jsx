@@ -165,6 +165,13 @@ export function ShaderBg({ intensity = 1 }) {
 
 // ─── Fotos reales con espacio reservado mientras no estén cargadas ───
 export function Photo({ photo, className = '' }) {
+  if (photo.ready && photo.video) {
+    return (
+      <video className={`bx-photo ${className}`} src={`/imagenes/videos/${photo.video}`} poster={`/imagenes/videos/${photo.file}`}
+        autoPlay muted loop playsInline preload="metadata" aria-label={photo.alt}
+        style={photo.position ? { objectPosition: photo.position } : undefined} />
+    );
+  }
   if (photo.ready) {
     return <img className={`bx-photo ${className}`} src={`/imagenes/fotos/${photo.file}`} alt={photo.alt} loading="lazy" style={photo.position ? { objectPosition: photo.position } : undefined} />;
   }
