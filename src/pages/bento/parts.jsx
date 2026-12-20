@@ -166,7 +166,7 @@ export function ShaderBg({ intensity = 1 }) {
 // ─── Fotos reales con espacio reservado mientras no estén cargadas ───
 export function Photo({ photo, className = '' }) {
   if (photo.ready) {
-    return <img className={`bx-photo ${className}`} src={`/imagenes/fotos/${photo.file}`} alt={photo.alt} loading="lazy" />;
+    return <img className={`bx-photo ${className}`} src={`/imagenes/fotos/${photo.file}`} alt={photo.alt} loading="lazy" style={photo.position ? { objectPosition: photo.position } : undefined} />;
   }
   return (
     <div className={`bx-photo bx-photo-empty ${className}`} role="img" aria-label={photo.alt}>
