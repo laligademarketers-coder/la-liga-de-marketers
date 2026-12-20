@@ -55,7 +55,7 @@ export default function DentalPage() {
               </div>
               <SocialProof title="Hablás directo con Lucas y Mariel, los fundadores."/>
             </div>
-            <HeroVisual label="Resultados reales" photo={PHOTOS.fundadores}
+            <HeroVisual label="Resultados reales" photo={PHOTOS.fundadoresHero}
               big={{ value: '4.643', label: 'consultas de pacientes para clínicas dentales en 6 meses' }}
               mini={{ value: '14,2%', label: 'de los clics terminó en consulta' }}
               side={{ value: RESULTS.metaTurnosMes, label: 'turnos por mes: la meta que garantizamos al mes 3' }} />

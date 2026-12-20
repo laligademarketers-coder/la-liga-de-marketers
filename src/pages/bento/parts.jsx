@@ -173,7 +173,7 @@ export function Photo({ photo, className = '' }) {
     );
   }
   if (photo.ready) {
-    return <img className={`bx-photo ${className}`} src={`/imagenes/fotos/${photo.file}`} alt={photo.alt} loading="lazy" style={photo.position ? { objectPosition: photo.position } : undefined} />;
+    return <img className={`bx-photo ${photo.zoom ? 'bx-photo-zoom' : ''} ${className}`} src={`/imagenes/fotos/${photo.file}`} alt={photo.alt} loading="lazy" style={photo.position ? { objectPosition: photo.position } : undefined} />;
   }
   return (
     <div className={`bx-photo bx-photo-empty ${className}`} role="img" aria-label={photo.alt}>
