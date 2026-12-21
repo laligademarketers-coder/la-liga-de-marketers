@@ -467,3 +467,10 @@ a.bx-card:hover{border-color:rgba(196,154,224,.5);transform:translateY(-3px)}
 .bx-dental-cta p{margin:10px 0 24px}
 .bx-dental-cta .btn-wa.lg{margin-top:0;border-radius:10px;align-self:flex-start}
 @media (max-width:900px){.bx-dental-results{grid-template-columns:1fr}}
+
+/* Cierre con foto: más compacto */
+.bx-banner.bx-banner-split{padding:40px 44px;gap:36px}
+.bx-banner.bx-banner-split h2{font-size:clamp(26px,2.8vw,40px);margin:0 0 12px}
+.bx-banner.bx-banner-split .bx-checks{margin:18px 0 24px;gap:8px}
+.bx-banner.bx-banner-split .bx-media-pic{min-height:300px}
+@media (max-width:900px){.bx-banner.bx-banner-split{padding:28px 20px}.bx-banner.bx-banner-split .bx-media-pic{height:260px;min-height:0}}

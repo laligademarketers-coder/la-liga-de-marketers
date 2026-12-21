@@ -204,7 +204,7 @@ export default function HomePage() {
               <div className="bx-media-copy">
                 <h2>¿Qué está frenando a tu negocio?</h2>
                 <p>Una charla de 30 minutos, sin costo: vemos dónde se pierden tus clientes y qué conviene resolver primero.</p>
-                <ul className="bx-checks">{c.commitment.items.slice(0, 4).map(t => <li key={t}>{t}</li>)}</ul>
+                <ul className="bx-checks">{c.commitment.items.slice(0, 3).map(t => <li key={t}>{t}</li>)}</ul>
                 <WaLink business location="home_contact" className="btn-wa lg">Escribinos por WhatsApp</WaLink>
               </div>
               <div className="bx-media-pic"><Photo photo={PHOTOS.fundadoresTablet} /></div>
