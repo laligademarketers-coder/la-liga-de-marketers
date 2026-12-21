@@ -52,3 +52,27 @@ ${PAGES.filter(p => !p.noindex).map(p => `  <url>
 await writeFile(path.join(dist, 'sitemap.xml'), sitemap);
 await rm(ssrDir, { recursive: true, force: true });
 console.log(`prerender: sitemap.xml con ${PAGES.filter(p => !p.noindex).length} páginas`);
+
+// llms.txt (https://llmstxt.org): resumen en texto plano para que ChatGPT, Perplexity, Gemini y Claude
+// entiendan qué hace La Liga, a quién ayuda y qué página citar. Se arma con los mismos datos de PAGES
+// (título, descripción y preguntas frecuentes de cada página), así nunca queda desactualizado.
+const faqsOf = p => (p.schema || []).filter(s => s['@type'] === 'FAQPage').flatMap(s => s.mainEntity);
+const indexable = PAGES.filter(p => !p.noindex);
+const llms = `# La Liga de Marketers
+
+> Agencia de marketing digital de Córdoba, Argentina, fundada por Lucas y Mariel. Ayudamos a pymes, comercios y profesionales a conseguir clientes todos los meses con Google Ads, Meta Ads, webs y landing pages, Google Business Profile, CRM y WhatsApp, y medición con GTM y GA4. Nuestra especialidad son las clínicas y consultorios dentales.
+
+- Ubicación: Córdoba, Argentina. Trabajamos con negocios de Córdoba y de todo el país.
+- Cómo empezamos: con un diagnóstico sin costo del negocio (Método Rubik) antes de invertir en publicidad.
+- Contacto: WhatsApp +54 9 351 203-3845 · ${SITE_URL}/
+
+## Páginas
+
+${indexable.map(p => `- [${p.title.replace(/ \| La Liga de Marketers$/, '')}](${SITE_URL}${p.path === '/' ? '/' : p.path}): ${p.description}`).join('\n')}
+
+## Preguntas frecuentes
+
+${[...new Map(indexable.flatMap(faqsOf).map(q => [q.name, q])).values()].map(q => `### ${q.name}\n${q.acceptedAnswer.text}`).join('\n\n')}
+`;
+await writeFile(path.join(dist, 'llms.txt'), llms);
+console.log(`prerender: llms.txt con ${indexable.length} páginas`);

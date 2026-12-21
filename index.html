@@ -38,7 +38,11 @@
           "name": "La Liga de Marketers",
           "description": "Agencia de marketing digital en Córdoba para negocios que quieren crecer: diagnóstico con el Método Radiografía, web y landing pages, Google Ads, Meta Ads, Google Business Profile, CRM y WhatsApp, y medición con GTM y GA4. Especialistas en clínicas y consultorios dentales.",
           "url": "https://www.laligademarketers.com/",
-          "logo": "https://www.laligademarketers.com/imagenes/logo.png",
+          "alternateName": "La Liga",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.laligademarketers.com/imagenes/logo.png"
+          },
           "image": "https://www.laligademarketers.com/imagenes/og-image.jpg",
           "telephone": "+54 9 351 203-3845",
           "address": {
@@ -47,7 +51,14 @@
             "addressRegion": "Córdoba",
             "addressCountry": "AR"
           },
-          "areaServed": { "@type": "City", "name": "Córdoba" },
+          "areaServed": [
+            { "@type": "City", "name": "Córdoba" },
+            { "@type": "Country", "name": "Argentina" }
+          ],
+          "sameAs": [
+            "https://www.instagram.com/laligademarketers/",
+            "https://www.facebook.com/p/La-liga-de-marketers-61565595736679/"
+          ],
           "knowsAbout": ["Marketing digital", "Marketing para pymes", "Google Ads", "Meta Ads", "Captación de clientes", "Marketing odontológico", "Captación de pacientes particulares"],
           "contactPoint": {
             "@type": "ContactPoint",

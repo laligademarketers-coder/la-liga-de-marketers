@@ -3,7 +3,7 @@
 
 export const AGENCY = {
   seoTitle: 'Agencia de marketing digital en Córdoba',
-  description: 'Agencia de marketing digital en Córdoba para negocios que quieren crecer: nos volvemos expertos en tu rubro, diagnosticamos tu negocio con el Método Rubik y armamos una estrategia a medida para conseguir clientes de alto valor. Diagnóstico inicial sin costo.',
+  description: 'Agencia de marketing digital en Córdoba para pymes y profesionales. Diagnosticamos tu negocio y armamos la estrategia para conseguir clientes.',
   kicker: 'Agencia de marketing digital · Córdoba',
   h1: 'Agencia de marketing digital en Córdoba para negocios que quieren crecer',
   lead: 'No vendemos campañas sueltas. Nos metemos en tu rubro, diagnosticamos tu negocio y armamos una estrategia a medida del objetivo que buscás, para que consigas clientes de alto valor todos los meses. Trabajamos con pymes, comercios y profesionales dispuestos a invertir para crecer.',
