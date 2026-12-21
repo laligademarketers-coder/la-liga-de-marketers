@@ -5,6 +5,8 @@ export const PHOTOS = {
   fundadores: { file: 'fundadores-2.webp', alt: 'Lucas y Mariel, fundadores de La Liga de Marketers', hint: 'Lucas y Mariel', ready: true, position: 'center 28%' },
   // Sección 'Nos gusta resolver problemas': los dos frente a la compu
   fundadoresTrabajo: { file: 'fundadores-laptop.webp', alt: 'Lucas y Mariel revisando resultados en la computadora', hint: 'Lucas y Mariel trabajando', ready: true, position: '55% 45%' },
+  // Cierre de la home: los dos de pie, Lucas con la tablet
+  fundadoresTablet: { file: 'fundadores-tablet.webp', alt: 'Lucas y Mariel, fundadores de La Liga de Marketers', hint: 'Lucas y Mariel', ready: true, position: 'center 30%' },
   // Hero: la misma foto con zoom a la cintura (encuadre en bento.css, .bx-photo-zoom)
   fundadoresHero: { file: 'fundadores-2.webp', alt: 'Lucas y Mariel, fundadores de La Liga de Marketers', hint: 'Lucas y Mariel', ready: true, zoom: true },
   reunion: { file: 'reunion-cliente.webp', video: 'reunion-cliente.mp4', alt: 'Lucas en una reunión con un odontólogo cliente, en su consultorio', hint: 'Reunión con un cliente', ready: true, position: '0% 38%' },
