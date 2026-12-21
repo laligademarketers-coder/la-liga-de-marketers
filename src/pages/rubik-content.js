@@ -63,6 +63,7 @@ export const QUESTIONS = [
 // Primero, el negocio: no suma puntaje, sirve para entender el contexto y segmentar (potencial de cliente).
 // fit: cuánto suma cada opción al potencial (solo se ve en modo reunión y en analítica, nunca al visitante).
 export const PROFILE = [
+  { id: 'negocio', q: '¿Cómo se llama tu negocio?', input: true, placeholder: 'Nombre del negocio', options: [] },
   { id: 'rubro', q: '¿De qué rubro es tu negocio?', options: ['Salud u odontología', 'Servicios profesionales', 'Comercio o tienda', 'Gastronomía', 'Educación', 'Industria o venta a empresas', 'Otro'] },
   { id: 'canal', q: '¿Dónde vendés?', options: ['Solo presencial', 'Solo online', 'Presencial y online'] },
   { id: 'antiguedad', q: '¿Hace cuánto existe tu negocio?', options: ['Menos de 1 año', '1 a 3 años', '3 a 10 años', 'Más de 10 años'], fit: [0, 1, 2, 2] },

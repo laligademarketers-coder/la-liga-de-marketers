@@ -184,3 +184,8 @@
 .rk-face{-webkit-backface-visibility:hidden}
 .rk-cube.is-spin .rk-cube-in,.rk-cube.is-solved .rk-cube-in{animation:rk-rock 6s ease-in-out infinite alternate}
 @keyframes rk-rock{from{transform:rotateX(-24deg) rotateY(-28deg)}to{transform:rotateX(-30deg) rotateY(-62deg)}}
+.rk-text{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+.rk-text input{font:inherit;font-size:17px;color:#fff;background:rgba(255,255,255,.04);border:1px solid var(--bx-line);border-radius:12px;padding:16px 18px;outline:none}
+.rk-text input:focus{border-color:var(--bx-v2)}
+.rk-text .bx-btn{border:0;cursor:pointer;font-family:inherit}
+@media (max-width:560px){.rk-text{grid-template-columns:1fr}.rk-text .bx-btn{justify-content:center}}

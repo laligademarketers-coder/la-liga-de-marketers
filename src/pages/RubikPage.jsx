@@ -102,7 +102,6 @@ function Diagnostic() {
   const [answers, setAnswers] = useState(() => Array(ALL.length).fill(null)); // índice de la opción elegida
   const [notes, setNotes] = useState(() => Array(ALL.length).fill(''));
   const [meeting, setMeeting] = useState(false);
-  const [business, setBusiness] = useState('');
   const [unlocked, setUnlocked] = useState(false);
   const [sub, setSub] = useState('idle'); // idle | sending | invalid | error
 
@@ -120,6 +119,7 @@ function Diagnostic() {
     .filter(x => x.v != null && x.v < 2)
     .sort((a, b) => a.layer - b.layer || a.v - b.v);
   const fit = fitOf(answers);
+  const business = String(answers[0] || '').trim();
   const pick = id => { const k = PROFILE.findIndex(p => p.id === id); return answers[k] != null ? PROFILE[k].options[answers[k]] : null; };
 
   const q = ALL[i];
@@ -134,7 +134,7 @@ function Diagnostic() {
       setStep('result');
       pushEvent('rubik_complete', {
         rubik_layer: layerOf(scoreFaces(next)), rubik_fit: fitOf(next),
-        rubik_rubro: PROFILE[0].options[next[0]], rubik_inversion: next[PROFILE.findIndex(p => p.id === 'inversion')],
+        rubik_rubro: PROFILE[1].options[next[1]], rubik_inversion: next[PROFILE.findIndex(p => p.id === 'inversion')],
       }); // sin datos personales
       scrollToTool();
     }
@@ -148,7 +148,7 @@ function Diagnostic() {
     const onKey = e => {
       if (/TEXTAREA|INPUT/.test(document.activeElement?.tagName)) return;
       const n = Number(e.key);
-      if (n >= 1 && n <= q.options.length) answer(n - 1);
+      if (!q.input && n >= 1 && n <= q.options.length) answer(n - 1);
       if (e.key === 'ArrowLeft') back();
     };
     addEventListener('keydown', onKey);
@@ -175,7 +175,7 @@ function Diagnostic() {
 
   const L = LAYERS[Math.min(layer, 3) - 1];
   const rubro = pick('rubro');
-  const waText = `Hola, hice el Método Rubik: mi cubo está armado en ${total}% y estoy en la capa ${Math.min(layer, 3)}.${rubro ? ` Mi rubro: ${rubro}.` : ''} Quiero revisarlo con ustedes.`;
+  const waText = `Hola, hice el Método Rubik${business ? ` para ${business}` : ''}: mi cubo está armado en ${total}% y estoy en la capa ${Math.min(layer, 3)}.${rubro ? ` Mi rubro: ${rubro}.` : ''} Quiero revisarlo con ustedes.`;
   const waHref = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(waText)}`;
   const today = new Date().toLocaleDateString('es-AR', { day: 'numeric', month: 'long', year: 'numeric' });
   const section = q && (q.type === 'score' ? FACES[faceIdx(q.face)].name : 'Tu negocio');
@@ -199,11 +199,6 @@ function Diagnostic() {
             <h2>Armá tu <em>cubo</em></h2>
             <p>Primero contanos de tu negocio, después cómo funciona hoy. Con cada respuesta se acomodan piezas del cubo.</p>
             <ul className="rk-facts"><li><b>{ALL.length}</b> preguntas</li><li><b>7</b> minutos</li><li><b>0</b> datos para empezar</li></ul>
-            {meeting && (
-              <label className="rk-field">Negocio
-                <input value={business} onChange={e => setBusiness(e.target.value)} placeholder="Nombre del negocio" />
-              </label>
-            )}
             <button type="button" className="bx-btn rk-go" onClick={start}>Empezar el diagnóstico <Icon name="arrow" size={18} /></button>
           </div>
         )}
@@ -216,6 +211,12 @@ function Diagnostic() {
               <div className="rk-bar"><em style={{ width: `${(i / ALL.length) * 100}%` }} /></div>
             </div>
             <h3>{q.q}</h3>
+            {q.input ? (
+              <form className="rk-text" onSubmit={e => { e.preventDefault(); const v = new FormData(e.currentTarget).get('v').trim(); if (v) answer(v.slice(0, 80)); }}>
+                <input name="v" defaultValue={answers[i] || ''} placeholder={q.placeholder} autoComplete="organization" aria-label={q.q} autoFocus />
+                <button className="bx-btn">Siguiente <Icon name="arrow" size={18} /></button>
+              </form>
+            ) : (
             <div className={`rk-answers${q.options.length > 3 ? ' is-list' : ''}`}>
               {q.options.map((label, n) => (
                 <button type="button" key={label} className={answers[i] === n ? 'is-on' : ''} onClick={() => answer(n)}>
@@ -223,6 +224,7 @@ function Diagnostic() {
                 </button>
               ))}
             </div>
+            )}
             {meeting && (
               <textarea className="rk-note" rows={3} placeholder="Notas de la reunión" value={notes[i]}
                 onChange={e => { const n = notes.slice(); n[i] = e.target.value; setNotes(n); }} />
@@ -256,7 +258,7 @@ function Diagnostic() {
             {meeting && (
               <div className="rk-profile">
                 <h3>Perfil del negocio <span className={`rk-fit is-${fit.toLowerCase()}`}>Potencial {fit.toLowerCase()}</span></h3>
-                <dl>{PROFILE.map((p, k) => answers[k] != null && <div key={p.id}><dt>{p.q}</dt><dd>{p.options[answers[k]]}</dd></div>)}</dl>
+                <dl>{PROFILE.map((p, k) => answers[k] != null && <div key={p.id}><dt>{p.q}</dt><dd>{p.input ? answers[k] : p.options[answers[k]]}</dd></div>)}</dl>
               </div>
             )}
 
