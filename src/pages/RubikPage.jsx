@@ -350,8 +350,8 @@ export default function RubikPage() {
             </div>
             <div className="bx-cards rk-layers rv-stagger" style={{ '--cols': 3 }}>
               {LAYERS.map(l => (
-                <article className={`bx-card${l.n === 1 ? ' bx-accent' : ''}`} key={l.n}>
-                  {l.n === 1 && <Lines />}
+                <article className="bx-card bx-accent" key={l.n}>
+                  <Lines />
                   <h3>Capa {l.n}: {l.name}</h3>
                   <p>{l.text}</p>
                   <ul className="rk-chips">

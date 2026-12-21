@@ -189,3 +189,6 @@
 .rk-text input:focus{border-color:var(--bx-v2)}
 .rk-text .bx-btn{border:0;cursor:pointer;font-family:inherit}
 @media (max-width:560px){.rk-text{grid-template-columns:1fr}.rk-text .bx-btn{justify-content:center}}
+/* Aire entre el diagnóstico y la sección del checklist */
+.rk-sec{padding-bottom:120px}
+@media (max-width:900px){.rk-sec{padding-bottom:72px}}
