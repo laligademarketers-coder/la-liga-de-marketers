@@ -18,6 +18,26 @@
       "source": "/index.html",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/consultoria-marketing-odontologico",
+      "destination": "/marketing-odontologico-cordoba",
+      "permanent": true
+    },
+    {
+      "source": "/captacion-de-pacientes",
+      "destination": "/marketing-odontologico-cordoba",
+      "permanent": true
+    },
+    {
+      "source": "/redes-sociales-clinicas-dentales",
+      "destination": "/marketing-odontologico-cordoba",
+      "permanent": true
+    },
+    {
+      "source": "/radiografia",
+      "destination": "/",
+      "permanent": true
     }
   ],
   "trailingSlash": false

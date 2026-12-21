@@ -1,10 +1,10 @@
 import React, { useRef } from 'react';
 import { RESULTS, PAINS, TIMELINE } from '../landing/data';
-import { PHASES, RX_PATH, DENTAL_PATH } from '../shared/phases';
+import { PHASES, DENTAL_PATH } from '../shared/phases';
 import { SiteHeader, SiteFooter, WaLink, useIsoLayoutEffect } from '../shared/ui';
 import Calculator from '../landing/Calculator';
 import { initPageMotion } from './motion';
-import { Icon, IconBadge, More, Founders, CompareBars, Ecosystem, Waves, ToolStrip, TOOLS, CASE_COSTS, ShaderBg, PhotoCollage, ClientCards, HeroVisual, SocialProof } from './bento/parts';
+import { Icon, IconBadge, More, Founders, CompareBars, Ecosystem, Waves, ToolStrip, TOOLS, CASE_COSTS, ShaderBg, PhotoCollage, ClientCards, HeroVisual, SocialProof, Photo, Lines } from './bento/parts';
 import { initTilt } from './bento/tilt';
 import { CLIENTS } from '../shared/clients';
 import { PHOTOS } from '../shared/photos';
@@ -48,9 +48,9 @@ export default function DentalPage() {
           <div className="bx-wrap">
             <div className="rv-stagger">
               <h1>Llenamos la agenda de tu clínica dental con <em>pacientes particulares</em></h1>
-              <p className="lead">Bases digitales, sistema de captación y redes, en 3 fases. Empezamos con una radiografía de tu clínica, sin costo.</p>
+              <p className="lead">Bases digitales, sistema de captación y redes, en 3 fases. Empezamos con un diagnóstico de tu clínica, sin costo.</p>
               <div className="bx-ctas">
-                <WaLink location="hero" className="btn-wa lg">Pedir mi radiografía sin costo</WaLink>
+                <WaLink location="hero" className="btn-wa lg">Pedir mi diagnóstico sin costo</WaLink>
                 <a className="bx-link" href="#fases">Ver las 3 fases <Icon name="arrow" size={18} /></a>
               </div>
               <SocialProof title="Hablás directo con Lucas y Mariel, los fundadores."/>
@@ -83,9 +83,18 @@ export default function DentalPage() {
           <div className="bx-wrap">
             <div className="bx-head rv">
               <div><h2>Clínicas que ya trabajan con nosotros</h2></div>
-              <p>Consultas de pacientes desde Meta y Google en los últimos 6 meses. También trabajamos con negocios de otros rubros: <a href="/agencia-de-marketing-digital-cordoba#resultados" style={{ color: 'var(--bx-vt)' }}>ver todos los resultados</a>.</p>
+              <p>Consultas de pacientes desde Meta y Google en los últimos 6 meses. También trabajamos con negocios de otros rubros: <a href="/#resultados" style={{ color: 'var(--bx-vt)' }}>ver todos los resultados</a>.</p>
             </div>
-            <div className="rv-stagger"><ClientCards clients={CLIENTS.filter(x => x.dental)} /></div>
+            <div className="bx-dental-results rv-stagger">
+              <ClientCards clients={CLIENTS.filter(x => x.dental)} />
+              <article className="bx-card bx-accent bx-dental-cta">
+                <Lines />
+                <IconBadge name="target" />
+                <h3>¿Querés estos números en tu clínica?</h3>
+                <p>En 30 minutos vemos cómo llegan hoy tus pacientes y qué conviene hacer primero.</p>
+                <WaLink location="resultados" className="btn-wa lg">Pedir mi diagnóstico sin costo</WaLink>
+              </article>
+            </div>
           </div>
         </section>
 
@@ -109,9 +118,9 @@ export default function DentalPage() {
             </div>
             <aside className="bx-card bx-side bx-accent rv">
               <Waves />
-              <h3 style={{ marginTop: 12 }}>Radiografía de tu clínica</h3>
-              <p style={{ marginTop: 10 }}>Respondé 20 preguntas y te decimos en qué fase está tu clínica y qué conviene hacer primero.</p>
-              <a className="bx-btn" href={RX_PATH}>Hacer la radiografía <Icon name="arrow" size={18} /></a>
+              <h3 style={{ marginTop: 12 }}>Diagnóstico de tu clínica</h3>
+              <p style={{ marginTop: 10 }}>Una videollamada de 30 minutos, sin costo: te decimos en qué fase está tu clínica y qué conviene hacer primero.</p>
+              <WaLink location="diagnostico" className="btn-wa lg">Pedir mi diagnóstico</WaLink>
             </aside>
           </div>
         </section>
@@ -120,30 +129,28 @@ export default function DentalPage() {
         <section className="bx-sec t-dark" id="fases">
           <div className="bx-wrap">
             <div className="bx-head rv">
-              <div><h2>No todas las clínicas están listas para recibir pacientes</h2></div>
-              <p>Por eso trabajamos en 3 fases. Con la radiografía vemos si tu clínica ya está preparada para ir directo a la captación o si primero asentamos las bases.</p>
+              <div><h2>Trabajamos en <em>3 fases</em></h2></div>
+              <p>No todas las clínicas están listas para recibir pacientes. En el diagnóstico vemos si la tuya puede ir directo a la captación o si primero asentamos las bases.</p>
             </div>
             <div className="bx-grid rv-stagger">
-              <a className="bx-card span2 bx-accent" href={F2.path}>
+              <article className="bx-card span2 bx-accent">
                 <span className="bx-tag">Fase {F2.n} · {F2.name}</span>
                 <h3>{F2.title}</h3>
                 <p>{F2.summary}</p>
                 <Ecosystem nodes={[{ icon: 'googleads', label: 'Google Ads' }, { icon: 'meta', label: 'Meta Ads' }, { icon: 'googlemaps', label: 'Google Maps' }, { icon: 'whatsapp', label: 'WhatsApp' }]} result="Turno confirmado" />
-              </a>
-              <a className="bx-card" href={F1.path}>
+              </article>
+              <article className="bx-card">
                 <IconBadge name="layers" />
                 <span className="bx-step-n">Fase {F1.n} · {F1.name}</span>
                 <h3>{F1.title}</h3>
                 <p>{F1.summary}</p>
-                <span className="bx-more push">Ver la fase {F1.n} <Icon name="arrow" size={16} /></span>
-              </a>
-              <a className="bx-card" href={F3.path}>
+              </article>
+              <article className="bx-card">
                 <IconBadge name="users" />
                 <span className="bx-step-n">Fase {F3.n} · {F3.name}</span>
                 <h3>{F3.title}</h3>
                 <p>{F3.summary}</p>
-                <span className="bx-more push">Ver la fase {F3.n} <Icon name="arrow" size={16} /></span>
-              </a>
+              </article>
               <article className="bx-card">
                 <IconBadge name="chart" />
                 <h3>Cada paso, medido</h3>
@@ -169,7 +176,7 @@ export default function DentalPage() {
                 <div><h3>Reporte semanal</h3><p>Leads, turnos y costo por paciente, con una reunión corta cada viernes.</p></div>
                 <div><h3>Hablás con los fundadores</h3><p>No con un ejecutivo de cuentas que cambia cada tres meses.</p></div>
               </div>
-              <More href="#contacto">Hacer la radiografía con ustedes</More>
+              <More href="#contacto">Pedir mi diagnóstico sin costo</More>
             </div>
           </div>
         </section>
@@ -177,7 +184,7 @@ export default function DentalPage() {
         {/* FOTOS: el trabajo con la clínica */}
         <section className="bx-sec bx-split t-dark">
           <div className="bx-wrap">
-            <div className="rv"><PhotoCollage photos={[PHOTOS.clinica, PHOTOS.reunion, PHOTOS.grabacion]} /></div>
+            <div className="rv"><PhotoCollage photos={[PHOTOS.clinica, PHOTOS.reunion, PHOTOS.trabajo]} /></div>
             <div className="bx-split-copy rv">
               <h2>Trabajamos codo a codo con tu clínica</h2>
               <p>La Liga de Marketers la fundaron Lucas y Mariel en Córdoba. Conocemos tu clínica, tu equipo y tus números como si fueran nuestros, y estamos en cada reunión.</p>
@@ -212,11 +219,12 @@ export default function DentalPage() {
         {/* BANNER FINAL */}
         <section id="contacto" className="bx-cta t-dark">
           <div className="bx-wrap">
-            <div className="bx-banner rv">
+            <div className="bx-banner bx-banner-split bx-media-card rv">
               <ShaderBg intensity={0.8} />
-              <div>
+              <Lines />
+              <div className="bx-media-copy">
                 <h2>¿En qué fase está tu clínica?</h2>
-                <p>Escribinos y hacemos juntos la radiografía de tu clínica: 30 minutos, sin costo.</p>
+                <p>Escribinos y hacemos juntos el diagnóstico de tu clínica: 30 minutos, sin costo.</p>
                 <ul className="bx-checks">
                   <li>30 minutos por videollamada, sin costo.</li>
                   <li>Te decimos por qué fase conviene arrancar.</li>
@@ -224,6 +232,7 @@ export default function DentalPage() {
                 </ul>
                 <WaLink location="contact" className="btn-wa lg">Escribir por WhatsApp</WaLink>
               </div>
+              <div className="bx-media-pic"><Photo photo={PHOTOS.fundadores} /></div>
             </div>
           </div>
         </section>

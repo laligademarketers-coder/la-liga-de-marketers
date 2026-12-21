@@ -457,3 +457,13 @@ a.bx-card:hover{border-color:rgba(196,154,224,.5);transform:translateY(-3px)}
 .bx-plan-note{margin:-12px 0 20px;font-size:13px;color:var(--bx-muted)}
 .bx-plan-cost{flex-wrap:wrap;gap:8px}
 .bx-plan .btn-wa.lg{white-space:nowrap;padding-left:16px;padding-right:16px;font-size:min(16px,5.6cqi)}
+
+/* Dental: tarjeta del cliente junto a una tarjeta de acción */
+.bx-dental-results{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
+.bx-dental-results > .bx-clients,.bx-dental-results > div:first-child{display:contents}
+.bx-dental-cta{display:flex;flex-direction:column;justify-content:flex-end}
+.bx-dental-cta > :not(.bx-lines){position:relative;z-index:1}
+.bx-dental-cta h3{font-size:24px}
+.bx-dental-cta p{margin:10px 0 24px}
+.bx-dental-cta .btn-wa.lg{margin-top:0;border-radius:10px;align-self:flex-start}
+@media (max-width:900px){.bx-dental-results{grid-template-columns:1fr}}

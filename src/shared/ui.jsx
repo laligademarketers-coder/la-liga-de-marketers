@@ -1,7 +1,8 @@
 import React, { useEffect, useLayoutEffect, useState } from 'react';
-import { WA_URL, WA_URL_BUSINESS, WA_NUMBER, WA_PHONE_LABEL, CHALLENGES, BUSINESS_CHALLENGES } from '../landing/data';
+import { WA_URL, WA_URL_BUSINESS, WA_NUMBER, WA_PHONE_LABEL } from '../landing/data';
 import { pushEvent } from '../landing/tracking';
-import { PHASES, RX_PATH, AGENCY_PATH, DENTAL_PATH } from './phases';
+import { AGENCY_PATH, DENTAL_PATH } from './phases';
+import { LeadSection, LeadPopup, openGift } from './LeadMagnet';
 import { SERVICES_PATH } from '../pages/services-content';
 
 // useLayoutEffect en el navegador; en el prerender (Node) no hace nada y no emite avisos
@@ -22,77 +23,55 @@ export function WaLink({ location, className = 'btn-wa', business = false, icon 
   );
 }
 
-/** Formulario de contacto. `business` lo adapta a cualquier rubro (página de la agencia); por defecto es para clínicas. */
-export function ContactForm({ business = false }) {
-  const [form, setForm] = useState({ name: '', phone: '', clinic: '', challenge: '' });
-  const [error, setError] = useState(false);
-  const onChange = e => setForm(p => ({ ...p, [e.target.name]: e.target.value }));
-  const onSubmit = e => {
-    e.preventDefault();
-    if (!form.name.trim() || !form.phone.trim()) { setError(true); return; }
-    setError(false);
-    const msg = encodeURIComponent(
-      `Hola, soy ${form.name}${form.clinic ? ` de ${form.clinic}` : ''}. Mi WhatsApp es ${form.phone}.${form.challenge ? ` Desafío: ${form.challenge}.` : ''} ${business ? 'Quiero un diagnóstico de mi negocio.' : 'Quiero hacer la radiografía de mi clínica.'}`
-    );
-    pushEvent('lead_form_submit', { user_name: form.name, lead_source: business ? 'agencia' : 'landing_dental', page: window.location.pathname });
-    window.open(`https://wa.me/${WA_NUMBER}?text=${msg}`, '_blank');
-  };
-  return (
-    <form className="form" onSubmit={onSubmit} noValidate>
-      <label>Tu nombre<input name="name" value={form.name} onChange={onChange} placeholder={business ? 'Nombre y apellido' : 'Dr. / Dra. nombre'} autoComplete="name" required /></label>
-      <label>WhatsApp<input name="phone" type="tel" value={form.phone} onChange={onChange} placeholder="+54 9 351..." autoComplete="tel" required /></label>
-      <label>{business ? 'Negocio / Empresa' : 'Clínica / Consultorio'}<input name="clinic" value={form.clinic} onChange={onChange} placeholder={business ? 'Nombre de tu negocio' : 'Nombre de tu clínica'} autoComplete="organization" /></label>
-      <label>Principal desafío
-        <select name="challenge" value={form.challenge} onChange={onChange}>
-          <option value="">Seleccioná una opción</option>
-          {(business ? BUSINESS_CHALLENGES : CHALLENGES).map(c => <option key={c}>{c}</option>)}
-        </select>
-      </label>
-      {error && <p className="form-error" role="alert">Completá tu nombre y tu WhatsApp.</p>}
-      <button type="submit">{business ? 'Pedir mi diagnóstico →' : 'Pedir mi radiografía →'}</button>
-    </form>
-  );
-}
+const NAV = [
+  { href: '/', label: 'Inicio' },
+  { href: AGENCY_PATH, label: 'La agencia' },
+  { href: SERVICES_PATH, label: 'Servicios' },
+  { href: DENTAL_PATH, label: 'Clínicas dentales' },
+];
 
-/** Encabezado fijo. En la home muestra el reloj de la historia; en el resto, solo el menú. */
+const GiftIcon = () => (
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z" /></svg>
+);
+
+/** Encabezado fijo: logo, menú y contacto. Al bajar se vuelve una barra de vidrio. */
 export function SiteHeader({ current, clock = false }) {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const on = () => setScrolled(window.scrollY > 24);
+    on();
+    addEventListener('scroll', on, { passive: true });
+    return () => removeEventListener('scroll', on);
+  }, []);
   useEffect(() => {
     if (!open) return;
     const onKey = e => e.key === 'Escape' && setOpen(false);
     addEventListener('keydown', onKey);
     return () => removeEventListener('keydown', onKey);
   }, [open]);
+  const business = current !== DENTAL_PATH;
+  const gift = () => { setOpen(false); openGift(); };
   return (
-    <header className={`topbar ${open ? 'menu-open' : ''}`}>
+    <header className={`topbar${open ? ' menu-open' : ''}${scrolled ? ' is-scrolled' : ''}`}>
       <a className="brand" href="/" aria-label="La Liga de Marketers, inicio">
         <img src="/imagenes/logo-icon.png" alt="" width="30" height="30" /><span>La Liga de Marketers</span>
       </a>
-      <nav className="nav-links" aria-label="Secciones">
-        <a href={AGENCY_PATH} aria-current={current === AGENCY_PATH ? 'page' : undefined}><small>Para negocios</small>La agencia</a>
-        <a href={SERVICES_PATH} aria-current={current === SERVICES_PATH ? 'page' : undefined}><small>Qué hacemos</small>Servicios</a>
-        <a href={DENTAL_PATH} aria-current={current === DENTAL_PATH ? 'page' : undefined}><small>Especialidad</small>Clínicas dentales</a>
-        <a href={RX_PATH} className="nav-rx" aria-current={current === RX_PATH ? 'page' : undefined}><small>Gratis</small>Radiografía</a>
+      <nav className="nav-links" aria-label="Principal">
+        {NAV.slice(1).map(n => <a key={n.href} href={n.href} aria-current={current === n.href ? 'page' : undefined}>{n.label}</a>)}
       </nav>
       <div className="top-right">
         {clock && <div className="clock" aria-hidden="true"><span className="clock-time">09:00</span><small>Martes</small></div>}
-        <WaLink location="nav" business={current === '/' || current === AGENCY_PATH || current === SERVICES_PATH}>WhatsApp</WaLink>
+        <button type="button" className="nav-gift" onClick={gift}><GiftIcon /><span>Checklist gratis</span></button>
+        <WaLink location="nav" business={business}>WhatsApp</WaLink>
         <button type="button" className="menu-btn" aria-expanded={open} aria-controls="menu-panel"
           onClick={() => setOpen(o => !o)}>
           <span className="sr-only">{open ? 'Cerrar menú' : 'Abrir menú'}</span><i /><i />
         </button>
       </div>
       <div className="menu-panel" id="menu-panel" hidden={!open}>
-        <a href="/" aria-current={current === '/' ? 'page' : undefined}>Inicio</a>
-        <a href={AGENCY_PATH} aria-current={current === AGENCY_PATH ? 'page' : undefined}><small>Para cualquier negocio</small>La agencia</a>
-        <a href={SERVICES_PATH} aria-current={current === SERVICES_PATH ? 'page' : undefined}><small>Qué hacemos</small>Servicios</a>
-        <a href={DENTAL_PATH} aria-current={current === DENTAL_PATH ? 'page' : undefined}><small>Especialidad</small>Marketing para clínicas dentales</a>
-        {PHASES.map(p => (
-          <a key={p.n} href={p.path} aria-current={current === p.path ? 'page' : undefined}>
-            <small>Fase {p.n}</small>{p.name} · {p.title}
-          </a>
-        ))}
-        <a href={RX_PATH} aria-current={current === RX_PATH ? 'page' : undefined}><small>Gratis · 10 minutos</small>Radiografía de tu clínica</a>
+        {NAV.map(n => <a key={n.href} href={n.href} aria-current={current === n.href ? 'page' : undefined}>{n.label}<i aria-hidden="true">→</i></a>)}
+        <button type="button" className="menu-gift" onClick={gift}><GiftIcon />Checklist gratis: las 10 fugas</button>
       </div>
     </header>
   );
@@ -119,26 +98,44 @@ export function BackToTop() {
 }
 
 export function SiteFooter() {
+  const year = new Date().getFullYear();
   return (
-    <footer className="site-footer t-dark">
-      <div className="f-brand">
-        <a className="brand" href="/"><img src="/imagenes/logo-icon.png" alt="" width="30" height="30" /><span>La Liga de Marketers</span></a>
-        <p>Agencia de marketing digital en Córdoba, Argentina.</p>
-      </div>
-      <nav aria-label="Fases">
-        <p>Cómo trabajamos</p>
-        <a href={AGENCY_PATH}>Agencia de marketing digital para negocios</a>
-        <a href={SERVICES_PATH}>Servicios de marketing digital</a>
-        <a href={DENTAL_PATH}>Marketing para clínicas dentales</a>
-        {PHASES.map(p => <a key={p.n} href={p.path}>Fase {p.n} · {p.title}</a>)}
-        <a href={RX_PATH}>Radiografía de tu clínica (gratis)</a>
-      </nav>
-      <div>
-        <p>Contacto</p>
-        <a href={`https://wa.me/${WA_NUMBER}`} target="_blank" rel="noopener noreferrer"
-          onClick={() => pushEvent('wa_click', { location: 'footer' })}>WhatsApp {WA_PHONE_LABEL}</a>
-      </div>
-      <BackToTop />
-    </footer>
+    <>
+      <LeadSection />
+      <footer className="site-footer t-dark">
+        <div className="sf-top">
+          <div className="sf-brand">
+            <a className="brand" href="/"><img src="/imagenes/logo-icon.png" alt="" width="30" height="30" /><span>La Liga de Marketers</span></a>
+            <p>Agencia de marketing de crecimiento en Córdoba, Argentina. Primero el diagnóstico, después la inversión.</p>
+            <WaLink location="footer_cta" business className="btn-wa">Pedir diagnóstico sin costo</WaLink>
+          </div>
+          <nav aria-label="Páginas">
+            <p>Páginas</p>
+            {NAV.map(n => <a key={n.href} href={n.href}>{n.label}</a>)}
+          </nav>
+          <nav aria-label="Servicios">
+            <p>Servicios</p>
+            <a href={`${SERVICES_PATH}#planes`}>Fase 1 · Bases y asesoría</a>
+            <a href={`${SERVICES_PATH}#planes`}>Fase 2 · Captación de clientes</a>
+            <a href={`${SERVICES_PATH}#planes`}>Fase 3 · Redes sociales</a>
+            <a href={DENTAL_PATH}>Marketing odontológico</a>
+          </nav>
+          <div className="sf-contact">
+            <p>Contacto</p>
+            <a href={`https://wa.me/${WA_NUMBER}`} target="_blank" rel="noopener noreferrer"
+              onClick={() => pushEvent('wa_click', { location: 'footer' })}>WhatsApp {WA_PHONE_LABEL}</a>
+            <span>Córdoba, Argentina</span>
+            <a href="#regalo">Checklist gratis</a>
+          </div>
+        </div>
+        <div className="sf-word" aria-hidden="true">La Liga</div>
+        <div className="sf-bottom">
+          <span>© {year} La Liga de Marketers</span>
+          <span>Hecho en Córdoba por Lucas y Mariel</span>
+        </div>
+        <BackToTop />
+      </footer>
+      <LeadPopup />
+    </>
   );
 }
