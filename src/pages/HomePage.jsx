@@ -154,7 +154,7 @@ export default function HomePage() {
         {/* QUIÉNES SOMOS */}
         <section className="bx-sec bx-split t-dark">
           <div className="bx-wrap">
-            <div className="rv"><PhotoCollage photos={[PHOTOS.fundadores, PHOTOS.reunion, PHOTOS.trabajo]} /></div>
+            <div className="rv"><PhotoCollage photos={[PHOTOS.fundadoresTrabajo, PHOTOS.reunion, PHOTOS.trabajo]} /></div>
             <div className="bx-split-copy rv">
               <h2>{h.team.title}</h2>
               <p>{h.team.text}</p>
