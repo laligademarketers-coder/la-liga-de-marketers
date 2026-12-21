@@ -454,5 +454,6 @@ a.bx-card:hover{border-color:rgba(196,154,224,.5);transform:translateY(-3px)}
 .bx-plan{container-type:inline-size}
 .bx-plan-cost b{font-size:min(52px,12.5cqi);white-space:nowrap}
 .bx-plan-cost span{font-size:16px;font-weight:600}
+.bx-plan-note{margin:-12px 0 20px;font-size:13px;color:var(--bx-muted)}
 .bx-plan-cost{flex-wrap:wrap;gap:8px}
 .bx-plan .btn-wa.lg{white-space:nowrap;padding-left:16px;padding-right:16px;font-size:min(16px,5.6cqi)}

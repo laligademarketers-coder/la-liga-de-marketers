@@ -42,9 +42,9 @@ export const SERVICES = {
     items: [
       { n: 1, price: '$300.000', name: 'Preparación', title: 'Bases y asesoría', text: 'En 30 días armamos lo que falta para que cada cliente que llegue tenga dónde convertirse en venta.',
         includes: ['Diagnóstico del negocio', 'Web con landing de tu servicio principal', 'Perfil de Google Business', 'Atención por WhatsApp con guiones', 'Seguimiento de cada consulta'] },
-      { n: 2, price: '$500.000', name: 'Captación', title: 'Sistema de captación de clientes', text: 'Instalamos el sistema completo y enviamos tráfico para conseguir clientes nuevos todos los meses.',
+      { n: 2, price: '$500.000', note: 'La inversión en publicidad y su IVA se pagan aparte.', name: 'Captación', title: 'Sistema de captación de clientes', text: 'Instalamos el sistema completo y enviamos tráfico para conseguir clientes nuevos todos los meses.',
         includes: ['Todo lo de la Fase 1', 'Google Ads', 'Meta Ads', 'Landings por servicio', 'WhatsApp y CRM conectados', 'Medición con GTM y GA4', 'Reporte y reunión semanal'], featured: true },
-      { n: 3, price: '$800.000', name: 'Presencia', title: 'Redes sociales y community manager', text: 'Contenido y comunidad para que te elijan por confianza y dependas menos de la publicidad paga.',
+      { n: 3, price: '$800.000', note: 'La inversión en publicidad y su IVA se pagan aparte.', name: 'Presencia', title: 'Redes sociales y community manager', text: 'Contenido y comunidad para que te elijan por confianza y dependas menos de la publicidad paga.',
         includes: ['Todo lo de la Fase 2', 'Plan de contenido', 'Diseño y publicación', 'Community manager', 'Reporte mensual de redes'] },
     ],
   },
