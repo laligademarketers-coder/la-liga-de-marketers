@@ -64,26 +64,78 @@ const stageAt = progress => {
   return placed >= PIECES.length ? STAGES.length : PIECES[placed].n;
 };
 
-/** Cubo 3D en CSS: con cada respuesta se acomodan piezas siguiendo el armado real, hasta quedar armado. */
+// Geometría de cada cara (x derecha, y abajo, z hacia la pantalla): normal, eje de columnas y eje de filas.
+// El orden coincide con FACE_POS: frente, derecha, arriba, izquierda, atrás, abajo.
+const GEO = [
+  { n: [0, 0, 1], u: [1, 0, 0], v: [0, 1, 0] },
+  { n: [1, 0, 0], u: [0, 0, -1], v: [0, 1, 0] },
+  { n: [0, -1, 0], u: [1, 0, 0], v: [0, 0, 1] },
+  { n: [-1, 0, 0], u: [0, 0, 1], v: [0, 1, 0] },
+  { n: [0, 0, -1], u: [-1, 0, 0], v: [0, 1, 0] },
+  { n: [0, 1, 0], u: [1, 0, 0], v: [0, 0, -1] },
+];
+const rotate = ([x, y, z], rx, ry) => {
+  const cy = Math.cos(ry), sy = Math.sin(ry), cx = Math.cos(rx), sx = Math.sin(rx);
+  const x1 = cy * x + sy * z, z1 = -sy * x + cy * z;
+  return [x1, cx * y - sx * z1, sx * y + cx * z1];
+};
+
+/** Cubo 3D dibujado en canvas (funciona igual en todos los navegadores): con cada respuesta se acomodan
+ * piezas siguiendo el armado real, gira un cuarto por respuesta y al final queda armado. */
 function Cube({ progress, turn = 0, spin }) {
+  const ref = useRef(null);
+  const state = useRef({});
   const placed = Math.round(progress * PIECES.length);
   const ok = new Set(PIECES.slice(0, placed).map(p => `${p.f}-${p.k}`));
   const stage = stageAt(progress);
-  // Mira desde arriba mientras arma las primeras capas y desde abajo para la última; gira un cuarto por respuesta.
-  const rx = stage >= 3 ? 26 : -26;
-  const ry = -35 - turn * 90;
+  state.current.colors = FACES.map((f, fi) => Array.from({ length: 9 }, (_, k) =>
+    k === 4 || ok.has(`${fi}-${k}`) ? f.color : FACES[(fi + 1 + ((k * 7 + fi * 3) % 5)) % 6].color));
+  // Mira desde arriba mientras arma las primeras capas y desde abajo para la última.
+  state.current.target = [stage >= 3 ? 26 : -26, -35 - turn * 90];
+  state.current.spin = spin;
+
+  useEffect(() => {
+    const cv = ref.current; if (!cv) return;
+    const ctx = cv.getContext('2d');
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const st = state.current;
+    st.cur = st.cur || [...st.target];
+    let raf, t0 = performance.now();
+    const draw = now => {
+      const W = cv.clientWidth, dpr = Math.min(devicePixelRatio || 1, 2);
+      if (cv.width !== Math.round(W * dpr)) { cv.width = cv.height = Math.round(W * dpr); }
+      let [tx, ty] = st.target;
+      if (st.spin) { const t = (now - t0) / 1000; tx = -27 + 3 * Math.sin(t * 0.9); ty = -45 + 17 * Math.sin(t * 0.5); }
+      const k = still ? 1 : 0.08;
+      st.cur[0] += (tx - st.cur[0]) * k; st.cur[1] += (ty - st.cur[1]) * k;
+      const rx = st.cur[0] * Math.PI / 180, ry = st.cur[1] * Math.PI / 180;
+      const S = (W * dpr) / 3.9, C = (W * dpr) / 2, D = 9;
+      const proj = p => { const q = rotate(p, rx, ry); const f = D / (D - q[2]); return [C + q[0] * S * f, C + q[1] * S * f]; };
+      const quad = (pts, fill) => { ctx.beginPath(); pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.closePath(); ctx.fillStyle = fill; ctx.fill(); };
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      GEO.map((g, fi) => ({ g, fi, z: rotate(g.n, rx, ry)[2] }))
+        .filter(f => f.z > 0.001)
+        .sort((a, b) => a.z - b.z)
+        .forEach(({ g, fi, z }) => {
+          const at = (a, b) => [0, 1, 2].map(i => g.n[i] + g.u[i] * a + g.v[i] * b);
+          quad([at(-1, -1), at(1, -1), at(1, 1), at(-1, 1)].map(proj), '#0b0b0b');
+          const cell = 2 / 3, gap = 0.07;
+          for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) {
+            const a0 = -1 + c * cell + gap, a1 = -1 + (c + 1) * cell - gap, b0 = -1 + r * cell + gap, b1 = -1 + (r + 1) * cell - gap;
+            const pts = [at(a0, b0), at(a1, b0), at(a1, b1), at(a0, b1)].map(proj);
+            quad(pts, st.colors[fi][r * 3 + c]);
+            quad(pts, `rgba(0,0,0,${(0.32 * (1 - z)).toFixed(3)})`); // sombra según el ángulo
+          }
+        });
+      raf = requestAnimationFrame(draw);
+    };
+    raf = requestAnimationFrame(draw);
+    return () => cancelAnimationFrame(raf);
+  }, []);
+
   return (
-    <div className={`rk-cube${spin ? ' is-spin' : ''}${progress >= 1 ? ' is-solved' : ''}`} aria-hidden="true">
-      <div className="rk-cube-in" style={spin ? undefined : { transform: `rotateX(${rx}deg) rotateY(${ry}deg)` }}>
-        {FACES.map((f, fi) => (
-          <div className={`rk-face rk-${FACE_POS[fi]}`} key={f.id}>
-            {Array.from({ length: 9 }, (_, k) => {
-              const mix = FACES[(fi + 1 + ((k * 7 + fi * 3) % 5)) % 6].color; // nunca su propio color
-              return <i key={k} style={{ background: k === 4 || ok.has(`${fi}-${k}`) ? f.color : mix }} />;
-            })}
-          </div>
-        ))}
-      </div>
+    <div className={`rk-cube${progress >= 1 ? ' is-solved' : ''}`} aria-hidden="true">
+      <canvas ref={ref} className="rk-cv" />
     </div>
   );
 }

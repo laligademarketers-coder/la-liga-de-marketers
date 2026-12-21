@@ -192,3 +192,6 @@
 /* Aire entre el diagnóstico y la sección del checklist */
 .rk-sec{padding-bottom:120px}
 @media (max-width:900px){.rk-sec{padding-bottom:72px}}
+/* Cubo en canvas: ocupa lo mismo que el anterior y deja aire para el giro */
+.rk-cube{width:calc(var(--s) * 1.7);height:calc(var(--s) * 1.7);perspective:none;margin:0}
+.rk-cv{display:block;width:100%;height:100%}
