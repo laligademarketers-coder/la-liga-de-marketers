@@ -314,3 +314,19 @@
 @keyframes gift-sheet{from{transform:translateY(100%)}}
 @media (prefers-reduced-motion:reduce){.gift-doc-inner,.gift-front li i::after,.gift-shine,.nav-gift svg{animation:none}.gift-front li i::after{transform:scale(1)}}
 .gift-pop a{text-decoration:none}
+
+/* Regalo: sección final más baja (acción secundaria) */
+.gift-sec{padding:16px 6vw 64px}
+.gift-sec .gift-card{grid-template-columns:1.5fr .5fr;gap:40px;padding:36px clamp(24px,4vw,56px)}
+.gift-sec .gift-copy h2{font-size:clamp(24px,2.4vw,34px)}
+.gift-sec .gift-copy>p{margin:10px 0 18px;font-size:15.5px}
+.gift-sec .gift-form{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto;max-width:680px}
+.gift-sec .gift-form input,.gift-sec .gift-btn{height:48px}
+.gift-sec .gift-doc{width:190px}
+.gift-sec .gift-doc-inner{aspect-ratio:4/4.3}
+.gift-sec .gift-front{padding:16px 14px;gap:9px}
+.gift-sec .gift-title{font-size:15px}
+.gift-sec .gift-front li{font-size:11px;padding:5px 8px}
+.gift-sec .gift-front li:nth-child(n+4),.gift-sec .gift-meta{display:none}
+@media (max-width:900px){.gift-sec .gift-card{grid-template-columns:1fr;padding:28px 20px}.gift-sec .gift-doc{display:none}}
+@media (max-width:640px){.gift-sec .gift-form{grid-template-columns:1fr}}
