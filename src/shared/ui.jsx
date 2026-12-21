@@ -128,7 +128,6 @@ export function SiteFooter() {
             <a href="#regalo">Checklist gratis</a>
           </div>
         </div>
-        <div className="sf-word" aria-hidden="true">La Liga</div>
         <div className="sf-bottom">
           <span>© {year} La Liga de Marketers</span>
           <span>Hecho en Córdoba por Lucas y Mariel</span>
