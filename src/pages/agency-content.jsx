@@ -3,7 +3,7 @@
 
 export const AGENCY = {
   seoTitle: 'Agencia de marketing digital en Córdoba',
-  description: 'Agencia de marketing digital en Córdoba para negocios que quieren crecer: nos volvemos expertos en tu rubro, diagnosticamos tu negocio con el Método Radiografía y armamos una estrategia a medida para conseguir clientes de alto valor. Diagnóstico inicial sin costo.',
+  description: 'Agencia de marketing digital en Córdoba para negocios que quieren crecer: nos volvemos expertos en tu rubro, diagnosticamos tu negocio con el Método Rubik y armamos una estrategia a medida para conseguir clientes de alto valor. Diagnóstico inicial sin costo.',
   kicker: 'Agencia de marketing digital · Córdoba',
   h1: 'Agencia de marketing digital en Córdoba para negocios que quieren crecer',
   lead: 'No vendemos campañas sueltas. Nos metemos en tu rubro, diagnosticamos tu negocio y armamos una estrategia a medida del objetivo que buscás, para que consigas clientes de alto valor todos los meses. Trabajamos con pymes, comercios y profesionales dispuestos a invertir para crecer.',
@@ -43,8 +43,8 @@ export const AGENCY = {
     ],
   },
   method: {
-    title: 'Método Radiografía',
-    text: 'Ningún médico trata sin una radiografía. Nosotros tampoco: cada negocio está en una etapa distinta. En una primera charla sin costo vemos dónde estás parado y por qué fase conviene empezar, siempre de lo más barato a lo más caro, para que la inversión no se pierda en el camino.',
+    title: 'Método Rubik',
+    text: 'Un negocio se arma como un cubo Rubik: por capas. Primero la base, después el motor, al final la marca. Con el diagnóstico vemos dónde estás parado y por qué fase conviene empezar, siempre de lo más barato a lo más caro, para que la inversión no se pierda en el camino.',
   },
   phases: [
     { n: 1, cost: '$', name: 'Preparación', title: 'Bases y asesoría', text: 'En 30 días armamos lo que falta: web con landing de tu servicio principal, perfil de Google, atención por WhatsApp y seguimiento de cada consulta.' },

@@ -1,7 +1,7 @@
 import React, { useEffect, useLayoutEffect, useState } from 'react';
 import { WA_URL, WA_URL_BUSINESS, WA_NUMBER, WA_PHONE_LABEL } from '../landing/data';
 import { pushEvent } from '../landing/tracking';
-import { AGENCY_PATH, DENTAL_PATH } from './phases';
+import { AGENCY_PATH, DENTAL_PATH, RUBIK_PATH } from './phases';
 import { LeadSection, LeadPopup, openGift } from './LeadMagnet';
 import { SERVICES_PATH } from '../pages/services-content';
 
@@ -26,6 +26,7 @@ export function WaLink({ location, className = 'btn-wa', business = false, icon 
 const NAV = [
   { href: '/', label: 'Inicio' },
   { href: AGENCY_PATH, label: 'La agencia' },
+  { href: RUBIK_PATH, label: 'Método Rubik' },
   { href: SERVICES_PATH, label: 'Servicios' },
   { href: DENTAL_PATH, label: 'Clínicas dentales' },
 ];
@@ -97,7 +98,7 @@ export function BackToTop() {
   );
 }
 
-export function SiteFooter() {
+export function SiteFooter({ popup = true }) {
   const year = new Date().getFullYear();
   return (
     <>
@@ -134,7 +135,7 @@ export function SiteFooter() {
         </div>
         <BackToTop />
       </footer>
-      <LeadPopup />
+      {popup && <LeadPopup />}
     </>
   );
 }

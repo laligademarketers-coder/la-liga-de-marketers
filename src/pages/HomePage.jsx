@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { DENTAL_PATH } from '../shared/phases';
+import { DENTAL_PATH, RUBIK_PATH } from '../shared/phases';
 import { SiteHeader, SiteFooter, WaLink, useIsoLayoutEffect } from '../shared/ui';
 import { HOME as h } from './home-content';
 import { AGENCY as c } from './agency-content';
@@ -93,7 +93,7 @@ export default function HomePage() {
               <RubikCube solve={false} />
               <h3>{h.services.cta.title}</h3>
               <p style={{ marginTop: 10 }}>{h.services.cta.text}</p>
-              <WaLink business location="home_servicios" className="btn-wa lg">{h.services.cta.button}</WaLink>
+              <a className="bx-btn rk-home-btn" href={RUBIK_PATH}>{h.services.cta.button} <Icon name="arrow" size={18} /></a>
             </aside>
           </div>
         </section>

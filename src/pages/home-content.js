@@ -26,9 +26,9 @@ export const HOME = {
       { icon: 'chart', title: 'Business intelligence', text: 'Tracking de datos y tableros en Power BI, Looker Studio y Supabase: sabés qué funciona y cuánto te deja.' },
     ],
     cta: {
-      title: 'Empezá con un diagnóstico sin costo',
-      text: 'Vemos dónde se pierden tus clientes y por dónde conviene arrancar.',
-      button: 'Empezar mi diagnóstico',
+      title: 'Diagnosticá tu negocio con el Método Rubik',
+      text: 'En 5 minutos ves en qué capa estás y qué conviene resolver primero.',
+      button: 'Hacer el diagnóstico',
     },
   },
   // qué pasa cuando nos escribís, en 4 pasos

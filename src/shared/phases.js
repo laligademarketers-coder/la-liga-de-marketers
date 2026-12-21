@@ -25,8 +25,8 @@ export const PHASES = [
 
 export const SITE_URL = 'https://www.laligademarketers.com';
 
-/** Radiografía: el diagnóstico que decide por qué fase arranca cada clínica. */
-export const RX_PATH = '/radiografia';
+/** Método Rubik: el diagnóstico interactivo que decide por qué fase (capa) arranca cada negocio. */
+export const RUBIK_PATH = '/metodo-rubik';
 
 /** La agencia para cualquier negocio (búsquedas generales de marketing). */
 export const AGENCY_PATH = '/agencia-de-marketing-digital-cordoba';

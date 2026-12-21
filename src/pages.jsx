@@ -8,7 +8,9 @@ import AgencyPage from './pages/AgencyPage';
 import { AGENCY } from './pages/agency-content';
 import ServicesPage from './pages/ServicesPage';
 import { SERVICES, SERVICES_PATH } from './pages/services-content';
-import { SITE_URL, AGENCY_PATH, DENTAL_PATH } from './shared/phases';
+import RubikPage from './pages/RubikPage';
+import { RUBIK } from './pages/rubik-content';
+import { SITE_URL, AGENCY_PATH, DENTAL_PATH, RUBIK_PATH } from './shared/phases';
 
 const ORG_ID = `${SITE_URL}/#empresa`;
 
@@ -109,6 +111,23 @@ export const PAGES = [
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${SITE_URL}/` },
           { '@type': 'ListItem', position: 2, name: 'Servicios', item: SITE_URL + SERVICES_PATH },
+        ],
+      },
+    ],
+  },
+  {
+    // el diagnóstico interactivo: 18 preguntas, cubo 3D y plan por capas
+    path: RUBIK_PATH,
+    render: () => <RubikPage />,
+    title: `${RUBIK.seoTitle} | La Liga de Marketers`,
+    description: RUBIK.description,
+    priority: '0.8',
+    schema: [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'Método Rubik', item: SITE_URL + RUBIK_PATH },
         ],
       },
     ],

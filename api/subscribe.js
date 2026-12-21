@@ -11,7 +11,9 @@ export default async function handler(req, res) {
   if (body.website) return res.status(200).json({ ok: true }); // campo trampa para bots
   if (!EMAIL.test(email) || email.length > 200) return res.status(400).json({ ok: false, error: 'email' });
 
-  const { PERFIT_API_KEY: key, PERFIT_ACCOUNT: account, PERFIT_LIST_ID: list } = process.env;
+  const { PERFIT_API_KEY: key, PERFIT_ACCOUNT: account } = process.env;
+  // Lista según el origen: el Método Rubik puede ir a su propia lista (PERFIT_LIST_ID_RUBIK); si no, a la general
+  const list = (body.source === 'rubik' && process.env.PERFIT_LIST_ID_RUBIK) || process.env.PERFIT_LIST_ID;
   if (!key || !account || !list) return res.status(503).json({ ok: false, error: 'config' });
 
   try {

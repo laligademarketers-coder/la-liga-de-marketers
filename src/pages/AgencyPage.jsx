@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { AGENCY_PATH, DENTAL_PATH } from '../shared/phases';
+import { AGENCY_PATH, DENTAL_PATH, RUBIK_PATH } from '../shared/phases';
 import { SiteHeader, SiteFooter, WaLink, useIsoLayoutEffect } from '../shared/ui';
 import { AGENCY as c } from './agency-content';
 import { initPageMotion } from './motion';
@@ -83,7 +83,7 @@ export default function AgencyPage() {
           </div>
         </section>
 
-        {/* FEATURES: cómo nos volvemos expertos + Método Radiografía */}
+        {/* FEATURES: cómo nos volvemos expertos + Método Rubik */}
         <section className="bx-sec bx-features t-dark" id="como">
           <div className="bx-wrap">
             <div>
@@ -104,11 +104,11 @@ export default function AgencyPage() {
             <aside className="bx-card bx-side bx-accent rv">
               <Waves />
               <h3 style={{ marginTop: 12 }}>{c.method.title}</h3>
-              <p style={{ marginTop: 10 }}>Una charla sin costo para ver por qué fase conviene arrancar, de lo más barato a lo más caro.</p>
+              <p style={{ marginTop: 10 }}>Un diagnóstico de 5 minutos para ver por qué fase conviene arrancar, de lo más barato a lo más caro.</p>
               <ol className="bx-phases">
                 {c.phases.map(p => <li key={p.n}><b>{p.cost}</b>Fase {p.n} · {p.name}</li>)}
               </ol>
-              <a className="bx-btn" href="#contacto">Pedir mi diagnóstico <Icon name="arrow" size={18} /></a>
+              <a className="bx-btn" href={RUBIK_PATH}>Hacer el diagnóstico <Icon name="arrow" size={18} /></a>
             </aside>
           </div>
         </section>
