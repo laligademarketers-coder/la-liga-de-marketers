@@ -104,7 +104,7 @@ export default function AgencyPage() {
             <aside className="bx-card bx-side bx-accent rv">
               <Waves />
               <h3 style={{ marginTop: 12 }}>{c.method.title}</h3>
-              <p style={{ marginTop: 10 }}>Un diagnóstico de 5 minutos para ver por qué fase conviene arrancar, de lo más barato a lo más caro.</p>
+              <p style={{ marginTop: 10 }}>Un diagnóstico de 7 minutos para ver por qué fase conviene arrancar, de lo más barato a lo más caro.</p>
               <ol className="bx-phases">
                 {c.phases.map(p => <li key={p.n}><b>{p.cost}</b>Fase {p.n} · {p.name}</li>)}
               </ol>

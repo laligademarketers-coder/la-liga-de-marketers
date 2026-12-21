@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { SiteHeader, SiteFooter, WaLink, useIsoLayoutEffect } from '../shared/ui';
-import { RUBIK as r, FACES, LAYERS, ANSWERS, QUESTIONS } from './rubik-content';
+import { RUBIK as r, FACES, LAYERS, ANSWERS, QUESTIONS, PROFILE } from './rubik-content';
 import { RUBIK_PATH } from '../shared/phases';
 import { SERVICES_PATH } from './services-content';
 import { initPageMotion } from './motion';
@@ -22,33 +22,50 @@ const VIEW = { front: [-18, -28], right: [-18, -62], top: [-62, -28], left: [-18
 const ORDER = [0, 8, 2, 6, 1, 7, 3, 5]; // orden en que se acomodan las piezas de cada cara
 const faceIdx = id => FACES.findIndex(f => f.id === id);
 
-/** Puntaje de cada cara (0 a 6) y si ya se respondió alguna de sus preguntas. */
+// Todas las preguntas en orden: primero el negocio (sin puntaje), después las 6 caras.
+const P = PROFILE.length;
+const ALL = [
+  ...PROFILE.map(p => ({ ...p, type: 'profile' })),
+  ...QUESTIONS.map(q => ({ ...q, type: 'score', options: ANSWERS.map(a => a.label) })),
+];
+const valueOf = (k, a) => (ALL[k].type === 'score' && a != null ? ANSWERS[a].v : null);
+
+/** Puntaje de cada cara (0 a 6). */
 function scoreFaces(answers) {
   return FACES.map(f => {
-    let sum = 0, done = 0;
-    QUESTIONS.forEach((q, i) => { if (q.face === f.id && answers[i] != null) { sum += answers[i]; done++; } });
-    return { ...f, sum, done, pct: Math.round((sum / 6) * 100) };
+    let sum = 0;
+    QUESTIONS.forEach((q, i) => { if (q.face === f.id && answers[P + i] != null) sum += valueOf(P + i, answers[P + i]); });
+    return { ...f, sum, pct: Math.round((sum / 6) * 100) };
   });
 }
 
-/** Cubo 3D en CSS: cada cara tiene 8 piezas que pasan de "mezcladas" a su color a medida que se arma. */
-function Cube({ faces, view, spin }) {
+/** Potencial como cliente según el perfil (solo para modo reunión y analítica). */
+function fitOf(answers) {
+  let pts = 0;
+  PROFILE.forEach((p, k) => { if (p.fit && answers[k] != null) pts += p.fit[answers[k]]; });
+  const budget = answers[PROFILE.findIndex(p => p.id === 'inversion')] ?? 0;
+  return pts >= 9 && budget >= 2 ? 'Alto' : pts >= 5 && budget >= 1 ? 'Medio' : 'Bajo';
+}
+
+// Orden en que se arma el cubo: una pieza de cada cara por vuelta, así todas las caras avanzan juntas.
+const PIECES = ORDER.flatMap(k => FACES.map((_, f) => ({ f, k })));
+
+/** Cubo 3D en CSS: con cada respuesta se acomodan piezas, hasta quedar armado al final. */
+function Cube({ progress, view, spin }) {
   const [rx, ry] = VIEW[view] || VIEW.front;
+  const placed = Math.round(progress * PIECES.length);
+  const ok = new Set(PIECES.slice(0, placed).map(p => `${p.f}-${p.k}`));
   return (
-    <div className={`rk-cube${spin ? ' is-spin' : ''}`} aria-hidden="true">
+    <div className={`rk-cube${spin ? ' is-spin' : ''}${progress >= 1 ? ' is-solved' : ''}`} aria-hidden="true">
       <div className="rk-cube-in" style={spin ? undefined : { transform: `rotateX(${rx}deg) rotateY(${ry}deg)` }}>
-        {faces.map((f, fi) => {
-          const solved = f.done ? Math.round((f.sum / 6) * 8) : 0;
-          return (
-            <div className={`rk-face rk-${FACE_POS[fi]}`} key={f.id}>
-              {Array.from({ length: 9 }, (_, k) => {
-                const ok = k === 4 || ORDER.indexOf(k) < solved;
-                const mix = FACES[(fi + 1 + ((k * 7 + fi * 3) % 5)) % 6].color; // nunca su propio color
-                return <i key={k} style={{ background: ok ? f.color : mix, transitionDelay: `${ORDER.indexOf(k) * 60}ms` }} />;
-              })}
-            </div>
-          );
-        })}
+        {FACES.map((f, fi) => (
+          <div className={`rk-face rk-${FACE_POS[fi]}`} key={f.id}>
+            {Array.from({ length: 9 }, (_, k) => {
+              const mix = FACES[(fi + 1 + ((k * 7 + fi * 3) % 5)) % 6].color; // nunca su propio color
+              return <i key={k} style={{ background: k === 4 || ok.has(`${fi}-${k}`) ? f.color : mix }} />;
+            })}
+          </div>
+        ))}
       </div>
     </div>
   );
@@ -61,54 +78,61 @@ const scrollToTool = () => {
   else el.scrollIntoView({ behavior: 'smooth' });
 };
 
-/** El diagnóstico: intro → 18 preguntas → resultado (parte libre y plan completo con email). */
+/** El diagnóstico: intro → perfil + 18 preguntas → resultado (parte libre y mapa de pasos con email). */
 function Diagnostic() {
   const [step, setStep] = useState('intro'); // intro | quiz | result
   const [i, setI] = useState(0);
-  const [answers, setAnswers] = useState(() => Array(QUESTIONS.length).fill(null));
-  const [notes, setNotes] = useState(() => Array(QUESTIONS.length).fill(''));
+  const [answers, setAnswers] = useState(() => Array(ALL.length).fill(null)); // índice de la opción elegida
+  const [notes, setNotes] = useState(() => Array(ALL.length).fill(''));
   const [meeting, setMeeting] = useState(false);
   const [business, setBusiness] = useState('');
   const [unlocked, setUnlocked] = useState(false);
   const [sub, setSub] = useState('idle'); // idle | sending | invalid | error
 
-  // Modo reunión (?modo=reunion): notas por pregunta, plan sin email y nombre del negocio para el PDF.
+  // Modo reunión (?modo=reunion): notas por pregunta, potencial del cliente, plan sin email y nombre para el PDF.
   useEffect(() => {
     if (new URLSearchParams(location.search).get('modo') === 'reunion') { setMeeting(true); setUnlocked(true); }
   }, []);
 
   const faces = useMemo(() => scoreFaces(answers), [answers]);
-  const total = Math.round((answers.reduce((a, v) => a + (v || 0), 0) / (QUESTIONS.length * 2)) * 100);
-  const layerDone = n => faces.filter(f => f.layer === n).every(f => f.sum >= 4);
-  const layer = [1, 2, 3].find(n => !layerDone(n)) || 4;
-  const fixes = QUESTIONS.map((q, k) => ({ ...q, k, a: answers[k], layer: FACES[faceIdx(q.face)].layer }))
-    .filter(x => x.a != null && x.a < 2)
-    .sort((a, b) => a.layer - b.layer || a.a - b.a);
+  const scored = answers.slice(P);
+  const total = Math.round((scored.reduce((a, v, k) => a + (valueOf(P + k, v) || 0), 0) / (QUESTIONS.length * 2)) * 100);
+  const layerOf = fs => [1, 2, 3].find(n => !fs.filter(f => f.layer === n).every(f => f.sum >= 4)) || 4;
+  const layer = layerOf(faces);
+  const fixes = QUESTIONS.map((q, k) => ({ ...q, k: P + k, v: valueOf(P + k, answers[P + k]), layer: FACES[faceIdx(q.face)].layer }))
+    .filter(x => x.v != null && x.v < 2)
+    .sort((a, b) => a.layer - b.layer || a.v - b.v);
+  const fit = fitOf(answers);
+  const pick = id => { const k = PROFILE.findIndex(p => p.id === id); return answers[k] != null ? PROFILE[k].options[answers[k]] : null; };
 
-  const q = QUESTIONS[i];
-  const view = step === 'quiz' ? FACE_POS[faceIdx(q.face)] : 'front';
+  const q = ALL[i];
+  const answered = answers.filter(a => a != null).length;
+  const view = step === 'quiz' ? (q.type === 'score' ? FACE_POS[faceIdx(q.face)] : FACE_POS[i % 6]) : 'front';
+  const progress = step === 'result' ? 1 : answered / ALL.length;
 
   const start = () => { setStep('quiz'); setI(0); pushEvent('rubik_start', { mode: meeting ? 'reunion' : 'web' }); scrollToTool(); };
-  const answer = v => {
-    const next = answers.slice(); next[i] = v; setAnswers(next);
-    if (i < QUESTIONS.length - 1) setTimeout(() => setI(i + 1), meeting ? 0 : 260);
+  const answer = n => {
+    const next = answers.slice(); next[i] = n; setAnswers(next);
+    if (i < ALL.length - 1) setTimeout(() => setI(i + 1), meeting ? 0 : 260);
     else {
       setStep('result');
-      const done = scoreFaces(next);
-      const l = [1, 2, 3].find(n => !done.filter(f => f.layer === n).every(f => f.sum >= 4)) || 4;
-      pushEvent('rubik_complete', { rubik_layer: l, rubik_score: Math.round((next.reduce((a, b) => a + b, 0) / 36) * 100) });
+      pushEvent('rubik_complete', {
+        rubik_layer: layerOf(scoreFaces(next)), rubik_fit: fitOf(next),
+        rubik_rubro: PROFILE[0].options[next[0]], rubik_inversion: next[PROFILE.findIndex(p => p.id === 'inversion')],
+      }); // sin datos personales
       scrollToTool();
     }
   };
   const back = () => (i > 0 ? setI(i - 1) : setStep('intro'));
-  const restart = () => { setAnswers(Array(QUESTIONS.length).fill(null)); setNotes(Array(QUESTIONS.length).fill('')); setI(0); setStep('intro'); scrollToTool(); };
+  const restart = () => { setAnswers(Array(ALL.length).fill(null)); setNotes(Array(ALL.length).fill('')); setI(0); setStep('intro'); scrollToTool(); };
 
-  // Atajos de teclado: 1 Sí, 2 A medias, 3 No, flecha izquierda vuelve.
+  // Atajos de teclado: 1 a 9 eligen la opción, flecha izquierda vuelve.
   useEffect(() => {
     if (step !== 'quiz') return;
     const onKey = e => {
       if (/TEXTAREA|INPUT/.test(document.activeElement?.tagName)) return;
-      if (e.key === '1' || e.key === '2' || e.key === '3') answer(ANSWERS[Number(e.key) - 1].v);
+      const n = Number(e.key);
+      if (n >= 1 && n <= q.options.length) answer(n - 1);
       if (e.key === 'ArrowLeft') back();
     };
     addEventListener('keydown', onKey);
@@ -129,25 +153,23 @@ function Diagnostic() {
       if (!res.ok) throw new Error(String(res.status));
       try { localStorage.setItem('llm_lead', 'done'); } catch { /* modo privado */ }
       setUnlocked(true); setSub('idle');
-      pushEvent('generate_lead', { lead_source: 'metodo_rubik', location: 'rubik_resultado' }); // sin datos personales
+      pushEvent('generate_lead', { lead_source: 'metodo_rubik', location: 'rubik_resultado', rubik_fit: fit }); // sin datos personales
     } catch { setSub('error'); }
   };
 
   const L = LAYERS[Math.min(layer, 3) - 1];
-  const waText = `Hola, hice el Método Rubik: mi cubo está armado en ${total}% y estoy en la capa ${Math.min(layer, 3)}. Quiero revisarlo con ustedes.`;
+  const rubro = pick('rubro');
+  const waText = `Hola, hice el Método Rubik: mi cubo está armado en ${total}% y estoy en la capa ${Math.min(layer, 3)}.${rubro ? ` Mi rubro: ${rubro}.` : ''} Quiero revisarlo con ustedes.`;
   const waHref = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(waText)}`;
   const today = new Date().toLocaleDateString('es-AR', { day: 'numeric', month: 'long', year: 'numeric' });
+  const section = q && (q.type === 'score' ? FACES[faceIdx(q.face)].name : 'Tu negocio');
 
   return (
     <div className={`rk-tool rk-${step}`}>
       <div className="rk-stage">
-        <Cube faces={faces} view={view} spin={step !== 'quiz'} />
+        <Cube progress={progress} view={view} spin={step !== 'quiz'} />
         {step === 'quiz' && (
-          <ul className="rk-legend">
-            {faces.map(f => (
-              <li key={f.id} className={f.id === q.face ? 'is-on' : ''}><i style={{ background: f.color }} />{f.name}</li>
-            ))}
-          </ul>
+          <div className="rk-pieces"><b>{Math.round(progress * 100)}%</b> del cubo armado</div>
         )}
       </div>
 
@@ -155,8 +177,8 @@ function Diagnostic() {
         {step === 'intro' && (
           <div className="rk-intro">
             <h2>Armá tu <em>cubo</em></h2>
-            <p>Respondé con lo que pasa hoy en tu negocio, no con lo que te gustaría. Cada respuesta acomoda piezas del cubo.</p>
-            <ul className="rk-facts"><li><b>18</b> preguntas</li><li><b>5</b> minutos</li><li><b>0</b> datos para empezar</li></ul>
+            <p>Primero contanos de tu negocio, después cómo funciona hoy. Con cada respuesta se acomodan piezas del cubo.</p>
+            <ul className="rk-facts"><li><b>{ALL.length}</b> preguntas</li><li><b>7</b> minutos</li><li><b>0</b> datos para empezar</li></ul>
             {meeting && (
               <label className="rk-field">Negocio
                 <input value={business} onChange={e => setBusiness(e.target.value)} placeholder="Nombre del negocio" />
@@ -169,15 +191,15 @@ function Diagnostic() {
         {step === 'quiz' && (
           <div className="rk-quiz" key={i}>
             <div className="rk-progress">
-              <span>{FACES[faceIdx(q.face)].name}</span>
-              <span>{i + 1} / {QUESTIONS.length}</span>
-              <div className="rk-bar"><em style={{ width: `${((i) / QUESTIONS.length) * 100}%` }} /></div>
+              <span>{section}</span>
+              <span>{i + 1} / {ALL.length}</span>
+              <div className="rk-bar"><em style={{ width: `${(i / ALL.length) * 100}%` }} /></div>
             </div>
             <h3>{q.q}</h3>
-            <div className="rk-answers">
-              {ANSWERS.map((a, n) => (
-                <button type="button" key={a.v} className={answers[i] === a.v ? 'is-on' : ''} onClick={() => answer(a.v)}>
-                  <kbd>{n + 1}</kbd>{a.label}
+            <div className={`rk-answers${q.options.length > 3 ? ' is-list' : ''}`}>
+              {q.options.map((label, n) => (
+                <button type="button" key={label} className={answers[i] === n ? 'is-on' : ''} onClick={() => answer(n)}>
+                  <kbd>{n + 1}</kbd>{label}
                 </button>
               ))}
             </div>
@@ -191,6 +213,10 @@ function Diagnostic() {
 
         {step === 'result' && (
           <div className="rk-result">
+            <div className="rk-print-head">
+              <img src="/imagenes/logo-icon.png" alt="" width="28" height="28" />
+              <div><b>Método Rubik · {business || 'Diagnóstico'}</b><span>La Liga de Marketers · {today}</span></div>
+            </div>
             <div className="rk-score">
               <b>{total}<small>%</small></b>
               <div>
@@ -207,23 +233,30 @@ function Diagnostic() {
               ))}
             </ul>
 
+            {meeting && (
+              <div className="rk-profile">
+                <h3>Perfil del negocio <span className={`rk-fit is-${fit.toLowerCase()}`}>Potencial {fit.toLowerCase()}</span></h3>
+                <dl>{PROFILE.map((p, k) => answers[k] != null && <div key={p.id}><dt>{p.q}</dt><dd>{p.options[answers[k]]}</dd></div>)}</dl>
+              </div>
+            )}
+
             {!unlocked ? (
               <form className="rk-gate" onSubmit={unlock} noValidate>
-                <h3>Tu plan: {fixes.length} {fixes.length === 1 ? 'pieza' : 'piezas'} para acomodar</h3>
-                <p>Te mostramos qué resolver primero, en orden, y podés guardarlo en PDF.</p>
+                <h3>Te regalamos tu mapa de pasos</h3>
+                <p>Dejanos tus datos y te mostramos las {fixes.length} piezas a acomodar en orden de prioridad: qué hacer primero, qué después y por qué fase conviene arrancar. Lo podés guardar en PDF.</p>
                 <div className="rk-gate-row">
                   <input name="name" placeholder="Tu nombre" autoComplete="given-name" aria-label="Tu nombre" />
                   <input name="email" type="email" placeholder="Tu email" autoComplete="email" aria-label="Tu email" required />
                   <input name="website" tabIndex={-1} autoComplete="off" className="rk-hp" aria-hidden="true" />
-                  <button className="bx-btn" disabled={sub === 'sending'}>{sub === 'sending' ? 'Enviando…' : 'Ver mi plan'}</button>
+                  <button className="bx-btn" disabled={sub === 'sending'}>{sub === 'sending' ? 'Enviando…' : 'Quiero mi mapa de pasos'} <Icon name="arrow" size={18} /></button>
                 </div>
                 {sub === 'invalid' && <p className="rk-err">Revisá el email.</p>}
                 {sub === 'error' && <p className="rk-err">No pudimos guardarlo. Probá de nuevo en un minuto.</p>}
               </form>
             ) : (
               <div className="rk-plan">
-                <h3>{fixes.length ? 'Por dónde empezar' : 'No encontramos piezas fuera de lugar'}</h3>
-                {layer <= 3 && <p>Te conviene arrancar por la <a href={`${SERVICES_PATH}#planes`}>{L.phase}</a>.</p>}
+                <h3>{fixes.length ? 'Tu mapa de pasos' : 'No encontramos piezas fuera de lugar'}</h3>
+                {layer <= 3 && <p>Te conviene arrancar por la <a href={`${SERVICES_PATH}#planes`}>{L.phase}</a>. Resolvé estos pasos en orden:</p>}
                 <ol>
                   {fixes.map(x => (
                     <li key={x.k}>
@@ -243,15 +276,10 @@ function Diagnostic() {
               <button type="button" className="rk-ghost" onClick={restart}>Volver a empezar</button>
             </div>
 
-            {/* Solo para imprimir: encabezado y notas de todas las preguntas en modo reunión */}
-            <div className="rk-print-head">
-              <img src="/imagenes/logo-icon.png" alt="" width="28" height="28" />
-              <div><b>Método Rubik · {business || 'Diagnóstico'}</b><span>La Liga de Marketers · {today}</span></div>
-            </div>
             {meeting && notes.some(Boolean) && (
               <div className="rk-print-notes">
                 <h3>Notas de la reunión</h3>
-                {QUESTIONS.map((qq, k) => notes[k] && <p key={k}><b>{qq.q}</b>{notes[k]}</p>)}
+                {ALL.map((qq, k) => notes[k] && <p key={k}><b>{qq.q}</b>{notes[k]}</p>)}
               </div>
             )}
           </div>

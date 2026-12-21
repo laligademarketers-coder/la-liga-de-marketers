@@ -27,7 +27,7 @@ export const HOME = {
     ],
     cta: {
       title: 'Diagnosticá tu negocio con el Método Rubik',
-      text: 'En 5 minutos ves en qué capa estás y qué conviene resolver primero.',
+      text: 'En 7 minutos ves en qué capa estás y qué conviene resolver primero.',
       button: 'Hacer el diagnóstico',
     },
   },

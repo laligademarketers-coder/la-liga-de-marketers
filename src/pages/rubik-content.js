@@ -4,9 +4,9 @@
 
 export const RUBIK = {
   seoTitle: 'Diagnóstico de marketing gratis: el Método Rubik',
-  description: 'Diagnosticá tu negocio en 5 minutos con el Método Rubik de La Liga de Marketers: 18 preguntas para ver en qué capa estás y qué conviene resolver primero antes de invertir en publicidad.',
+  description: 'Diagnosticá tu negocio en 7 minutos con el Método Rubik de La Liga de Marketers: 27 preguntas para ver en qué capa estás y qué conviene resolver primero antes de invertir en publicidad.',
   h1: ['El Método ', 'Rubik'],
-  lead: 'Un diagnóstico de 5 minutos para ver en qué capa está tu negocio y qué conviene resolver primero.',
+  lead: 'Un diagnóstico de 7 minutos para ver en qué capa está tu negocio y qué conviene resolver primero.',
   layersTitle: ['Se arma ', 'por capas'],
   layersText: 'Nadie arma un cubo de una vez: primero la base, después el medio, al final la cara de arriba. Con un negocio pasa lo mismo: si la base no está, la publicidad se pierde.',
 };
@@ -58,4 +58,18 @@ export const QUESTIONS = [
   { face: 'marca', q: '¿Publicás en redes al menos una vez por semana?', fix: 'Publicá una vez por semana, con un día fijo, antes de pensar en más frecuencia.' },
   { face: 'marca', q: '¿Tu contenido responde dudas de tus clientes o muestra resultados reales?', fix: 'Convertí cada pregunta frecuente en un posteo o un video corto.' },
   { face: 'marca', q: '¿Tus clientes te recomiendan o te dejan reseñas sin que se lo pidas?', fix: 'Pedí la reseña en el momento en que el cliente te agradece, con el enlace directo.' },
+];
+
+// Primero, el negocio: no suma puntaje, sirve para entender el contexto y segmentar (potencial de cliente).
+// fit: cuánto suma cada opción al potencial (solo se ve en modo reunión y en analítica, nunca al visitante).
+export const PROFILE = [
+  { id: 'rubro', q: '¿De qué rubro es tu negocio?', options: ['Salud u odontología', 'Servicios profesionales', 'Comercio o tienda', 'Gastronomía', 'Educación', 'Industria o venta a empresas', 'Otro'] },
+  { id: 'canal', q: '¿Dónde vendés?', options: ['Solo presencial', 'Solo online', 'Presencial y online'] },
+  { id: 'antiguedad', q: '¿Hace cuánto existe tu negocio?', options: ['Menos de 1 año', '1 a 3 años', '3 a 10 años', 'Más de 10 años'], fit: [0, 1, 2, 2] },
+  { id: 'equipo', q: '¿Cuántas personas trabajan en el negocio?', options: ['Solo yo', '2 a 5', '6 a 20', 'Más de 20'], fit: [0, 1, 2, 2] },
+  { id: 'facturacion', q: '¿Cuánto factura tu negocio por mes, aproximadamente?', options: ['Menos de $3 millones', '$3 a $10 millones', '$10 a $30 millones', 'Más de $30 millones', 'Prefiero no decirlo'], fit: [0, 1, 2, 3, 1] },
+  { id: 'ticket', q: '¿Cuánto vale tu venta promedio?', options: ['Menos de $50.000', '$50.000 a $300.000', '$300.000 a $1 millón', 'Más de $1 millón'], fit: [0, 1, 2, 2] },
+  { id: 'inversion', q: '¿Cuánto podrías invertir por mes en marketing, sumando la publicidad?', options: ['Nada por ahora', 'Hasta $300.000', '$300.000 a $800.000', '$800.000 a $2 millones', 'Más de $2 millones'], fit: [0, 1, 2, 3, 3] },
+  { id: 'objetivo', q: '¿Qué es lo que más necesitás hoy?', options: ['Más clientes', 'Clientes que paguen más', 'Ordenar lo que ya tengo', 'Lanzar algo nuevo'] },
+  { id: 'cuando', q: '¿Cuándo querés empezar a resolverlo?', options: ['Este mes', 'En 1 a 3 meses', 'Solo estoy averiguando'], fit: [2, 1, 0] },
 ];
