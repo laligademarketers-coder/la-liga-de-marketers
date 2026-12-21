@@ -4,7 +4,7 @@ export const SERVICES_PATH = '/servicios';
 
 export const SERVICES = {
   seoTitle: 'Servicios de marketing digital en Córdoba',
-  description: 'Publicidad en Google y Meta, webs y tiendas online, CRM y WhatsApp, email marketing y medición de punta a punta. Servicios de marketing digital para negocios en Córdoba, en 3 fases. Diagnóstico sin costo.',
+  description: 'Google Ads, Meta Ads, webs, tiendas online, CRM, WhatsApp y email marketing para negocios en Córdoba, medidos de punta a punta. Diagnóstico sin costo.',
   h1: ['Marketing de crecimiento que trae ', 'clientes potenciales'],
   lead: 'Publicidad, web, atención y datos conectados en un mismo sistema, para que cada peso invertido se convierta en clientes que podés medir.',
   pillars: [
