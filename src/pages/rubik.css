@@ -162,3 +162,25 @@
 .rk-profile dd{margin:2px 0 0;font-size:14px;color:#eee}
 @media (max-width:900px){.rk-answers.is-list,.rk-profile dl,.rk-gate-row{grid-template-columns:1fr}}
 @media print{.rk-profile{border:1px solid #ddd !important;background:none !important;break-inside:avoid}.rk-fit{border:1px solid #999}}
+
+/* v3: números con la tipografía de la marca y pasos del armado */
+.rk-score > b,.rk-facts b,.rk-faces span b,.rk-progress span:nth-child(2){font-family:var(--display);font-weight:800;letter-spacing:-.04em}
+.rk-score > b{font-size:clamp(64px,7vw,96px);letter-spacing:-.06em}
+.rk-facts b{font-size:22px}
+.rk-faces span b{font-size:13px;letter-spacing:0;color:#ddd}
+.rk-progress span:nth-child(2){font-size:13px;letter-spacing:0;color:#fff}
+.rk-answers kbd{font-family:var(--display);font-weight:800}
+.rk-plan li::marker{font-family:var(--display);font-weight:800}
+.rk-pieces{display:grid;justify-items:center;gap:6px;text-align:center}
+.rk-pieces span{font-size:12px;color:var(--bx-muted)}
+.rk-pieces b{font:800 17px var(--display);letter-spacing:-.02em;color:#fff;margin:0}
+.rk-steps{display:flex;gap:6px;margin-top:6px}
+.rk-steps i{width:22px;height:5px;border-radius:99px;background:rgba(255,255,255,.12);transition:background .4s}
+.rk-steps i.is-done{background:var(--bx-vt)}
+.rk-steps i.is-on{background:linear-gradient(90deg,var(--bx-vt),rgba(255,255,255,.12))}
+.rk-cube-in{transition:transform 1s cubic-bezier(.25,.8,.25,1)}
+/* Siempre muestra tres caras (nunca queda una de frente sola) y compatibilidad con Safari */
+.rk-cube-in{-webkit-transform-style:preserve-3d}
+.rk-face{-webkit-backface-visibility:hidden}
+.rk-cube.is-spin .rk-cube-in,.rk-cube.is-solved .rk-cube-in{animation:rk-rock 6s ease-in-out infinite alternate}
+@keyframes rk-rock{from{transform:rotateX(-24deg) rotateY(-28deg)}to{transform:rotateX(-30deg) rotateY(-62deg)}}

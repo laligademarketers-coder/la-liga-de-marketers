@@ -18,8 +18,6 @@ import { watchTheme } from '../shared/theme';
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const FACE_POS = ['front', 'right', 'top', 'left', 'back', 'bottom']; // dónde va cada cara en el cubo 3D
-const VIEW = { front: [-18, -28], right: [-18, -62], top: [-62, -28], left: [-18, 62], back: [-18, 152], bottom: [58, -28] };
-const ORDER = [0, 8, 2, 6, 1, 7, 3, 5]; // orden en que se acomodan las piezas de cada cara
 const faceIdx = id => FACES.findIndex(f => f.id === id);
 
 // Todas las preguntas en orden: primero el negocio (sin puntaje), después las 6 caras.
@@ -47,14 +45,33 @@ function fitOf(answers) {
   return pts >= 9 && budget >= 2 ? 'Alto' : pts >= 5 && budget >= 1 ? 'Medio' : 'Bajo';
 }
 
-// Orden en que se arma el cubo: una pieza de cada cara por vuelta, así todas las caras avanzan juntas.
-const PIECES = ORDER.flatMap(k => FACES.map((_, f) => ({ f, k })));
+// Patrón real de armado (método por capas): primero la cara de arriba y su fila, después la capa del medio,
+// al final la cara de abajo y la última fila. Caras: 0 frente, 1 derecha, 2 arriba, 3 izquierda, 4 atrás, 5 abajo.
+const SIDES = [0, 1, 3, 4];
+const TOP = 2, BOTTOM = 5;
+const STAGES = [
+  { name: 'La cruz de arriba', pieces: [...[1, 3, 5, 7].map(k => [TOP, k]), ...SIDES.map(f => [f, 1])] },
+  { name: 'La primera capa', pieces: [...[0, 2, 6, 8].map(k => [TOP, k]), ...SIDES.flatMap(f => [[f, 0], [f, 2]])] },
+  { name: 'La capa del medio', pieces: SIDES.flatMap(f => [[f, 3], [f, 5]]) },
+  { name: 'La cruz de abajo', pieces: [1, 3, 5, 7].map(k => [BOTTOM, k]) },
+  { name: 'Las esquinas de abajo', pieces: [0, 2, 6, 8].map(k => [BOTTOM, k]) },
+  { name: 'La última capa', pieces: SIDES.flatMap(f => [[f, 6], [f, 8]]) },
+  { name: 'El último giro', pieces: SIDES.map(f => [f, 7]) },
+];
+const PIECES = STAGES.flatMap((st, n) => st.pieces.map(([f, k]) => ({ f, k, n })));
+const stageAt = progress => {
+  const placed = Math.round(progress * PIECES.length);
+  return placed >= PIECES.length ? STAGES.length : PIECES[placed].n;
+};
 
-/** Cubo 3D en CSS: con cada respuesta se acomodan piezas, hasta quedar armado al final. */
-function Cube({ progress, view, spin }) {
-  const [rx, ry] = VIEW[view] || VIEW.front;
+/** Cubo 3D en CSS: con cada respuesta se acomodan piezas siguiendo el armado real, hasta quedar armado. */
+function Cube({ progress, turn = 0, spin }) {
   const placed = Math.round(progress * PIECES.length);
   const ok = new Set(PIECES.slice(0, placed).map(p => `${p.f}-${p.k}`));
+  const stage = stageAt(progress);
+  // Mira desde arriba mientras arma las primeras capas y desde abajo para la última; gira un cuarto por respuesta.
+  const rx = stage >= 3 ? 26 : -26;
+  const ry = -35 - turn * 90;
   return (
     <div className={`rk-cube${spin ? ' is-spin' : ''}${progress >= 1 ? ' is-solved' : ''}`} aria-hidden="true">
       <div className="rk-cube-in" style={spin ? undefined : { transform: `rotateX(${rx}deg) rotateY(${ry}deg)` }}>
@@ -107,7 +124,6 @@ function Diagnostic() {
 
   const q = ALL[i];
   const answered = answers.filter(a => a != null).length;
-  const view = step === 'quiz' ? (q.type === 'score' ? FACE_POS[faceIdx(q.face)] : FACE_POS[i % 6]) : 'front';
   const progress = step === 'result' ? 1 : answered / ALL.length;
 
   const start = () => { setStep('quiz'); setI(0); pushEvent('rubik_start', { mode: meeting ? 'reunion' : 'web' }); scrollToTool(); };
@@ -167,9 +183,13 @@ function Diagnostic() {
   return (
     <div className={`rk-tool rk-${step}`}>
       <div className="rk-stage">
-        <Cube progress={progress} view={view} spin={step !== 'quiz'} />
+        <Cube progress={progress} turn={answered} spin={step !== 'quiz'} />
         {step === 'quiz' && (
-          <div className="rk-pieces"><b>{Math.round(progress * 100)}%</b> del cubo armado</div>
+          <div className="rk-pieces">
+            <span>Paso {Math.min(stageAt(progress) + 1, STAGES.length)} de {STAGES.length}</span>
+            <b>{STAGES[Math.min(stageAt(progress), STAGES.length - 1)].name}</b>
+            <div className="rk-steps">{STAGES.map((st, n) => <i key={n} className={n < stageAt(progress) ? 'is-done' : n === stageAt(progress) ? 'is-on' : ''} />)}</div>
+          </div>
         )}
       </div>
 
@@ -220,8 +240,8 @@ function Diagnostic() {
             <div className="rk-score">
               <b>{total}<small>%</small></b>
               <div>
-                <h2>{layer > 3 ? 'Tu cubo está armado' : `Estás en la capa ${layer}`}</h2>
-                <p>{layer > 3 ? 'Las tres capas están en orden: es momento de sumar inversión y canales.' : `${L.name}: ${L.text.charAt(0).toLowerCase()}${L.text.slice(1)}`}</p>
+                <h2>{layer > 3 ? 'Tus tres capas están en orden' : `Estás en la capa ${layer}`}</h2>
+                <p>{layer > 3 ? 'Es momento de sumar inversión y canales para crecer.' : `${L.name}: ${L.text.charAt(0).toLowerCase()}${L.text.slice(1)}`}</p>
               </div>
             </div>
             <ul className="rk-faces">
