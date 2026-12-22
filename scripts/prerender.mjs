@@ -44,12 +44,11 @@ for (const page of PAGES) {
   console.log(`prerender: ${page.path} → ${path.relative(dist, out)}`);
 }
 
-const today = new Date().toISOString().slice(0, 10);
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${PAGES.filter(p => !p.noindex).map(p => `  <url>
     <loc>${SITE_URL}${p.path === '/' ? '/' : p.path}</loc>
-    <lastmod>${today}</lastmod>
+    <lastmod>${p.updated}</lastmod>
     <priority>${p.priority}</priority>
   </url>`).join('\n')}
 </urlset>

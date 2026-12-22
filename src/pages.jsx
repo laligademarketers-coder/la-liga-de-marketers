@@ -14,19 +14,29 @@ import { RUBIK } from './pages/rubik-content';
 import { SITE_URL, AGENCY_PATH, DENTAL_PATH, RUBIK_PATH } from './shared/phases';
 
 const ORG_ID = `${SITE_URL}/#empresa`;
+const CITY = { '@type': 'City', name: 'Córdoba', containedInPlace: { '@type': 'Country', name: 'Argentina' } };
+const questions = faqs => faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } }));
 
-export const PAGES = [
+// Una palabra clave principal por página, para que no compitan entre ellas:
+//   /                                       agencia de marketing Córdoba (y la marca)
+//   /agencia-de-marketing-digital-cordoba   agencia de marketing digital Córdoba
+//   /servicios                              servicios de marketing digital, precios
+//   /marketing-odontologico-cordoba         marketing odontológico, marketing para odontólogos
+//   /metodo-rubik                           diagnóstico de marketing digital
+// `updated`: fecha del último cambio de contenido de la página (va al sitemap). Actualizarla al editar.
+const BASE_PAGES = [
   {
     path: '/',
     render: () => <HomePage />,
-    title: `${HOME.seoTitle} | La Liga de Marketers`,
+    title: `La Liga de Marketers | ${HOME.seoTitle}`,
     description: HOME.description,
     priority: '1.0',
+    updated: '2026-12-22',
     schema: [
       {
         '@type': 'FAQPage',
         '@id': `${SITE_URL}/#faq`,
-        mainEntity: HOME.faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+        mainEntity: questions(HOME.faqs),
       },
     ],
   },
@@ -37,8 +47,9 @@ export const PAGES = [
     title: 'Marketing odontológico en Córdoba | La Liga de Marketers',
     image: '/imagenes/compartir-clinicas-dentales.jpg',
     imageAlt: 'Marketing odontológico en Córdoba: más pacientes particulares para tu clínica',
-    description: 'Marketing para clínicas dentales en Córdoba: más pacientes particulares con Google Ads, Meta Ads, web y WhatsApp. Diagnóstico de tu clínica sin costo.',
+    description: 'Marketing para odontólogos y clínicas dentales en Córdoba: más pacientes particulares con Google Ads, Meta Ads y WhatsApp. Diagnóstico sin costo.',
     priority: '0.9',
+    updated: '2026-12-22',
     schema: [
       {
         '@type': 'Service',
@@ -47,13 +58,13 @@ export const PAGES = [
         serviceType: 'Marketing para clínicas dentales',
         url: SITE_URL + DENTAL_PATH,
         provider: { '@id': ORG_ID },
-        areaServed: { '@type': 'City', name: 'Córdoba' },
+        areaServed: CITY,
         audience: { '@type': 'BusinessAudience', name: 'Clínicas y consultorios dentales' },
       },
       {
         '@type': 'FAQPage',
         '@id': `${SITE_URL}${DENTAL_PATH}#faq`,
-        mainEntity: DENTAL_FAQS.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+        mainEntity: questions(DENTAL_FAQS),
       },
       {
         '@type': 'BreadcrumbList',
@@ -71,6 +82,7 @@ export const PAGES = [
     title: `${AGENCY.seoTitle} | La Liga de Marketers`,
     description: AGENCY.description,
     priority: '0.9',
+    updated: '2026-12-22',
     schema: [
       {
         '@type': 'Service',
@@ -80,13 +92,13 @@ export const PAGES = [
         description: AGENCY.description,
         url: SITE_URL + AGENCY_PATH,
         provider: { '@id': ORG_ID },
-        areaServed: { '@type': 'City', name: 'Córdoba' },
+        areaServed: CITY,
         audience: { '@type': 'BusinessAudience', name: 'Pymes, comercios y profesionales' },
       },
       {
         '@type': 'FAQPage',
         '@id': `${SITE_URL}${AGENCY_PATH}#faq`,
-        mainEntity: AGENCY.faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+        mainEntity: questions(AGENCY.faqs),
       },
       {
         '@type': 'BreadcrumbList',
@@ -104,11 +116,12 @@ export const PAGES = [
     title: `${SERVICES.seoTitle} | La Liga de Marketers`,
     description: SERVICES.description,
     priority: '0.9',
+    updated: '2026-12-22',
     schema: [
       {
         '@type': 'FAQPage',
         '@id': `${SITE_URL}${SERVICES_PATH}#faq`,
-        mainEntity: SERVICES_FAQS.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+        mainEntity: questions(SERVICES_FAQS),
       },
       {
         '@type': 'ItemList',
@@ -116,8 +129,22 @@ export const PAGES = [
         name: 'Servicios de marketing digital',
         itemListElement: SERVICES.catalog.items.map((x, i) => ({
           '@type': 'ListItem', position: i + 1,
-          item: { '@type': 'Service', name: x.title, description: x.text, provider: { '@id': ORG_ID }, areaServed: { '@type': 'City', name: 'Córdoba' } },
+          item: { '@type': 'Service', name: x.title, description: x.text, provider: { '@id': ORG_ID }, areaServed: CITY },
         })),
+      },
+      {
+        // las 3 fases con su precio (los mismos que se ven en la página)
+        '@type': 'OfferCatalog',
+        '@id': `${SITE_URL}${SERVICES_PATH}#precios`,
+        name: 'Planes de marketing digital',
+        itemListElement: SERVICES.plans.items.map(p => {
+          const price = Number(p.price.replace(/\D/g, ''));
+          return {
+            '@type': 'Offer', name: p.title, price, priceCurrency: 'ARS', offeredBy: { '@id': ORG_ID },
+            priceSpecification: { '@type': 'UnitPriceSpecification', price, priceCurrency: 'ARS', unitCode: 'MON', unitText: 'mes' },
+            itemOffered: { '@type': 'Service', name: p.title, description: p.text, provider: { '@id': ORG_ID }, areaServed: CITY },
+          };
+        }),
       },
       {
         '@type': 'BreadcrumbList',
@@ -129,7 +156,7 @@ export const PAGES = [
     ],
   },
   {
-    // el diagnóstico interactivo: 18 preguntas, cubo 3D y plan por capas
+    // el diagnóstico interactivo: 28 preguntas, cubo 3D y plan por capas
     path: RUBIK_PATH,
     render: () => <RubikPage />,
     title: `${RUBIK.seoTitle} | Método Rubik`,
@@ -137,7 +164,20 @@ export const PAGES = [
     image: '/imagenes/compartir-metodo-rubik.jpg',
     imageAlt: 'Método Rubik: ¿en qué capa está hoy tu negocio?',
     priority: '0.8',
+    updated: '2026-12-22',
     schema: [
+      {
+        '@type': 'WebApplication',
+        '@id': `${SITE_URL}${RUBIK_PATH}#diagnostico`,
+        name: 'Método Rubik',
+        description: RUBIK.description,
+        url: SITE_URL + RUBIK_PATH,
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Web',
+        inLanguage: 'es-AR',
+        provider: { '@id': ORG_ID },
+        offers: { '@type': 'Offer', price: 0, priceCurrency: 'ARS' },
+      },
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
@@ -148,6 +188,34 @@ export const PAGES = [
     ],
   },
 ];
+
+// Cada página se presenta a sí misma y se conecta con el sitio, la empresa y su tema principal.
+export const PAGES = BASE_PAGES.map(page => {
+  const url = SITE_URL + page.path;
+  const crumbs = page.schema.find(n => n['@type'] === 'BreadcrumbList');
+  const main = page.schema.find(n => ['Service', 'OfferCatalog', 'WebApplication'].includes(n['@type']));
+  if (crumbs) crumbs['@id'] = `${url}#ruta`;
+  return {
+    ...page,
+    schema: [
+      {
+        '@type': 'WebPage',
+        '@id': `${url}#pagina`,
+        url,
+        name: page.title,
+        description: page.description,
+        inLanguage: 'es-AR',
+        dateModified: page.updated,
+        isPartOf: { '@id': `${SITE_URL}/#web` },
+        about: { '@id': ORG_ID },
+        primaryImageOfPage: SITE_URL + (page.image || '/imagenes/compartir-general.jpg'),
+        ...(crumbs && { breadcrumb: { '@id': crumbs['@id'] } }),
+        ...(main && { mainEntity: { '@id': main['@id'] } }),
+      },
+      ...page.schema,
+    ],
+  };
+});
 
 export const normalizePath = path => (path.replace(/\/+$/, '') || '/');
 export const findPage = path => PAGES.find(p => p.path === normalizePath(path));

@@ -3,10 +3,10 @@
 // 6 caras (dimensiones del negocio), 3 preguntas por cara. Respuestas: Sí = 2, A medias = 1, No = 0.
 
 export const RUBIK = {
-  seoTitle: 'Diagnóstico de marketing gratis',
-  description: 'Diagnóstico de marketing gratis: 28 preguntas y 7 minutos para ver en qué capa está tu negocio y qué resolver primero, antes de invertir en publicidad.',
+  seoTitle: 'Diagnóstico de marketing digital gratis',
+  description: 'Diagnóstico de marketing digital gratis y online: en 7 minutos ves qué frena a tu negocio y qué resolver primero, antes de invertir en publicidad.',
   h1: ['El Método ', 'Rubik'],
-  lead: 'Un diagnóstico de 7 minutos para ver en qué capa está tu negocio y qué conviene resolver primero.',
+  lead: 'Un diagnóstico de marketing gratis, de 7 minutos, para ver en qué capa está tu negocio y qué conviene resolver primero.',
   layersTitle: ['Se arma ', 'por capas'],
   layersText: 'Nadie arma un cubo de una vez: primero la base, después el medio, al final la cara de arriba. Con un negocio pasa lo mismo: si la base no está, la publicidad se pierde.',
 };

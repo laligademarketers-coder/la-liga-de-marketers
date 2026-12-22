@@ -2,8 +2,8 @@
 // Para editar textos, tocar solo este archivo.
 
 export const HOME = {
-  seoTitle: 'Más clientes para tu negocio en Córdoba',
-  description: 'Encontramos qué frena a tu negocio y lo resolvemos: más clientes, más ventas y cada peso medido. Somos Lucas y Mariel, de Córdoba. Diagnóstico sin costo.',
+  seoTitle: 'Agencia de marketing en Córdoba',
+  description: 'Agencia de marketing en Córdoba, Argentina. Encontramos qué frena a tu negocio y lo resolvemos para que tengas más clientes. Diagnóstico sin costo.',
   h1: ['Más clientes cada mes, ', 'sin gastar de más'],
   lead: 'Somos una agencia de marketing de Córdoba. Primero diagnosticamos dónde se pierden tus clientes. Después invertimos por fases, de lo más barato a lo más caro, y medimos cuánto te costó cada cliente.',
   // cada dolor, en palabras del cliente, y cómo lo resolvemos
