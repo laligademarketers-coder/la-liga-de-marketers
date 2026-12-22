@@ -25,7 +25,9 @@ export function initPageMotion(root) {
       y: 46, opacity: 0, duration: 0.9, ease: 'expo.out',
       scrollTrigger: { trigger: el, start: 'top 88%' },
     }));
-    gsap.utils.toArray('.rv-stagger').forEach(group => gsap.from(group.children, {
+    // el título y la bajada del hero no se ocultan: son lo primero que se lee y Google mide cuánto tardan en verse
+    const inHero = el => el.matches('.bx-hero h1, .bx-hero .lead');
+    gsap.utils.toArray('.rv-stagger').forEach(group => gsap.from([...group.children].filter(el => !inHero(el)), {
       y: 40, opacity: 0, duration: 0.8, stagger: 0.09, ease: 'expo.out', clearProps: 'transform',
       scrollTrigger: { trigger: group, start: 'top 85%' },
     }));

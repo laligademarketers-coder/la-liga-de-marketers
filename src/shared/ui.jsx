@@ -116,7 +116,7 @@ export function SiteFooter({ popup = true }) {
       <footer className="site-footer t-dark">
         <div className="sf-top">
           <div className="sf-brand">
-            <a className="brand" href="/"><img src="/imagenes/logo-icon.png" alt="" width="30" height="30" /><span>La Liga de Marketers</span></a>
+            <a className="brand" href="/" aria-label="La Liga de Marketers, inicio"><img src="/imagenes/logo-icon.png" alt="" width="30" height="30" /><span>La Liga de Marketers</span></a>
             <p>Agencia de marketing de crecimiento en Córdoba, Argentina. Primero el diagnóstico, después la inversión.</p>
             <WaLink location="footer_cta" business className="btn-wa">Pedir diagnóstico sin costo</WaLink>
           </div>

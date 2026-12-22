@@ -4,6 +4,7 @@ import React from 'react';
 import HomePage from './pages/HomePage';
 import DentalPage from './pages/DentalPage';
 import { HOME } from './pages/home-content';
+import { DENTAL_FAQS } from './pages/dental-content';
 import AgencyPage from './pages/AgencyPage';
 import { AGENCY } from './pages/agency-content';
 import ServicesPage from './pages/ServicesPage';
@@ -36,7 +37,7 @@ export const PAGES = [
     title: 'Marketing odontológico en Córdoba | La Liga de Marketers',
     image: '/imagenes/compartir-clinicas-dentales.jpg',
     imageAlt: 'Marketing odontológico en Córdoba: más pacientes particulares para tu clínica',
-    description: 'Marketing para clínicas y consultorios dentales en Córdoba, en 3 fases: preparamos tu clínica, instalamos el sistema de captación de pacientes y fortalecemos tus redes. Diagnóstico de tu clínica sin costo.',
+    description: 'Marketing para clínicas dentales en Córdoba: más pacientes particulares con Google Ads, Meta Ads, web y WhatsApp. Diagnóstico de tu clínica sin costo.',
     priority: '0.9',
     schema: [
       {
@@ -48,6 +49,11 @@ export const PAGES = [
         provider: { '@id': ORG_ID },
         areaServed: { '@type': 'City', name: 'Córdoba' },
         audience: { '@type': 'BusinessAudience', name: 'Clínicas y consultorios dentales' },
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${SITE_URL}${DENTAL_PATH}#faq`,
+        mainEntity: DENTAL_FAQS.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
       },
       {
         '@type': 'BreadcrumbList',
@@ -121,7 +127,7 @@ export const PAGES = [
     // el diagnóstico interactivo: 18 preguntas, cubo 3D y plan por capas
     path: RUBIK_PATH,
     render: () => <RubikPage />,
-    title: `${RUBIK.seoTitle} | La Liga de Marketers`,
+    title: `${RUBIK.seoTitle} | Método Rubik`,
     description: RUBIK.description,
     image: '/imagenes/compartir-metodo-rubik.jpg',
     imageAlt: 'Método Rubik: ¿en qué capa está hoy tu negocio?',

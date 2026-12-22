@@ -145,15 +145,32 @@ export const CASE_COSTS = [
 const MeshGradient = React.lazy(() => import('@paper-design/shaders-react').then(m => ({ default: m.MeshGradient })));
 const SHADER_COLORS = ['#111111', '#6A2696', '#2a0f3d', '#8a45b8', '#111111'];
 
+/** true desde que el elemento está por entrar en pantalla. */
+function useNear(ref, margin) {
+  const [near, setNear] = React.useState(false);
+  React.useEffect(() => {
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setNear(true); io.disconnect(); } }, { rootMargin: margin });
+    io.observe(ref.current);
+    return () => io.disconnect();
+  }, []);
+  return near;
+}
+
 export function ShaderBg({ intensity = 1 }) {
+  const box = React.useRef(null);
+  const near = useNear(box, '200px');
   const [on, setOn] = React.useState(false);
   const [still, setStill] = React.useState(false);
   React.useEffect(() => {
-    setStill(matchMedia('(prefers-reduced-motion: reduce)').matches);
-    setOn(true);
-  }, []);
+    if (!near) return;
+    // en el celular el fondo queda quieto: animarlo gasta batería y demora la página
+    setStill(matchMedia('(prefers-reduced-motion: reduce), (max-width: 760px)').matches);
+    // espera a que la página termine de cargar
+    const t = setTimeout(() => setOn(true), 600);
+    return () => clearTimeout(t);
+  }, [near]);
   return (
-    <div className="bx-shader" aria-hidden="true" style={{ '--bx-shader-o': intensity }}>
+    <div ref={box} className="bx-shader" aria-hidden="true" style={{ '--bx-shader-o': intensity }}>
       {on && (
         <React.Suspense fallback={null}>
           <MeshGradient colors={SHADER_COLORS} distortion={0.8} swirl={0.6} speed={still ? 0 : 0.18} style={{ width: '100%', height: '100%' }} />
@@ -167,14 +184,19 @@ export function ShaderBg({ intensity = 1 }) {
 export const Lines = () => <div className="bx-lines" aria-hidden="true" />;
 
 // ─── Fotos reales con espacio reservado mientras no estén cargadas ───
+/** Video que recién se descarga cuando está por entrar en pantalla (hasta entonces se ve la portada). */
+function LazyVideo({ photo, className }) {
+  const ref = React.useRef(null);
+  const near = useNear(ref, '300px');
+  return (
+    <video ref={ref} className={`bx-photo ${className}`} src={near ? `/imagenes/videos/${photo.video}` : undefined} poster={`/imagenes/videos/${photo.file}`}
+      autoPlay muted loop playsInline preload="none" aria-label={photo.alt}
+      style={photo.position ? { objectPosition: photo.position } : undefined} />
+  );
+}
+
 export function Photo({ photo, className = '' }) {
-  if (photo.ready && photo.video) {
-    return (
-      <video className={`bx-photo ${className}`} src={`/imagenes/videos/${photo.video}`} poster={`/imagenes/videos/${photo.file}`}
-        autoPlay muted loop playsInline preload="metadata" aria-label={photo.alt}
-        style={photo.position ? { objectPosition: photo.position } : undefined} />
-    );
-  }
+  if (photo.ready && photo.video) return <LazyVideo photo={photo} className={className} />;
   if (photo.ready) {
     return <img className={`bx-photo ${photo.zoom ? 'bx-photo-zoom' : ''} ${className}`} src={`/imagenes/fotos/${photo.file}`} alt={photo.alt} loading="lazy" style={photo.position ? { objectPosition: photo.position } : undefined} />;
   }

@@ -3,8 +3,8 @@
 // 6 caras (dimensiones del negocio), 3 preguntas por cara. Respuestas: Sí = 2, A medias = 1, No = 0.
 
 export const RUBIK = {
-  seoTitle: 'Diagnóstico de marketing gratis: el Método Rubik',
-  description: 'Diagnosticá tu negocio en 7 minutos con el Método Rubik de La Liga de Marketers: 28 preguntas para ver en qué capa estás y qué conviene resolver primero antes de invertir en publicidad.',
+  seoTitle: 'Diagnóstico de marketing gratis',
+  description: 'Diagnóstico de marketing gratis: 28 preguntas y 7 minutos para ver en qué capa está tu negocio y qué resolver primero, antes de invertir en publicidad.',
   h1: ['El Método ', 'Rubik'],
   lead: 'Un diagnóstico de 7 minutos para ver en qué capa está tu negocio y qué conviene resolver primero.',
   layersTitle: ['Se arma ', 'por capas'],

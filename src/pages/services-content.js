@@ -4,9 +4,9 @@ export const SERVICES_PATH = '/servicios';
 
 export const SERVICES = {
   seoTitle: 'Servicios de marketing digital en Córdoba',
-  description: 'Publicidad en Google y Meta, webs y tiendas online, CRM y WhatsApp, email marketing y medición de punta a punta. Servicios de marketing digital para negocios en Córdoba, en 3 fases. Diagnóstico sin costo.',
-  h1: ['Marketing de crecimiento que trae ', 'clientes potenciales'],
-  lead: 'Publicidad, web, atención y datos conectados en un mismo sistema, para que cada peso invertido se convierta en clientes que podés medir.',
+  description: 'Servicios de marketing digital en Córdoba: Google Ads, Meta Ads, webs, tiendas online, CRM y email marketing. Mirá los precios de las 3 fases.',
+  h1: ['Servicios de marketing digital ', 'en Córdoba'],
+  lead: 'Marketing de crecimiento: publicidad, web, atención y datos conectados en un mismo sistema, para que cada peso invertido se convierta en clientes que podés medir.',
   pillars: [
     { icon: 'scan', title: 'Diagnóstico primero', text: 'Antes de invertir vemos dónde se pierden tus clientes y qué conviene resolver primero.' },
     { icon: 'layers', title: 'Todo conectado', text: 'Anuncios, web, WhatsApp y CRM trabajan juntos: ninguna consulta se pierde en el camino.' },

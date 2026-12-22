@@ -7,6 +7,7 @@ import { initPageMotion } from './motion';
 import { Icon, IconBadge, More, Founders, CompareBars, Ecosystem, Waves, ToolStrip, TOOLS, CASE_COSTS, ShaderBg, PhotoCollage, ClientCards, HeroVisual, SocialProof, Photo, Lines } from './bento/parts';
 import { initTilt } from './bento/tilt';
 import { CLIENTS } from '../shared/clients';
+import { DENTAL_FAQS } from './dental-content';
 import { PHOTOS } from '../shared/photos';
 import '../landing/landing.css';
 import '../shared/site.css';
@@ -211,6 +212,20 @@ export default function DentalPage() {
                   <h3>{s.title}</h3>
                   <p>{s.text}</p>
                 </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* PREGUNTAS FRECUENTES */}
+        <section className="bx-sec bx-faq t-dark">
+          <div className="bx-wrap">
+            <div className="bx-head rv">
+              <div><h2>Preguntas frecuentes</h2></div>
+            </div>
+            <div className="rv-stagger">
+              {DENTAL_FAQS.map(f => (
+                <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>
               ))}
             </div>
           </div>
