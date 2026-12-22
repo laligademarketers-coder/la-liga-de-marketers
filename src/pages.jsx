@@ -34,6 +34,8 @@ export const PAGES = [
     path: DENTAL_PATH,
     render: () => <DentalPage />,
     title: 'Marketing odontológico en Córdoba | La Liga de Marketers',
+    image: '/imagenes/compartir-clinicas-dentales.jpg',
+    imageAlt: 'Marketing odontológico en Córdoba: más pacientes particulares para tu clínica',
     description: 'Marketing para clínicas y consultorios dentales en Córdoba, en 3 fases: preparamos tu clínica, instalamos el sistema de captación de pacientes y fortalecemos tus redes. Diagnóstico de tu clínica sin costo.',
     priority: '0.9',
     schema: [
@@ -121,6 +123,8 @@ export const PAGES = [
     render: () => <RubikPage />,
     title: `${RUBIK.seoTitle} | La Liga de Marketers`,
     description: RUBIK.description,
+    image: '/imagenes/compartir-metodo-rubik.jpg',
+    imageAlt: 'Método Rubik: ¿en qué capa está hoy tu negocio?',
     priority: '0.8',
     schema: [
       {

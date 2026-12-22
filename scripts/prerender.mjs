@@ -26,6 +26,11 @@ for (const page of PAGES) {
   html = swap(html, /<meta property="og:url" content="[^"]*" \/>/, `<meta property="og:url" content="${url}" />`);
   html = swap(html, /<meta property="og:title" content="[^"]*" \/>/, `<meta property="og:title" content="${esc(page.title)}" />`);
   html = swap(html, /<meta property="og:description" content="[^"]*" \/>/, `<meta property="og:description" content="${esc(page.description)}" />`);
+  // Imagen que se ve al compartir el link (las páginas sin "image" usan la general de index.html)
+  if (page.image) {
+    html = swap(html, /<meta property="og:image" content="[^"]*" \/>/, `<meta property="og:image" content="${SITE_URL}${page.image}" />`);
+    html = swap(html, /<meta property="og:image:alt" content="[^"]*" \/>/, `<meta property="og:image:alt" content="${esc(page.imageAlt)}" />`);
+  }
   if (page.noindex) html = html.replace('</head>', '<meta name="robots" content="noindex" />\n  </head>');
   if (page.schema) {
     const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': page.schema });

@@ -4,7 +4,7 @@
 
 export const RUBIK = {
   seoTitle: 'Diagnóstico de marketing gratis: el Método Rubik',
-  description: 'Diagnosticá tu negocio en 7 minutos con el Método Rubik de La Liga de Marketers: 27 preguntas para ver en qué capa estás y qué conviene resolver primero antes de invertir en publicidad.',
+  description: 'Diagnosticá tu negocio en 7 minutos con el Método Rubik de La Liga de Marketers: 28 preguntas para ver en qué capa estás y qué conviene resolver primero antes de invertir en publicidad.',
   h1: ['El Método ', 'Rubik'],
   lead: 'Un diagnóstico de 7 minutos para ver en qué capa está tu negocio y qué conviene resolver primero.',
   layersTitle: ['Se arma ', 'por capas'],
