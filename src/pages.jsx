@@ -11,6 +11,8 @@ import ServicesPage from './pages/ServicesPage';
 import { SERVICES, SERVICES_FAQS, SERVICES_PATH } from './pages/services-content';
 import RubikPage from './pages/RubikPage';
 import { RUBIK } from './pages/rubik-content';
+import GuidePage from './pages/GuidePage';
+import { GUIDE, GUIDE_PATH } from './pages/guide-content';
 import { SITE_URL, AGENCY_PATH, DENTAL_PATH, RUBIK_PATH } from './shared/phases';
 
 const ORG_ID = `${SITE_URL}/#empresa`;
@@ -23,6 +25,7 @@ const questions = faqs => faqs.map(f => ({ '@type': 'Question', name: f.q, accep
 //   /servicios                              servicios de marketing digital, precios
 //   /marketing-odontologico-cordoba         marketing odontológico, marketing para odontólogos
 //   /metodo-rubik                           diagnóstico de marketing digital
+//   /guias/cuanto-cobra-...                 cuánto cobra una agencia de marketing digital en Argentina
 // `updated`: fecha del último cambio de contenido de la página (va al sitemap). Actualizarla al editar.
 const BASE_PAGES = [
   {
@@ -187,13 +190,46 @@ const BASE_PAGES = [
       },
     ],
   },
+  {
+    // guía para quien está comparando agencias
+    path: GUIDE_PATH,
+    render: () => <GuidePage />,
+    title: GUIDE.seoTitle,
+    description: GUIDE.description,
+    image: '/imagenes/compartir-guia-precios.jpg',
+    imageAlt: GUIDE.headline,
+    priority: '0.8',
+    updated: GUIDE.updated,
+    schema: [
+      {
+        '@type': 'BlogPosting',
+        '@id': `${SITE_URL}${GUIDE_PATH}#guia`,
+        headline: GUIDE.headline,
+        description: GUIDE.description,
+        image: `${SITE_URL}/imagenes/compartir-guia-precios.jpg`,
+        datePublished: GUIDE.published,
+        dateModified: GUIDE.updated,
+        inLanguage: 'es-AR',
+        author: ['Lucas', 'Mariel'].map(name => ({ '@type': 'Person', name, url: SITE_URL + AGENCY_PATH, worksFor: { '@id': ORG_ID } })),
+        publisher: { '@id': ORG_ID },
+      },
+      { '@type': 'FAQPage', '@id': `${SITE_URL}${GUIDE_PATH}#faq`, mainEntity: questions(GUIDE.faqs) },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'Cuánto cobra una agencia', item: SITE_URL + GUIDE_PATH },
+        ],
+      },
+    ],
+  },
 ];
 
 // Cada página se presenta a sí misma y se conecta con el sitio, la empresa y su tema principal.
 export const PAGES = BASE_PAGES.map(page => {
   const url = SITE_URL + page.path;
   const crumbs = page.schema.find(n => n['@type'] === 'BreadcrumbList');
-  const main = page.schema.find(n => ['Service', 'OfferCatalog', 'WebApplication'].includes(n['@type']));
+  const main = page.schema.find(n => ['Service', 'OfferCatalog', 'WebApplication', 'BlogPosting'].includes(n['@type']));
   if (crumbs) crumbs['@id'] = `${url}#ruta`;
   return {
     ...page,

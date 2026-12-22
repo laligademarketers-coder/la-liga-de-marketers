@@ -1,6 +1,7 @@
 import React, { useRef } from 'react';
 import { SiteHeader, SiteFooter, WaLink, useIsoLayoutEffect } from '../shared/ui';
 import { SERVICES as s, SERVICES_FAQS, SERVICES_PATH } from './services-content';
+import { GUIDE_PATH } from './guide-content';
 import { AGENCY as c } from './agency-content';
 import { initPageMotion } from './motion';
 import { Icon, IconBadge, ToolStrip, TOOLS, ShaderBg, Photo, Lines } from './bento/parts';
@@ -136,6 +137,7 @@ export default function ServicesPage() {
                 <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>
               ))}
             </div>
+            <a className="bx-more" href={GUIDE_PATH}>Guía: cuánto cobra una agencia en Argentina <Icon name="arrow" size={16} /></a>
           </div>
         </section>
 

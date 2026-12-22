@@ -4,6 +4,7 @@ import { pushEvent } from '../landing/tracking';
 import { AGENCY_PATH, DENTAL_PATH, RUBIK_PATH } from './phases';
 import { LeadSection, LeadPopup, openGift } from './LeadMagnet';
 import { SERVICES_PATH } from '../pages/services-content';
+import { GUIDE_PATH } from '../pages/guide-content';
 
 // useLayoutEffect en el navegador; en el prerender (Node) no hace nada y no emite avisos
 export const useIsoLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
@@ -123,6 +124,7 @@ export function SiteFooter({ popup = true }) {
           <nav aria-label="Páginas">
             <p>Páginas</p>
             {NAV.map(n => <a key={n.href} href={n.href}>{n.label}</a>)}
+            <a href={GUIDE_PATH}>Cuánto cobra una agencia</a>
           </nav>
           <nav aria-label="Servicios">
             <p>Servicios</p>
