@@ -8,7 +8,7 @@ import { DENTAL_FAQS } from './pages/dental-content';
 import AgencyPage from './pages/AgencyPage';
 import { AGENCY } from './pages/agency-content';
 import ServicesPage from './pages/ServicesPage';
-import { SERVICES, SERVICES_PATH } from './pages/services-content';
+import { SERVICES, SERVICES_FAQS, SERVICES_PATH } from './pages/services-content';
 import RubikPage from './pages/RubikPage';
 import { RUBIK } from './pages/rubik-content';
 import { SITE_URL, AGENCY_PATH, DENTAL_PATH, RUBIK_PATH } from './shared/phases';
@@ -105,6 +105,11 @@ export const PAGES = [
     description: SERVICES.description,
     priority: '0.9',
     schema: [
+      {
+        '@type': 'FAQPage',
+        '@id': `${SITE_URL}${SERVICES_PATH}#faq`,
+        mainEntity: SERVICES_FAQS.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+      },
       {
         '@type': 'ItemList',
         '@id': `${SITE_URL}${SERVICES_PATH}#servicios`,

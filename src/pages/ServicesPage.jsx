@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import { SiteHeader, SiteFooter, WaLink, useIsoLayoutEffect } from '../shared/ui';
-import { SERVICES as s, SERVICES_PATH } from './services-content';
+import { SERVICES as s, SERVICES_FAQS, SERVICES_PATH } from './services-content';
 import { AGENCY as c } from './agency-content';
 import { initPageMotion } from './motion';
 import { Icon, IconBadge, ToolStrip, TOOLS, ShaderBg, Photo, Lines } from './bento/parts';
@@ -120,6 +120,20 @@ export default function ServicesPage() {
                   <WaLink business location={`servicios_fase_${p.n}`} className="btn-wa lg">Consultar por WhatsApp</WaLink>
                   <ul className="bx-checks">{p.includes.map(t => <li key={t}>{t}</li>)}</ul>
                 </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* PREGUNTAS FRECUENTES */}
+        <section className="bx-sec bx-faq t-dark">
+          <div className="bx-wrap">
+            <div className="bx-head rv">
+              <div><h2>Preguntas frecuentes</h2></div>
+            </div>
+            <div className="rv-stagger">
+              {SERVICES_FAQS.map(f => (
+                <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>
               ))}
             </div>
           </div>

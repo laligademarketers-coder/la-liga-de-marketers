@@ -45,12 +45,12 @@ export const HOME = {
   // { quote: '...', name: 'Nombre Apellido', role: 'Cargo · Negocio' }
   testimonials: [],
   faqs: [
-    { q: '¿Con qué tipo de negocios trabajan?', a: 'Con cualquier negocio dispuesto a invertir para crecer: pymes, empresas de servicios, comercios, tiendas online y profesionales. En cada rubro nuevo empezamos por estudiar el mercado.' },
+    { q: '¿Por qué me preguntan el precio y no me compran?', a: 'Casi siempre por una de tres cosas: la respuesta llega tarde, el mensaje da el precio sin explicar qué incluye, o nadie vuelve a escribir después. Respondé rápido, contá qué resuelve lo que vendés junto con el precio y retomá la charla a los pocos días.' },
+    { q: '¿Por qué promociono en Instagram y no vendo?', a: 'El botón Promocionar es simple, pero da menos control que una campaña armada en el Administrador de anuncios de Meta. Además, el anuncio es solo el primer paso: si la oferta no es clara o nadie responde a tiempo, la consulta se pierde igual.' },
+    { q: '¿Cómo consigo más clientes por WhatsApp?', a: 'Necesitás dos cosas: que te escriban y que esas charlas terminen en venta. Lo primero se logra con anuncios, web y perfil de Google que lleven a tu WhatsApp. Lo segundo, con respuestas rápidas, guiones y seguimiento de cada consulta.' },
+    { q: '¿Cómo hago para que mi negocio aparezca en Google Maps?', a: 'Creá y verificá tu Perfil de Empresa en Google, que es gratis. Completá rubro, horarios, zona, teléfono y fotos reales, y pedí reseñas a tus clientes. El puesto depende de qué tan bien coincide tu negocio con la búsqueda, la distancia y qué tan conocido es: nadie puede garantizarte el primer lugar.' },
+    { q: '¿Por qué mis publicaciones de Instagram no tienen alcance?', a: 'Instagram muestra más lo que la gente mira completo, guarda y comparte. Si publicás solo ofertas, es difícil que eso pase. Mostrá cómo trabajás, respondé dudas reales de tus clientes y fijate cuáles publicaciones traen consultas, no solo likes.' },
     { q: '¿Qué pasa en el diagnóstico?', a: 'Es una videollamada de 30 minutos, sin costo. Vemos cómo llegan hoy tus clientes, dónde se pierden y te decimos por qué fase conviene arrancar.' },
-    { q: '¿Cuánto hay que invertir?', a: 'Depende de la etapa de tu negocio y de tus objetivos. Lo definimos después del diagnóstico, con una propuesta concreta y sin costos sorpresa.' },
-    { q: '¿En cuánto tiempo se ven resultados?', a: 'Si hay que armar las bases, la primera fase dura 30 días. Con el sistema de captación en marcha, las primeras consultas llegan en las primeras semanas de campaña.' },
-    { q: '¿Cómo me entero de lo que pasa con mi inversión?', a: 'Con una reunión semanal y un reporte con inversión, consultas, clientes y costo por cliente. Medimos todo con Google Tag Manager y Google Analytics.' },
-    { q: '¿Con quién voy a hablar?', a: 'Con Lucas y Mariel, los fundadores. No hay ejecutivos de cuenta en el medio.' },
   ],
   specialty: {
     title: 'Somos especialistas en clínicas dentales',

@@ -104,11 +104,11 @@ export const AGENCY = {
     text: 'La Liga de Marketers la fundaron Lucas y Mariel en Córdoba. Nos metemos de lleno en cada negocio: conocemos su rubro, su equipo y sus números como si fueran nuestros, y estamos en cada reunión.',
   },
   faqs: [
-    { q: '¿Con qué tipo de negocios trabajan?', a: 'Con cualquier negocio dispuesto a invertir para crecer: pymes, empresas de servicios, comercios y profesionales. Nuestra especialidad son las clínicas dentales, y en cada rubro nuevo empezamos por estudiar el mercado para volvernos expertos en él.' },
     { q: '¿Qué diferencia a La Liga de otra agencia de marketing?', a: 'Empezamos por un diagnóstico y no por la publicidad, armamos la estrategia a medida de tu rubro y de tu objetivo, avanzamos de lo más barato a lo más caro y medimos todo: inversión, consultas y clientes. Además hablás directo con los fundadores.' },
-    { q: '¿Cuánto hay que invertir?', a: 'Depende de la etapa de tu negocio y de tus objetivos. Lo definimos después del diagnóstico inicial, con una propuesta concreta y sin costos sorpresa.' },
+    { q: '¿Tienen experiencia en mi rubro?', a: 'Nuestra especialidad son las clínicas dentales. También trabajamos con gastronomía, imprenta y librería, industria y agro, tecnología y venta de cursos online. Si tu rubro es nuevo para nosotros, empezamos por estudiar el mercado.' },
     { q: '¿En cuánto tiempo se ven resultados?', a: 'Si hay que armar las bases, la Fase 1 dura 30 días. Con el sistema de captación en marcha, las primeras consultas llegan en las primeras semanas de campaña.' },
-    { q: '¿Cómo me entero de lo que pasa con mi inversión?', a: 'Con una reunión semanal y un reporte con inversión, consultas, clientes y costo por cliente. Medimos todo con Google Tag Manager y Google Analytics.' },
-    { q: '¿Dónde están?', a: 'Somos una agencia de marketing digital de Córdoba, Argentina.' },
+    { q: '¿Cómo se miden los resultados?', a: 'Con una reunión semanal y un reporte con inversión, consultas, clientes y costo por cliente. Medimos todo con Google Tag Manager y Google Analytics.' },
+    { q: '¿Qué necesitan de mí para empezar?', a: 'Los accesos a tus cuentas, la información de tu negocio y una reunión corta por semana para revisar los números y decidir los próximos pasos.' },
+    { q: '¿Dónde están?', a: 'Somos una agencia de marketing digital de Córdoba, Argentina. También trabajamos a distancia con negocios de otras ciudades.' },
   ],
 };
