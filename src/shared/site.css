@@ -235,6 +235,9 @@
 .site-footer nav a,.sf-contact a{width:fit-content;color:#cfc8d6;transition:color .2s}
 .site-footer nav a:hover,.sf-contact a:hover{color:#fff}
 .sf-contact span{color:#8b8394}
+.sf-social{display:flex;gap:10px;margin-top:8px}
+.sf-contact .sf-social a{display:grid;place-items:center;width:44px;height:44px;border:1px solid rgba(255,255,255,.12);border-radius:12px;transition:color .2s,border-color .2s,background .2s}
+.sf-contact .sf-social a:hover{border-color:#8E44AD;background:rgba(142,68,173,.22)}
 .sf-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;max-width:1240px;margin:56px auto 0;padding-top:22px;border-top:1px solid rgba(255,255,255,.07);font-size:13px;color:#7d7586}
 @media (max-width:1024px){.sf-top{grid-template-columns:1fr 1fr}.sf-brand{grid-column:1/-1}}
 @media (max-width:560px){.site-footer{padding:56px 20px 90px}.sf-top{grid-template-columns:1fr;gap:34px}.sf-bottom{flex-direction:column;gap:6px}}

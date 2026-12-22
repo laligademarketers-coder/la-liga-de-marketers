@@ -98,6 +98,14 @@ export function BackToTop() {
   );
 }
 
+/** Redes de la agencia. Al sumar una, agregarla también en "sameAs" de index.html. */
+const SOCIALS = [
+  { name: 'Instagram', href: 'https://www.instagram.com/laligademarketers/',
+    icon: <path fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" d="M8 3h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5ZM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM17.2 6.8h.01" /> },
+  { name: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61565595736679',
+    icon: <path fill="currentColor" d="M13.6 21.5v-8.2h2.8l.5-3.4h-3.3V7.8c0-1 .4-1.7 1.8-1.7H17V3.1c-.4 0-1.3-.1-2.3-.1-2.600 0-4.300 1.600-4.300 4.400v2.500H7.500v3.400h2.900v8.200Z" /> },
+];
+
 export function SiteFooter({ popup = true }) {
   const year = new Date().getFullYear();
   return (
@@ -127,6 +135,14 @@ export function SiteFooter({ popup = true }) {
               onClick={() => pushEvent('wa_click', { location: 'footer' })}>WhatsApp {WA_PHONE_LABEL}</a>
             <span>Córdoba, Argentina</span>
             <a href="#regalo">Checklist gratis</a>
+            <div className="sf-social">
+              {SOCIALS.map(r => (
+                <a key={r.name} href={r.href} target="_blank" rel="noopener noreferrer" aria-label={`${r.name} de La Liga de Marketers`}
+                  onClick={() => pushEvent('social_click', { network: r.name, location: 'footer' })}>
+                  <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">{r.icon}</svg>
+                </a>
+              ))}
+            </div>
           </div>
         </div>
         <div className="sf-bottom">
