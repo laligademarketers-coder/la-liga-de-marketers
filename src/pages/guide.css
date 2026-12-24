@@ -41,16 +41,20 @@
 
 /* ── Blog: portada y notas ── */
 .gd-index{padding:0 0 40px}
-.gd-entries{list-style:none;padding:0;margin:0;border-top:1px solid var(--bx-line)}
-.gd-entries li{border-bottom:1px solid var(--bx-line)}
-.gd-entries a{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:30px 0}
-.gd-entries svg{flex:none;color:var(--bx-vt);transition:transform .2s}
-.gd-entries a:hover svg{transform:translateX(5px)}
-.gd-entries h2{font-size:clamp(20px,2.6vw,28px);line-height:1.2;margin:0;transition:color .2s}
-.gd-entries a:hover h2,.gd-entries a:hover span{color:var(--bx-vt)}
-.gd-entries p{margin-top:10px;font-size:17px}
-.gd-entries.small a{padding:20px 0;font-weight:700;font-size:17px}
-.gd-ask{margin-top:64px;padding:36px}
+.gd-home .gd-hero .bx-wrap,.gd-home .gd-wrap,.gd-wrap.gd-wide{max-width:1104px}
+.gd-posts{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.gd-posts li{display:grid}
+.gd-posts .bx-card{display:flex;flex-direction:column;align-items:flex-start;min-height:290px;padding:32px}
+.gd-posts .bx-card:hover{border-color:rgba(196,154,224,.55);transform:translateY(-4px)}
+.gd-posts h2,.gd-posts h3{font:800 clamp(21px,2.1vw,28px)/1.18 var(--display);letter-spacing:-.035em;margin:26px 0 0;text-wrap:balance}
+.gd-posts p{margin-top:12px;font-size:16px}
+.gd-posts .bx-more{margin-top:auto;padding-top:24px}
+.gd-posts a:hover .bx-more svg{transform:translateX(4px)}
+.gd-wide .gd-posts{grid-template-columns:repeat(3,1fr)}
+.gd-wide .gd-posts .bx-card{padding:26px}
+.gd-wide .gd-posts h3{font-size:19px}
+.gd-wide .gd-posts p{font-size:15px}
+.gd-ask{margin-top:16px;padding:36px}
 .gd-ask h2{margin-bottom:12px;font-size:clamp(24px,3vw,34px)}
 .gd-ask .btn-wa{margin-top:24px}
 .gd-wrap > .gd-after{margin-top:24px}
@@ -70,6 +74,8 @@
 .gd-chat .gd-out{align-self:flex-end;background:#6A2696;border-bottom-right-radius:4px}
 @media (max-width:700px){
   .gd-chats.two{grid-template-columns:1fr}
+  .gd-posts,.gd-wide .gd-posts{grid-template-columns:1fr;gap:12px}
+  .gd-posts .bx-card{min-height:0;padding:24px}
   .gd-ask{padding:26px 22px}
   .gd-versus thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .gd-versus tr{display:grid;gap:8px;padding:18px 0;border-bottom:1px solid var(--bx-line)}

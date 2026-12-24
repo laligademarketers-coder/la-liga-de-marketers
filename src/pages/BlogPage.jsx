@@ -4,7 +4,9 @@ import { WA_NUMBER } from '../landing/data';
 import { pushEvent } from '../landing/tracking';
 import { BLOG as b, BLOG_PATH, ENTRIES } from './blog-content';
 import { initPageMotion } from './motion';
-import { Icon, ShaderBg } from './bento/parts';
+import { ShaderBg } from './bento/parts';
+import { initTilt } from './bento/tilt';
+import { PostCards } from './PostPage';
 import '../landing/landing.css';
 import '../shared/site.css';
 import '../shared/themes.css';
@@ -20,11 +22,12 @@ export default function BlogPage() {
     document.body.classList.add('is-landing');
     const destroy = initPageMotion(root.current);
     const unwatch = watchTheme(root.current);
-    return () => { destroy(); unwatch(); document.body.classList.remove('is-landing'); };
+    const untilt = initTilt(root.current);
+    return () => { destroy(); unwatch(); untilt(); document.body.classList.remove('is-landing'); };
   }, []);
 
   return (
-    <div className="site bx" ref={root}>
+    <div className="site bx gd-home" ref={root}>
       <SiteHeader current={BLOG_PATH} />
       <main>
         <section className="bx-hero gd-hero t-dark">
@@ -38,13 +41,7 @@ export default function BlogPage() {
         </section>
         <section className="gd-index t-dark">
           <div className="gd-wrap">
-            <ul className="gd-entries rv-stagger">
-              {ENTRIES.map(e => (
-                <li key={e.path}>
-                  <a href={e.path}><div><h2>{e.question}</h2><p>{e.short}</p></div><Icon name="arrow" size={24} /></a>
-                </li>
-              ))}
-            </ul>
+            <PostCards entries={ENTRIES} />
             <div className="bx-card bx-accent gd-ask rv">
               <h2>{b.ask.title}</h2>
               <p>{b.ask.text}</p>

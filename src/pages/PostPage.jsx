@@ -3,7 +3,7 @@ import { SiteHeader, SiteFooter, WaLink, useIsoLayoutEffect } from '../shared/ui
 import { AGENCY_PATH } from '../shared/phases';
 import { BLOG_PATH, ENTRIES } from './blog-content';
 import { initPageMotion } from './motion';
-import { Icon, ShaderBg, Photo, Lines } from './bento/parts';
+import { Icon, IconBadge, ShaderBg, Photo, Lines } from './bento/parts';
 import { initTilt } from './bento/tilt';
 import { PHOTOS } from '../shared/photos';
 import '../landing/landing.css';
@@ -50,17 +50,29 @@ function Section({ s }) {
   );
 }
 
+/** Tarjetas de notas: la pregunta, la respuesta corta y el enlace. Toda la tarjeta es clickeable. */
+export const PostCards = ({ entries, heading: H = 'h2' }) => (
+  <ul className="gd-posts">
+    {entries.map(e => (
+      <li key={e.path}>
+        <a className="bx-card" href={e.path}>
+          <IconBadge name={e.icon} />
+          <H>{e.question}</H>
+          <p>{e.short}</p>
+          <span className="bx-more">Leer la nota <Icon name="arrow" size={16} /></span>
+        </a>
+      </li>
+    ))}
+  </ul>
+);
+
 /** Otras preguntas del blog, al final de cada nota. */
 export function MorePosts({ current }) {
   return (
     <section className="gd-sec t-dark">
-      <div className="gd-wrap rv">
+      <div className="gd-wrap gd-wide rv">
         <h2>Otras <em>preguntas</em></h2>
-        <ul className="gd-entries small">
-          {ENTRIES.filter(e => e.path !== current).map(e => (
-            <li key={e.path}><a href={e.path}><span>{e.question}</span><Icon name="arrow" size={20} /></a></li>
-          ))}
-        </ul>
+        <PostCards entries={ENTRIES.filter(e => e.path !== current)} heading="h3" />
       </div>
     </section>
   );

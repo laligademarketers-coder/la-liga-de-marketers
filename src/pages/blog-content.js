@@ -23,6 +23,7 @@ const post = p => ({ ...p, path: `${BLOG_PATH}/${p.slug}` });
 // Bloques de cada sección: p (párrafos), checks (lista), steps (pasos), table (filas), cases (tarjetas), chat (mensajes), link
 export const POSTS = [
   post({
+    icon: 'chat',
     slug: 'por-que-me-preguntan-el-precio-y-no-me-compran',
     seoTitle: '¿Por qué me preguntan el precio y no me compran?',
     question: '¿Por qué me preguntan el precio y no me compran?',
@@ -55,6 +56,7 @@ export const POSTS = [
     ],
   }),
   post({
+    icon: 'megaphone',
     slug: 'google-ads-o-meta-ads',
     seoTitle: 'Google Ads o Meta Ads: ¿cuál conviene para tu negocio?',
     question: '¿Google Ads o Meta Ads?',
@@ -84,6 +86,7 @@ export const POSTS = [
     ],
   }),
   post({
+    icon: 'pin',
     slug: 'como-aparecer-en-google-maps',
     seoTitle: 'Cómo aparecer en Google Maps con tu negocio, paso a paso',
     question: '¿Cómo aparezco en Google Maps?',
@@ -122,6 +125,6 @@ export const POSTS = [
 
 /** Todo lo que se lista en la portada del blog, incluida la guía de precios. */
 export const ENTRIES = [
-  { path: GUIDE_PATH, question: '¿Cuánto cobra una agencia de marketing digital?', short: 'Entre $120.000 y $2.500.000 por mes, según lo que incluya.', seoTitle: GUIDE.headline },
+  { path: GUIDE_PATH, icon: 'chart', question: '¿Cuánto cobra una agencia de marketing digital?', short: 'Entre $120.000 y $2.500.000 por mes, según lo que incluya.', seoTitle: GUIDE.headline },
   ...POSTS,
 ];
