@@ -134,6 +134,7 @@ a.bx-card:hover{border-color:rgba(196,154,224,.5);transform:translateY(-3px)}
 .bx-faq summary::after{content:"+";font:400 24px var(--mono);color:var(--bx-vt);line-height:1}
 .bx-faq details[open] summary::after{content:"−"}
 .bx-faq details p{padding:0 0 24px;max-width:820px}
+.bx-faq details p a{color:var(--bx-vt);text-decoration:underline;text-underline-offset:3px}
 
 /* ── BANNER FINAL CON FORMULARIO ── */
 .bx-cta{padding:120px 0 110px}

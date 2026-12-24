@@ -13,11 +13,50 @@ import RubikPage from './pages/RubikPage';
 import { RUBIK } from './pages/rubik-content';
 import GuidePage from './pages/GuidePage';
 import { GUIDE, GUIDE_PATH } from './pages/guide-content';
+import BlogPage from './pages/BlogPage';
+import PostPage from './pages/PostPage';
+import { BLOG, BLOG_PATH, ENTRIES, POSTS } from './pages/blog-content';
 import { SITE_URL, AGENCY_PATH, DENTAL_PATH, RUBIK_PATH } from './shared/phases';
 
 const ORG_ID = `${SITE_URL}/#empresa`;
 const CITY = { '@type': 'City', name: 'Córdoba', containedInPlace: { '@type': 'Country', name: 'Argentina' } };
 const questions = faqs => faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } }));
+
+/** Página de una nota del blog, con sus datos para Google. */
+const postPage = (p, render) => ({
+  path: p.path,
+  render,
+  title: p.seoTitle,
+  description: p.description,
+  image: p.image,
+  imageAlt: p.headline || p.question,
+  priority: '0.8',
+  updated: p.updated,
+  schema: [
+    {
+      '@type': 'BlogPosting',
+      '@id': `${SITE_URL}${p.path}#nota`,
+      headline: p.headline || p.seoTitle,
+      description: p.description,
+      image: SITE_URL + p.image,
+      datePublished: p.published,
+      dateModified: p.updated,
+      inLanguage: 'es-AR',
+      isPartOf: { '@id': `${SITE_URL}${BLOG_PATH}#blog` },
+      author: ['Lucas', 'Mariel'].map(name => ({ '@type': 'Person', name, url: SITE_URL + AGENCY_PATH, worksFor: { '@id': ORG_ID } })),
+      publisher: { '@id': ORG_ID },
+    },
+    { '@type': 'FAQPage', '@id': `${SITE_URL}${p.path}#faq`, mainEntity: questions(p.faqs) },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${SITE_URL}/` },
+        { '@type': 'ListItem', position: 2, name: 'Blog', item: SITE_URL + BLOG_PATH },
+        { '@type': 'ListItem', position: 3, name: p.question, item: SITE_URL + p.path },
+      ],
+    },
+  ],
+});
 
 // Una palabra clave principal por página, para que no compitan entre ellas:
 //   /                                       agencia de marketing Córdoba (y la marca)
@@ -25,7 +64,11 @@ const questions = faqs => faqs.map(f => ({ '@type': 'Question', name: f.q, accep
 //   /servicios                              servicios de marketing digital, precios
 //   /marketing-odontologico-cordoba         marketing odontológico, marketing para odontólogos
 //   /metodo-rubik                           diagnóstico de marketing digital
-//   /guias/cuanto-cobra-...                 cuánto cobra una agencia de marketing digital en Argentina
+//   /blog                                   blog de marketing para negocios
+//   /blog/cuanto-cobra-...                  cuánto cobra una agencia de marketing digital en Argentina
+//   /blog/por-que-me-preguntan-...          me preguntan el precio y no compran
+//   /blog/google-ads-o-meta-ads             Google Ads o Meta Ads
+//   /blog/como-aparecer-en-google-maps      cómo aparecer en Google Maps
 // `updated`: fecha del último cambio de contenido de la página (va al sitemap). Actualizarla al editar.
 const BASE_PAGES = [
   {
@@ -191,45 +234,44 @@ const BASE_PAGES = [
     ],
   },
   {
-    // guía para quien está comparando agencias
-    path: GUIDE_PATH,
-    render: () => <GuidePage />,
-    title: GUIDE.seoTitle,
-    description: GUIDE.description,
-    image: '/imagenes/compartir-guia-precios.jpg',
-    imageAlt: GUIDE.headline,
-    priority: '0.8',
-    updated: GUIDE.updated,
+    // portada del blog: preguntas reales de clientes
+    path: BLOG_PATH,
+    render: () => <BlogPage />,
+    title: `${BLOG.seoTitle} | La Liga de Marketers`,
+    description: BLOG.description,
+    image: '/imagenes/compartir-blog.jpg',
+    imageAlt: 'Blog de La Liga de Marketers: tus preguntas de marketing, respondidas',
+    priority: '0.7',
+    updated: [GUIDE, ...POSTS].map(p => p.updated).sort().at(-1),
     schema: [
       {
-        '@type': 'BlogPosting',
-        '@id': `${SITE_URL}${GUIDE_PATH}#guia`,
-        headline: GUIDE.headline,
-        description: GUIDE.description,
-        image: `${SITE_URL}/imagenes/compartir-guia-precios.jpg`,
-        datePublished: GUIDE.published,
-        dateModified: GUIDE.updated,
+        '@type': 'Blog',
+        '@id': `${SITE_URL}${BLOG_PATH}#blog`,
+        name: BLOG.seoTitle,
+        description: BLOG.description,
+        url: SITE_URL + BLOG_PATH,
         inLanguage: 'es-AR',
-        author: ['Lucas', 'Mariel'].map(name => ({ '@type': 'Person', name, url: SITE_URL + AGENCY_PATH, worksFor: { '@id': ORG_ID } })),
         publisher: { '@id': ORG_ID },
+        blogPost: ENTRIES.map(e => ({ '@type': 'BlogPosting', '@id': `${SITE_URL}${e.path}#nota`, headline: e.seoTitle, url: SITE_URL + e.path })),
       },
-      { '@type': 'FAQPage', '@id': `${SITE_URL}${GUIDE_PATH}#faq`, mainEntity: questions(GUIDE.faqs) },
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${SITE_URL}/` },
-          { '@type': 'ListItem', position: 2, name: 'Cuánto cobra una agencia', item: SITE_URL + GUIDE_PATH },
+          { '@type': 'ListItem', position: 2, name: 'Blog', item: SITE_URL + BLOG_PATH },
         ],
       },
     ],
   },
+  postPage({ ...GUIDE, path: GUIDE_PATH, question: 'Cuánto cobra una agencia', image: '/imagenes/compartir-guia-precios.jpg' }, () => <GuidePage />),
+  ...POSTS.map(p => postPage(p, () => <PostPage post={p} />)),
 ];
 
 // Cada página se presenta a sí misma y se conecta con el sitio, la empresa y su tema principal.
 export const PAGES = BASE_PAGES.map(page => {
   const url = SITE_URL + page.path;
   const crumbs = page.schema.find(n => n['@type'] === 'BreadcrumbList');
-  const main = page.schema.find(n => ['Service', 'OfferCatalog', 'WebApplication', 'BlogPosting'].includes(n['@type']));
+  const main = page.schema.find(n => ['Service', 'OfferCatalog', 'WebApplication', 'BlogPosting', 'Blog'].includes(n['@type']));
   if (crumbs) crumbs['@id'] = `${url}#ruta`;
   return {
     ...page,

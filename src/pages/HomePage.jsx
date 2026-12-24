@@ -174,7 +174,7 @@ export default function HomePage() {
             </div>
             <div className="rv-stagger">
               {h.faqs.map(f => (
-                <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>
+                <details key={f.q}><summary>{f.q}</summary><p>{f.a}{f.post && <> <a href={f.post}>Leer la nota completa</a></>}</p></details>
               ))}
             </div>
           </div>

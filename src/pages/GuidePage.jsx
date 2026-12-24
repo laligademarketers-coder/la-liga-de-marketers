@@ -3,6 +3,8 @@ import { SiteHeader, SiteFooter, WaLink, useIsoLayoutEffect } from '../shared/ui
 import { AGENCY_PATH, RUBIK_PATH } from '../shared/phases';
 import { SERVICES, SERVICES_PATH } from './services-content';
 import { GUIDE as g, GUIDE_PATH } from './guide-content';
+import { BLOG_PATH } from './blog-content';
+import { MorePosts } from './PostPage';
 import { initPageMotion } from './motion';
 import { Icon, ShaderBg, Photo, Lines } from './bento/parts';
 import { initTilt } from './bento/tilt';
@@ -31,7 +33,7 @@ export default function GuidePage() {
 
   return (
     <div className="site bx" ref={root}>
-      <SiteHeader current={GUIDE_PATH} />
+      <SiteHeader current={BLOG_PATH} />
       <main>
         <article>
           <section className="bx-hero gd-hero t-dark">
@@ -126,6 +128,8 @@ export default function GuidePage() {
             </div>
           </section>
         </article>
+
+        <MorePosts current={GUIDE_PATH} />
 
         <section id="contacto" className="bx-cta t-dark">
           <div className="bx-wrap">

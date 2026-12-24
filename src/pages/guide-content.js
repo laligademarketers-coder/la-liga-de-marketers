@@ -3,7 +3,7 @@
 // revisarlos cada 3 o 4 meses y actualizar `updated`.
 import { SERVICES } from './services-content';
 
-export const GUIDE_PATH = '/guias/cuanto-cobra-una-agencia-de-marketing-digital';
+export const GUIDE_PATH = '/blog/cuanto-cobra-una-agencia-de-marketing-digital';
 
 const num = p => Number(p.replace(/\D/g, ''));
 const pesos = n => '$' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
@@ -16,8 +16,8 @@ export const GUIDE = {
   seoTitle: '¿Cuánto cobra una agencia de marketing digital en Argentina?',
   headline: 'Cuánto cobra una agencia de marketing digital en Argentina',
   description: 'Precios 2026 de agencias de marketing digital en Argentina: qué incluye cada uno, cómo te pueden cobrar y qué preguntar antes de firmar.',
-  published: '2026-12-22',
-  updated: '2026-12-22',
+  published: '2026-12-24',
+  updated: '2026-12-24',
   h1: ['Cuánto cobra una agencia de marketing digital ', 'en Argentina'],
   lead: 'Entre $120.000 y $2.500.000 por mes, según lo que incluya. Pero ningún precio es bueno si nadie miró antes qué necesita tu negocio.',
   market: {

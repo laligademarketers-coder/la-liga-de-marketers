@@ -38,3 +38,41 @@
   .gd-table tbody th{font-size:15px}
   .gd-table td{font-size:13px}
 }
+
+/* ── Blog: portada y notas ── */
+.gd-index{padding:0 0 40px}
+.gd-entries{list-style:none;padding:0;margin:0;border-top:1px solid var(--bx-line)}
+.gd-entries li{border-bottom:1px solid var(--bx-line)}
+.gd-entries a{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:30px 0}
+.gd-entries svg{flex:none;color:var(--bx-vt);transition:transform .2s}
+.gd-entries a:hover svg{transform:translateX(5px)}
+.gd-entries h2{font-size:clamp(20px,2.6vw,28px);line-height:1.2;margin:0;transition:color .2s}
+.gd-entries a:hover h2,.gd-entries a:hover span{color:var(--bx-vt)}
+.gd-entries p{margin-top:10px;font-size:17px}
+.gd-entries.small a{padding:20px 0;font-weight:700;font-size:17px}
+.gd-ask{margin-top:64px;padding:36px}
+.gd-ask h2{margin-bottom:12px;font-size:clamp(24px,3vw,34px)}
+.gd-ask .btn-wa{margin-top:24px}
+.gd-wrap > .gd-after{margin-top:24px}
+.gd-wrap > p + .bx-checks{margin-top:22px}
+.gd-wrap .gd-cross li::before{background:#3a2a45 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7L7 17'/%3E%3C/svg%3E") center/13px no-repeat}
+.gd-versus{width:100%;border-collapse:collapse;table-layout:fixed}
+.gd-versus th,.gd-versus td{text-align:left;vertical-align:top;padding:18px 18px 18px 0;border-bottom:1px solid var(--bx-line);font:400 16px/1.45 var(--body);color:#c9c9c9}
+.gd-versus thead th{font:700 17px/1.3 var(--display);letter-spacing:-.02em;color:var(--bx-vt)}
+.gd-versus tbody th{font-weight:600;color:#fff}
+.gd-chats{display:grid;gap:12px;margin-top:24px}
+.gd-chats.two{grid-template-columns:1fr 1fr}
+.gd-chat{margin:0;padding:24px;display:flex;flex-direction:column;gap:10px}
+.gd-chat figcaption{font-weight:700;font-size:15px;margin-bottom:8px;color:var(--bx-muted)}
+.gd-chat.good figcaption{color:var(--bx-vt)}
+.bx .gd-chat p{max-width:88%;padding:11px 15px;border-radius:16px;font-size:15px;line-height:1.5;color:#fff}
+.gd-chat .gd-in{align-self:flex-start;background:#26242a;border-bottom-left-radius:4px}
+.gd-chat .gd-out{align-self:flex-end;background:#6A2696;border-bottom-right-radius:4px}
+@media (max-width:700px){
+  .gd-chats.two{grid-template-columns:1fr}
+  .gd-ask{padding:26px 22px}
+  .gd-versus thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .gd-versus tr{display:grid;gap:8px;padding:18px 0;border-bottom:1px solid var(--bx-line)}
+  .gd-versus tbody th,.gd-versus tbody td{display:block;padding:0;border:0}
+  .gd-versus tbody td::before{content:attr(data-label) ": ";font-weight:700;color:var(--bx-vt)}
+}

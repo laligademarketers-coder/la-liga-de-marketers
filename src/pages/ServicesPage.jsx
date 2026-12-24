@@ -134,7 +134,7 @@ export default function ServicesPage() {
             </div>
             <div className="rv-stagger">
               {SERVICES_FAQS.map(f => (
-                <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>
+                <details key={f.q}><summary>{f.q}</summary><p>{f.a}{f.post && <> <a href={f.post}>Leer la nota completa</a></>}</p></details>
               ))}
             </div>
             <a className="bx-more" href={GUIDE_PATH}>Guía: cuánto cobra una agencia en Argentina <Icon name="arrow" size={16} /></a>
