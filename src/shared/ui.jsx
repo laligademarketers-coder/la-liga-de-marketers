@@ -3,6 +3,7 @@ import { WA_URL, WA_URL_BUSINESS, WA_NUMBER, WA_PHONE_LABEL } from '../landing/d
 import { pushEvent } from '../landing/tracking';
 import { AGENCY_PATH, DENTAL_PATH, RUBIK_PATH } from './phases';
 import { LeadSection, LeadPopup, openGift } from './LeadMagnet';
+import { LogoOutro } from './LogoOutro';
 import { SERVICES_PATH } from '../pages/services-content';
 import { BLOG_PATH } from '../pages/blog-content';
 
@@ -119,12 +120,12 @@ export function SiteFooter({ popup = true }) {
   return (
     <>
       <LeadSection />
+      <LogoOutro />
       <footer className="site-footer t-dark">
         <div className="sf-top">
           <div className="sf-brand">
             <a className="brand" href="/" aria-label="La Liga de Marketers, inicio"><img src="/imagenes/logo-icon.png" alt="" width="30" height="30" /><span>La Liga de Marketers</span></a>
             <p>Agencia de marketing de crecimiento en Córdoba, Argentina. Primero el diagnóstico, después la inversión.</p>
-            <WaLink location="footer_cta" business className="btn-wa">Pedir diagnóstico sin costo</WaLink>
           </div>
           <nav aria-label="Páginas">
             <p>Páginas</p>
