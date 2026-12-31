@@ -108,6 +108,8 @@ const SOCIALS = [
     icon: <path fill="currentColor" d="M13.6 21.5v-8.2h2.8l.5-3.4h-3.3V7.8c0-1 .4-1.7 1.8-1.7H17V3.1c-.4 0-1.3-.1-2.3-.1-2.600 0-4.300 1.600-4.300 4.400v2.500H7.500v3.400h2.900v8.200Z" /> },
   { name: 'LinkedIn', href: 'https://www.linkedin.com/company/la-liga-de-marketers/',
     icon: <path fill="currentColor" d="M4.2 9.200h3.400V20.500H4.200ZM5.900 3.500a2 2 0 1 1 0 4 2 2 0 0 1 0-4ZM9.900 9.200h3.200v1.600c.500-.900 1.700-1.900 3.400-1.900 3.500 0 4.200 2.300 4.200 5.300v6.300h-3.400v-5.600c0-1.300 0-3-1.900-3s-2.100 1.400-2.100 2.900v5.700H9.900Z" /> },
+  { name: 'X', href: 'https://x.com/laligamarketers',
+    icon: <path fill="currentColor" d="M17.750 3.500h2.900l-6.350 7.250 7.450 9.750h-5.850l-4.550-5.950-5.200 5.950H3.200l6.750-7.750L2.850 3.500h6l4.100 5.450ZM16.700 18.800h1.600L7.950 5.100H6.250Z" /> },
 ];
 
 export function SiteFooter({ popup = true }) {
