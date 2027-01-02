@@ -4,6 +4,7 @@ import { SiteHeader, SiteFooter, WaLink, useIsoLayoutEffect } from '../shared/ui
 import { AGENCY as c } from './agency-content';
 import { initPageMotion } from './motion';
 import { Icon, IconBadge, More, Founders, CompareBars, Ecosystem, Waves, ToolStrip, TOOLS, CASE_COSTS, ShaderBg, PhotoCollage, ClientCards, HeroVisual, SocialProof } from './bento/parts';
+import { StepsPath } from './bento/StepsPath';
 import { initTilt } from './bento/tilt';
 import { CLIENTS, CLIENTS_TOTAL_CONTACTS, CLIENTS_TOTAL_SALES, CLIENTS_TOTAL_GOOGLE } from '../shared/clients';
 import { PHOTOS } from '../shared/photos';
@@ -17,6 +18,7 @@ import { watchTheme } from '../shared/theme';
 const NICHE_ICONS = ['search', 'target', 'compass', 'chart'];
 const DELIV_ICONS = ['scan', 'layout', 'target', 'pin', 'chat', 'chart'];
 const STEP_ICONS = ['chat', 'layers', 'search', 'spark', 'calendar', 'chart'];
+const STEPS = c.process.map((s, i) => ({ ...s, icon: STEP_ICONS[i] }));
 
 /** La agencia para cualquier negocio, en formato bento (todo negro, tarjetas con borde fino). */
 export default function AgencyPage() {
@@ -189,22 +191,14 @@ export default function AgencyPage() {
         </section>
 
         {/* PASOS */}
-        <section className="bx-sec bx-steps t-dark">
+        <section className="bx-sec bx-process is-long t-dark">
           <div className="bx-wrap">
-            <div className="bx-head rv">
-              <div><h2>Así trabajamos con cada cliente</h2></div>
+            <div className="bx-process-copy rv">
+              <h2>Así trabajamos <em>con cada cliente</em></h2>
               <p>De la primera charla al crecimiento: sabés qué pasa en cada etapa y quién se ocupa.</p>
+              <WaLink business location="agencia_proceso" className="btn-wa lg">Empezar por el paso 1</WaLink>
             </div>
-            <div className="bx-cards rv-stagger">
-              {c.process.map((s, i) => (
-                <article className="bx-card" key={s.title}>
-                  <IconBadge name={STEP_ICONS[i]} />
-                  <span className="bx-step-n">{s.when}</span>
-                  <h3>{s.title}</h3>
-                  <p>{s.text}</p>
-                </article>
-              ))}
-            </div>
+            <StepsPath steps={STEPS} />
           </div>
         </section>
 

@@ -121,7 +121,6 @@ a.bx-card:hover{border-color:rgba(196,154,224,.5);transform:translateY(-3px)}
 .bx-split .calc .out .x{background-image:linear-gradient(180deg,#fff,var(--bx-vt))}
 
 /* ── PASOS ── */
-.bx-steps .bx-card{padding:28px}
 .bx-step-n{display:block;font:500 13px var(--mono);color:var(--bx-vt);margin-bottom:14px}
 .bx-checks{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:14px}
 .bx-checks li{position:relative;padding-left:32px;color:#e2e2e2;line-height:1.5;font-size:15px}
@@ -373,20 +372,6 @@ a.bx-card:hover{border-color:rgba(196,154,224,.5);transform:translateY(-3px)}
 @keyframes bx-border{to{--bx-a:360deg}}
 @media (prefers-reduced-motion:reduce){.bx-card::before{animation:none;--bx-a:300deg}}
 
-/* "Así arrancamos": al pasar el puntero, la tarjeta toma el violeta de acento; enlace abajo */
-.bx-steps .bx-card{display:flex;flex-direction:column;transition:background .35s,border-color .35s,transform .35s}
-.bx-steps .bx-card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;
-  background:linear-gradient(180deg,rgba(106,38,150,.95) 0%,rgba(106,38,150,.45) 45%,rgba(106,38,150,0) 85%)}
-.bx-steps .bx-card > *{position:relative;z-index:1}
-.bx-steps .bx-card:hover,.bx-steps .bx-card:focus-within{border-color:rgba(196,154,224,.45)}
-.bx-steps .bx-card:hover::after,.bx-steps .bx-card:focus-within::after{opacity:1}
-.bx-steps .bx-card:hover .bx-step-n,.bx-steps .bx-card:focus-within .bx-step-n{color:#fff}
-.bx-steps .bx-card:hover p,.bx-steps .bx-card:focus-within p{color:#e6e6e6}
-.bx-steps .bx-step-cta{display:inline-flex;align-items:center;gap:8px;margin-top:auto;padding-top:22px;font:600 15px var(--body);color:var(--bx-vt);text-decoration:none;align-self:flex-start}
-.bx-steps .bx-step-cta svg{transition:transform .25s}
-.bx-steps .bx-step-cta:hover svg{transform:translateX(4px)}
-.bx-steps .bx-card:hover .bx-step-cta,.bx-steps .bx-card:focus-within .bx-step-cta{color:#fff}
-@media (prefers-reduced-motion:reduce){.bx-steps .bx-card{transition:none}.bx-steps .bx-card:hover{transform:none}}
 
 /* ── Tarjetas finales de la home: texto a la izquierda, imagen a la derecha y líneas en movimiento ── */
 .bx-lines{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden;border-radius:inherit}
@@ -500,12 +485,15 @@ a.bx-card:hover{border-color:rgba(196,154,224,.5);transform:translateY(-3px)}
 .is-locked .bx-path-node svg{opacity:0;transform:scale(.6)}
 .is-locked .bx-path-node .bx-path-lock{opacity:1;transform:none}
 .is-locked :is(.bx-step-n,h3,p){opacity:.42}
-@media (max-width:980px){.bx-process .bx-wrap{grid-template-columns:1fr;gap:44px}}
+@media (max-width:980px){.bx-process .bx-wrap{grid-template-columns:minmax(0,1fr);gap:44px}}
 @media (max-width:640px){
   .bx-path{padding:28px 22px}
-  .bx-path ol{grid-template-columns:1fr;gap:38px}
-  .bx-path-step{display:grid;grid-template-columns:48px 1fr;column-gap:20px}
+  .bx-path ol{grid-template-columns:minmax(0,1fr);gap:38px}
+  .bx-path-step{display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:20px}
   .bx-path-step > *{grid-column:2}
   .bx-path-node{grid-column:1;grid-row:1/5;width:48px;height:48px;margin:0}
 }
 @media (prefers-reduced-motion:reduce){.bx-path *{transition:none!important}}
+/* con seis pasos el panel es alto: el texto acompaña fijo mientras la línea avanza */
+@media (min-width:981px){.bx-process.is-long .bx-process-copy{align-self:start;position:sticky;top:130px}}
+@media (max-width:359px){.bx-path{padding:26px 16px}.bx-path-step{column-gap:16px}.bx-path-step h3{font-size:15px}}

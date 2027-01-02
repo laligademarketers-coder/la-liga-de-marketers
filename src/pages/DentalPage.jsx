@@ -5,6 +5,7 @@ import { SiteHeader, SiteFooter, WaLink, useIsoLayoutEffect } from '../shared/ui
 import Calculator from '../landing/Calculator';
 import { initPageMotion } from './motion';
 import { Icon, IconBadge, More, Founders, CompareBars, Ecosystem, Waves, ToolStrip, TOOLS, CASE_COSTS, ShaderBg, PhotoCollage, ClientCards, HeroVisual, SocialProof, Photo, Lines } from './bento/parts';
+import { StepsPath } from './bento/StepsPath';
 import { initTilt } from './bento/tilt';
 import { CLIENTS } from '../shared/clients';
 import { DENTAL_FAQS } from './dental-content';
@@ -198,22 +199,14 @@ export default function DentalPage() {
         </section>
 
         {/* PASOS: los primeros 90 días */}
-        <section className="bx-sec bx-steps t-dark">
+        <section className="bx-sec bx-process t-dark">
           <div className="bx-wrap">
-            <div className="bx-head rv">
-              <div><h2>Sabés qué pasa cada semana</h2></div>
+            <div className="bx-process-copy rv">
+              <h2>Sabés qué pasa <em>cada semana</em></h2>
               <p>Los primeros 90 días con el sistema de captación, de la reunión de arranque a la decisión con datos reales.</p>
+              <WaLink location="dental_proceso" className="btn-wa lg">Pedir mi diagnóstico sin costo</WaLink>
             </div>
-            <div className="bx-cards rv-stagger" style={{ '--cols': 4 }}>
-              {STEPS.map(s => (
-                <article className="bx-card" key={s.title}>
-                  <IconBadge name={s.icon} />
-                  <span className="bx-step-n">{s.when}</span>
-                  <h3>{s.title}</h3>
-                  <p>{s.text}</p>
-                </article>
-              ))}
-            </div>
+            <StepsPath steps={STEPS} />
           </div>
         </section>
 
