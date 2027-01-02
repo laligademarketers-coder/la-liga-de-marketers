@@ -5,7 +5,7 @@ export const HOME = {
   seoTitle: 'Agencia de marketing en Córdoba',
   description: 'Agencia de marketing en Córdoba, Argentina. Encontramos qué frena a tu negocio y lo resolvemos para que tengas más clientes. Diagnóstico sin costo.',
   h1: ['Más clientes cada mes, ', 'sin gastar de más'],
-  lead: 'Somos una agencia de marketing de Córdoba. Primero diagnosticamos dónde se pierden tus clientes. Después invertimos por fases, de lo más barato a lo más caro, y medimos cuánto te costó cada cliente.',
+  lead: 'Somos una agencia de marketing de Córdoba. Primero vemos dónde se pierden tus clientes, después invertimos.',
   // cada dolor, en palabras del cliente, y cómo lo resolvemos
   pains: [
     { icon: 'search', pain: 'No me encuentran en Google', fix: 'Te ponemos donde te buscan: perfil de Google, una web que explica lo que hacés y anuncios para quienes ya buscan lo que vendés.' },

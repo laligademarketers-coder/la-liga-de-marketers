@@ -6,7 +6,7 @@ export const SERVICES = {
   seoTitle: 'Servicios de marketing digital y precios',
   description: 'Servicios de marketing digital en Córdoba: Google Ads, Meta Ads, webs, tiendas online, CRM y redes sociales. Mirá qué incluye y cuánto cuesta cada fase.',
   h1: ['Servicios de marketing digital ', 'en Córdoba'],
-  lead: 'Marketing de crecimiento: publicidad, web, atención y datos conectados en un mismo sistema, para que cada peso invertido se convierta en clientes que podés medir.',
+  lead: 'Publicidad, web, atención y datos en un mismo sistema, para que sepas cuánto te cuesta cada cliente.',
   pillars: [
     { icon: 'scan', title: 'Diagnóstico primero', text: 'Antes de invertir vemos dónde se pierden tus clientes y qué conviene resolver primero.' },
     { icon: 'layers', title: 'Todo conectado', text: 'Anuncios, web, WhatsApp y CRM trabajan juntos: ninguna consulta se pierde en el camino.' },

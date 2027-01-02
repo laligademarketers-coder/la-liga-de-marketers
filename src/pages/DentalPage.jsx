@@ -50,7 +50,7 @@ export default function DentalPage() {
           <div className="bx-wrap">
             <div className="rv-stagger">
               <h1>Llenamos la agenda de tu clínica dental con <em>pacientes particulares</em></h1>
-              <p className="lead">Marketing odontológico en Córdoba: bases digitales, sistema de captación y redes, en 3 fases. Empezamos con un diagnóstico de tu clínica, sin costo.</p>
+              <p className="lead">Marketing odontológico en Córdoba: web, campañas y redes, a partir de un diagnóstico sin costo.</p>
               <div className="bx-ctas">
                 <WaLink location="hero" className="btn-wa lg">Pedir mi diagnóstico sin costo</WaLink>
                 <a className="bx-link" href="#fases">Ver las 3 fases <Icon name="arrow" size={18} /></a>
