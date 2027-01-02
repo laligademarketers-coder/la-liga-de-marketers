@@ -11,12 +11,12 @@ export const HOME = {
   painsHint: 'Marcá los que te pasan.',
   painsEmpty: { message: 'Hola, quiero un diagnóstico de mi negocio.', cta: 'Pedir mi diagnóstico' },
   pains: [
-    { icon: 'search', pain: 'No me encuentran en Google', fix: 'Te ponemos donde te buscan: perfil de Google, una web que explica lo que hacés y anuncios para quienes ya buscan lo que vendés.' },
-    { icon: 'users', pain: 'Dependo del boca en boca', fix: 'Instalamos un sistema de captación con Google y Meta Ads para que lleguen clientes nuevos todos los meses, no solo cuando te recomiendan.' },
-    { icon: 'chat', pain: 'Me escriben, pero no me compran', fix: 'Te instalamos un CRM y ordenamos la atención: respuestas rápidas por WhatsApp, guiones y seguimiento para que cada consulta llegue a la venta.' },
-    { icon: 'chart', pain: 'Invierto en publicidad y no sé si funciona', fix: 'Medimos de punta a punta: cuánto invertiste, cuántas consultas llegaron, cuántos clientes cerraste y cuánto te costó cada uno.' },
-    { icon: 'calendar', pain: 'No tengo tiempo para el marketing', fix: 'Nos ocupamos de todo. Vos atendés a tus clientes y nos vemos 30 minutos por semana para revisar números y decidir.' },
-    { icon: 'shield', pain: 'Ya probé con una agencia y no funcionó', fix: 'Empezamos por un diagnóstico, no por la publicidad, y avanzamos de lo más barato a lo más caro. Y los números los ves cada semana.' },
+    { icon: 'search', pain: 'No me encuentran en Google', feel: 'Da bronca trabajar bien y que igual le compren a otro porque apareció primero.', fix: 'Buscamos tu negocio como lo haría un cliente, vemos por qué no aparecés y lo corregimos de lo más barato a lo más caro: perfil de Google, web y, recién después, anuncios.' },
+    { icon: 'users', pain: 'Dependo del boca en boca', feel: 'Que te recomienden habla bien de tu trabajo. Lo difícil es no saber si el mes que viene va a entrar gente.', fix: 'Sumamos una fuente de clientes que puedas medir y regular, con anuncios en Google y Meta. Así las recomendaciones son un extra y no lo único que te sostiene.' },
+    { icon: 'chat', pain: 'Me escriben, pero no me compran', feel: 'Cansa contestar todo el día, pasar precios y que te dejen en visto.', fix: 'Revisamos con vos en qué momento se enfría la charla. Después ordenamos las respuestas y el seguimiento, y medimos cuántas consultas terminan en venta.' },
+    { icon: 'chart', pain: 'Invierto en publicidad y no sé si funciona', feel: 'Ver salir la plata todos los meses sin saber qué vuelve genera desconfianza, y con razón.', fix: 'Seguimos el camino completo, del anuncio a la venta. Cada semana ves cuánto te costó cada cliente, y lo que no rinde se corta.' },
+    { icon: 'calendar', pain: 'No tengo tiempo para el marketing', feel: 'Ya hacés de todo en tu negocio, y el marketing queda siempre para después.', fix: 'Al principio te pedimos información para conocer bien el negocio. Después nos ocupamos nosotros: 30 minutos por semana para ver resultados y decidir juntos.' },
+    { icon: 'shield', pain: 'Ya probé con una agencia y no funcionó', feel: 'Pusiste plata y confianza, y no viste resultados. Es lógico que hoy dudes de todas, también de nosotros.', fix: 'Por eso empezamos con un diagnóstico sin costo: vemos qué falló y, si no podemos ayudarte, te lo decimos. Si avanzamos, las cuentas son tuyas y ves los números cada semana.' },
   ],
   // qué hacemos, resumido: una tarjeta por servicio
   services: {

@@ -513,7 +513,8 @@ a.bx-card:hover{border-color:rgba(196,154,224,.5);transform:translateY(-3px)}
 .bx-pick .is-marked button path{stroke-dashoffset:0}
 .bx-pick-panel{grid-column:2;grid-row:1/-1;border:1px solid var(--bx-line);border-radius:24px;
   background:radial-gradient(80% 60% at 100% 0%,rgba(106,38,150,.42),transparent 70%),linear-gradient(180deg,var(--bx-card2),var(--bx-card))}
-.bx-pick .bx-pick-fix p{color:#fff}
+.bx-pick .bx-pick-fix p{color:#c4c4c4}
+.bx-pick .bx-pick-fix .bx-pick-feel{color:#fff;font-weight:600}
 .bx-pick-send{grid-column:2;grid-row:1/-1;align-self:end;padding:0 40px 40px;position:relative}
 .bx-pick-send .bx-pick-msg{width:fit-content;max-width:100%;margin-left:auto;padding:13px 17px;border-radius:16px 16px 4px 16px;background:#0b4a38;color:#fff;font-size:14.5px;line-height:1.5;white-space:pre-line}
 .bx-pick-send .btn-wa.lg{margin-top:16px;border-radius:10px;width:100%;justify-content:center}
@@ -521,7 +522,8 @@ a.bx-card:hover{border-color:rgba(196,154,224,.5);transform:translateY(-3px)}
   .bx-pick .is-active button{color:#fff;padding-left:12px}
   .bx-pick-fix{grid-column:2;grid-row:1/-1;padding:40px 40px 330px;position:relative;opacity:0;visibility:hidden;transform:translateY(12px)}
   .is-active .bx-pick-fix{opacity:1;visibility:visible;transform:none;transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.2,1)}
-  .bx-pick-fix p{font-size:clamp(18px,1.75vw,23px);line-height:1.45;margin-top:26px}
+  .bx-pick-fix p{font-size:16px;line-height:1.6;margin-top:16px}
+  .bx-pick .bx-pick-fix .bx-pick-feel{font-size:clamp(18px,1.65vw,22px);line-height:1.4;margin-top:24px}
 }
 @media (max-width:900px){
   .bx-pick{display:block}
@@ -532,11 +534,13 @@ a.bx-card:hover{border-color:rgba(196,154,224,.5);transform:translateY(-3px)}
   .bx-pick-fix{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .4s cubic-bezier(.2,.8,.2,1),visibility .4s}
   .bx-pick-fix > div{overflow:hidden;min-height:0}
   .bx-pick-fix .bx-ic{display:none}
-  .bx-pick .bx-pick-fix p{padding:0 0 20px 42px;font-size:15px;color:#cfcfcf}
+  .bx-pick .bx-pick-fix p{padding:0 0 20px 42px;font-size:15px}
+  .bx-pick .bx-pick-fix .bx-pick-feel{padding-bottom:8px;font-size:16px;line-height:1.45}
   .is-marked .bx-pick-fix{grid-template-rows:1fr;visibility:visible}
   .bx-pick-panel{display:none}
   .bx-pick-send{padding:24px 0 0;border-top:1px solid var(--bx-line)}
 }
+@media (min-width:901px) and (max-width:1000px){.bx-pick-fix{padding-bottom:366px}}
 /* sin JavaScript se leen todas las respuestas */
 @media (scripting:none){.bx-pick{display:block}.bx-pick-panel{display:none}.bx-pick-fix{display:block;padding:0 0 20px;opacity:1;visibility:visible;transform:none}}
 @media (prefers-reduced-motion:reduce){.bx-pick *{transition:none!important}}

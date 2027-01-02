@@ -6,7 +6,7 @@ import { WhatsAppIcon } from '../../shared/ui';
 import { IconBadge } from './parts';
 
 /**
- * Frases para marcar: cada una muestra su solución y arma el mensaje de WhatsApp.
+ * Frases para marcar: cada una responde con empatía, cuenta cómo lo trabajamos y arma el mensaje de WhatsApp.
  * En pantallas grandes la solución va en el panel de la derecha; en el celular se abre debajo de la frase.
  */
 export function PainPicker({ title, hint, pains, empty, location }) {
@@ -56,7 +56,7 @@ export function PainPicker({ title, hint, pains, empty, location }) {
                 <span>{p.pain}</span>
               </button>
             </h3>
-            <div className="bx-pick-fix"><div><IconBadge name={p.icon} /><p>{p.fix}</p></div></div>
+            <div className="bx-pick-fix"><div><IconBadge name={p.icon} /><p className="bx-pick-feel">{p.feel}</p><p>{p.fix}</p></div></div>
           </li>
         ))}
       </ul>
