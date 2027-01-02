@@ -7,6 +7,9 @@ export const HOME = {
   h1: ['Más clientes cada mes, ', 'sin gastar de más'],
   lead: 'Somos una agencia de marketing de Córdoba. Primero vemos dónde se pierden tus clientes, después invertimos.',
   // cada dolor, en palabras del cliente, y cómo lo resolvemos
+  painsTitle: ['¿Te suena alguno? ', 'Tiene solución.'],
+  painsHint: 'Marcá los que te pasan.',
+  painsEmpty: { message: 'Hola, quiero un diagnóstico de mi negocio.', cta: 'Pedir mi diagnóstico' },
   pains: [
     { icon: 'search', pain: 'No me encuentran en Google', fix: 'Te ponemos donde te buscan: perfil de Google, una web que explica lo que hacés y anuncios para quienes ya buscan lo que vendés.' },
     { icon: 'users', pain: 'Dependo del boca en boca', fix: 'Instalamos un sistema de captación con Google y Meta Ads para que lleguen clientes nuevos todos los meses, no solo cuando te recomiendan.' },

@@ -6,6 +6,7 @@ import { AGENCY as c } from './agency-content';
 import { initPageMotion } from './motion';
 import { Icon, IconBadge, RubikCube, ToolStrip, TOOLS, ShaderBg, PhotoCollage, ClientCards, HeroVisual, SocialProof, Photo, Lines } from './bento/parts';
 import { StepsPath } from './bento/StepsPath';
+import { PainPicker } from './bento/PainPicker';
 import { initTilt } from './bento/tilt';
 import { CLIENTS, CLIENTS_TOTAL_CONTACTS, CLIENTS_TOTAL_SALES, CLIENTS_TOTAL_GOOGLE } from '../shared/clients';
 import { PHOTOS } from '../shared/photos';
@@ -57,18 +58,7 @@ export default function HomePage() {
         {/* DOLORES: lo que nos cuentan los negocios y cómo lo resolvemos */}
         <section className="bx-sec t-dark" id="dolores">
           <div className="bx-wrap">
-            <div className="bx-head rv">
-              <div><h2>¿Te suena alguno? <em>Tiene solución.</em></h2></div>
-            </div>
-            <div className="bx-cards bx-pains rv-stagger">
-              {h.pains.map(p => (
-                <article className="bx-card" key={p.pain}>
-                  <IconBadge name={p.icon} />
-                  <h3>“{p.pain}”</h3>
-                  <p>{p.fix}</p>
-                </article>
-              ))}
-            </div>
+            <PainPicker title={h.painsTitle} hint={h.painsHint} pains={h.pains} empty={h.painsEmpty} location="home_dolores" />
           </div>
         </section>
 
