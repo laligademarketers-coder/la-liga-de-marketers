@@ -5,6 +5,7 @@ import { HOME as h } from './home-content';
 import { AGENCY as c } from './agency-content';
 import { initPageMotion } from './motion';
 import { Icon, IconBadge, RubikCube, ToolStrip, TOOLS, ShaderBg, PhotoCollage, ClientCards, HeroVisual, SocialProof, Photo, Lines } from './bento/parts';
+import { StepsPath } from './bento/StepsPath';
 import { initTilt } from './bento/tilt';
 import { CLIENTS, CLIENTS_TOTAL_CONTACTS, CLIENTS_TOTAL_SALES, CLIENTS_TOTAL_GOOGLE } from '../shared/clients';
 import { PHOTOS } from '../shared/photos';
@@ -99,22 +100,14 @@ export default function HomePage() {
         </section>
 
         {/* CÓMO TRABAJAMOS: qué pasa cuando nos escribís */}
-        <section className="bx-sec bx-steps t-dark" id="como">
+        <section className="bx-sec bx-process t-dark" id="como">
           <div className="bx-wrap">
-            <div className="bx-head rv">
-              <div><h2>{h.process.title[0]}<em>{h.process.title[1]}</em></h2></div>
+            <div className="bx-process-copy rv">
+              <h2>{h.process.title[0]}<em>{h.process.title[1]}</em></h2>
+              <p>{h.process.text}</p>
+              <WaLink business location="home_proceso" className="btn-wa lg">{h.process.cta}</WaLink>
             </div>
-            <div className="bx-cards rv-stagger" style={{ '--cols': 4 }}>
-              {h.process.steps.map((st, i) => (
-                <article className="bx-card" key={st.title}>
-                  <IconBadge name={st.icon} />
-                  <span className="bx-step-n">{st.when}</span>
-                  <h3>{st.title}</h3>
-                  <p>{st.text}</p>
-                  <WaLink business icon={false} location={`home_paso_${i + 1}`} className="bx-step-cta">Empezar ahora <Icon name="arrow" size={16} /></WaLink>
-                </article>
-              ))}
-            </div>
+            <StepsPath steps={h.process.steps} />
           </div>
         </section>
 

@@ -34,6 +34,8 @@ export const HOME = {
   // qué pasa cuando nos escribís, en 4 pasos
   process: {
     title: ['Así arrancamos ', 'con tu negocio'],
+    text: 'Cada paso abre el siguiente: primero entendemos tu negocio y recién después hablamos de inversión.',
+    cta: 'Empezar por el paso 1',
     steps: [
       { icon: 'chat', when: 'Paso 1', title: 'Diagnóstico sin costo', text: 'Una videollamada de 30 minutos para entender tu negocio y ver dónde se pierden tus clientes.' },
       { icon: 'layers', when: 'Paso 2', title: 'Propuesta a medida', text: 'Te decimos por qué fase conviene arrancar, qué vamos a hacer, la inversión y la meta a medir.' },

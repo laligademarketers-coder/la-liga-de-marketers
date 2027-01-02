@@ -476,3 +476,36 @@ a.bx-card:hover{border-color:rgba(196,154,224,.5);transform:translateY(-3px)}
 .bx-banner.bx-banner-split .bx-media-pic{min-height:300px}
 @media (max-width:900px){.bx-banner.bx-banner-split{padding:28px 20px}.bx-banner.bx-banner-split .bx-media-pic{height:260px;min-height:0}}
 .bx-services-cta .rk-home-btn{margin-top:26px;align-self:flex-start}
+
+/* ── Home, "Así arrancamos": texto a la izquierda y los cuatro pasos unidos por un camino ── */
+.bx-process .bx-wrap{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1fr);gap:72px;align-items:center}
+.bx-process-copy h2{font-size:clamp(30px,3.7vw,54px);line-height:1.04}
+.bx-process-copy h2 em{display:block}
+.bx-process-copy p{font-size:17px;margin:22px 0 4px;max-width:420px}
+.bx-path{position:relative;border:1px solid var(--bx-line);border-radius:24px;padding:40px;
+  background:radial-gradient(80% 70% at 100% 100%,rgba(106,38,150,.28),transparent 70%),linear-gradient(180deg,var(--bx-card2),var(--bx-card))}
+.bx-path ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:72px 44px}
+.bx-path-line{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.bx-path-line path{fill:none;stroke:rgba(255,255,255,.14);stroke-width:2;stroke-dasharray:2 8;stroke-linecap:round}
+.bx-path-line path + path{stroke:var(--bx-vt);stroke-dasharray:none}
+.bx-path-line circle{fill:#fff;filter:drop-shadow(0 0 8px var(--bx-vt)) drop-shadow(0 0 18px var(--bx-v2));opacity:0}
+.bx-path-node{position:relative;display:grid;place-items:center;width:56px;height:56px;margin-bottom:20px;border-radius:50%;
+  background:var(--bx-v);color:#fff;box-shadow:0 0 0 7px #1a1a1a,0 0 34px 4px rgba(138,69,184,.55);transition:background .4s,box-shadow .5s,transform .5s cubic-bezier(.34,1.8,.5,1)}
+.bx-path-node svg{grid-area:1/1;transition:opacity .3s,transform .45s}
+.bx-path-lock{opacity:0;transform:translateY(-8px) rotate(14deg)}
+.bx-path-step .bx-step-n,.bx-path-step h3,.bx-path-step p{transition:opacity .5s,transform .5s}
+.bx-path-step h3{margin-top:8px}
+.bx-path-step p{font-size:15px;margin-top:8px}
+.bx-path-step.is-locked .bx-path-node{background:#242424;color:#8d8d8d;transform:scale(.84);box-shadow:0 0 0 7px #1a1a1a,0 0 0 8px rgba(255,255,255,.1)}
+.is-locked .bx-path-node svg{opacity:0;transform:scale(.6)}
+.is-locked .bx-path-node .bx-path-lock{opacity:1;transform:none}
+.is-locked :is(.bx-step-n,h3,p){opacity:.42}
+@media (max-width:980px){.bx-process .bx-wrap{grid-template-columns:1fr;gap:44px}}
+@media (max-width:640px){
+  .bx-path{padding:28px 22px}
+  .bx-path ol{grid-template-columns:1fr;gap:38px}
+  .bx-path-step{display:grid;grid-template-columns:48px 1fr;column-gap:20px}
+  .bx-path-step > *{grid-column:2}
+  .bx-path-node{grid-column:1;grid-row:1/5;width:48px;height:48px;margin:0}
+}
+@media (prefers-reduced-motion:reduce){.bx-path *{transition:none!important}}
